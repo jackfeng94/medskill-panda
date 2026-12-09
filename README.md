@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 90](https://img.shields.io/badge/unit%20tests-90-11607a)](tests/)
+[![unit tests 94](https://img.shields.io/badge/unit%20tests-94-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -139,7 +139,15 @@ Codex instead: the Codex CLI, signed in with `codex login`.
    or **Deny**. Allowing a tool does not approve the content.
 6. The results appear under **Project files** and in `~/Medskill Panda Projects/`.
 
-**Check:** the top right of the page shows **Claude CLI** with a green dot.
+**Check:** click **Connect** at the top right. Studio runs the checks itself and shows, for
+Claude Code and Codex, the installed version and whether you are signed in. If not, click
+**Sign in**: the Claude or ChatGPT sign-in page opens in your browser. The same page checks a
+local model server with one click.
+
+The **Model** box follows the engine: Claude aliases (Fable, Opus, Sonnet, Haiku, each the latest
+of its line) or a full name such as `claude-opus-5-5`; for Codex, any model your Codex account
+offers (empty keeps the one in your Codex config). Under **Bamboo · design**, **Browse** opens a
+window of layout previews; click one to fill in the layout and style.
 
 **Optional: no paid tokens, with a model on your own computer.** Studio can run Claude Code
 against a model server on your machine instead of Anthropic's servers. Any of these works:

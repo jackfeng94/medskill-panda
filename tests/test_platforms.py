@@ -182,3 +182,67 @@ class LocalModelTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(os.name == "nt", "fake CLIs are shell scripts")
+class ConnectTest(unittest.TestCase):
+    """One-click checks, sign-in and model names in Studio."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.c = load("panda_connect", ROOT / "studio" / "connect.py")
+        sys.path.insert(0, str(ROOT / "studio"))
+        try:
+            cls.codex = load("panda_codex", ROOT / "studio" / "codex_provider.py")
+        finally:
+            sys.path.remove(str(ROOT / "studio"))
+
+    def fake(self, d, body):
+        p = Path(d) / "cli"
+        p.write_text("#!/bin/sh\n" + body, encoding="utf-8")
+        p.chmod(0o755)
+        return str(p)
+
+    def test_model_names(self):
+        for ok in ("fable", "opus", "sonnet", "haiku", "claude-opus-5-5", "claude-sonnet-4-6[1m]"):
+            self.assertEqual(self.c.claude_model(ok), ok)
+        self.assertIsNone(self.c.claude_model("default"))
+        for bad in ("gpt-5", "opus; rm -rf /", "--dangerously-skip-permissions"):
+            with self.assertRaises(ValueError):
+                self.c.claude_model(bad)
+        self.assertIsNone(self.codex.check_model(""))
+        with self.assertRaises(ValueError):
+            self.codex.check_model("-c x=1")
+        args = self.codex.arguments("codex", None, "gpt-5.5")
+        self.assertEqual(args[args.index("-m") + 1], "gpt-5.5")
+        self.assertNotIn("-m", self.codex.arguments("codex"))
+
+    def test_checks_report_install_and_sign_in(self):
+        with tempfile.TemporaryDirectory() as d:
+            cli = self.fake(d, 'case "$1" in --version) echo "9.9.9 (Claude Code)";;\n'
+                               'auth) echo \'{"loggedIn": true, "authMethod": "claude.ai", "email": "x@y"}\';; esac\n')
+            r = self.c.check_claude(cli)
+            self.assertEqual((r["installed"], r["version"], r["signed_in"], r["method"]),
+                             (True, "9.9.9 (Claude Code)", True, "claude.ai"))
+            self.assertNotIn("x@y", json.dumps(r))
+            cli = self.fake(d, 'case "$1" in --version) echo codex-cli 1.0;; login) echo "Not logged in"; exit 1;; esac\n')
+            r = self.c.check_codex(cli)
+            self.assertEqual((r["version"], r["signed_in"]), ("codex-cli 1.0", False))
+        self.assertFalse(self.c.check_claude(None)["installed"])
+
+    def test_sign_in_returns_the_link_the_cli_prints(self):
+        with tempfile.TemporaryDirectory() as d:
+            cli = self.fake(d, 'echo "If the browser did not open, visit:"\necho "https://example.test/oauth?x=1"\nsleep 1\n')
+            r = self.c.start_login("claude", cli)
+            self.assertEqual(r["url"], "https://example.test/oauth?x=1")
+            self.c.LOGINS["claude"]["proc"].wait(timeout=5)
+        with self.assertRaises(ValueError):
+            self.c.start_login("shell", "/bin/sh")
+
+    def test_codex_models_come_from_the_users_config(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "config.toml").write_text('model = "gpt-a"\n[profiles.fast]\nmodel = "gpt-b"\n', encoding="utf-8")
+            Path(d, "models_cache.json").write_text(json.dumps({"models": [{"slug": "gpt-c"}, {"slug": "bad name"}]}), encoding="utf-8")
+            r = self.c.codex_models(d)
+            self.assertEqual(r, {"default": "gpt-a", "models": ["gpt-a", "gpt-b", "gpt-c"]})
+        self.assertEqual(self.c.codex_models("/nonexistent"), {"default": None, "models": []})
