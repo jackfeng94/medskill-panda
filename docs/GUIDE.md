@@ -401,7 +401,7 @@ plugin's copy: updates replace it.
 
 ## 12. Without a terminal: Studio, ChatGPT and Codex
 
-![Where Medskill Panda runs](../assets/platforms.40e23b68.png)
+![Where Medskill Panda runs](../assets/platforms.de62236c.png)
 
 **Medskill Panda Studio** is a page in your browser that runs on your own computer. You still
 need Python 3.9+ and Claude Code installed and signed in once (sections 4 and 5), but after that
@@ -426,7 +426,7 @@ you work in the browser.
    chat.
 5. The files appear under **File dự án** (project files) and in `~/Medskill Panda Projects/`.
 
-![Medskill Panda Studio](../assets/studio.d3ee62cb.png)
+![Medskill Panda Studio](../assets/studio.90c1bb71.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version

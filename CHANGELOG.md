@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Sơ đồ "Dùng Medskill Panda ở đâu" làm lại:** ít chữ hơn, chữ to hơn (nhỏ nhất 19 px thay vì
+  13–14 px). Mỗi lối vào chỉ còn tên, nơi chạy, lệnh và một dòng về cách giữ bước duyệt; ba làn
+  slide, poster, bài báo mỗi làn hai dòng (bố cục và định dạng xuất). Câu chữ viết lại cho tự nhiên.
+- **Chú thích ảnh Studio và Bamboo** rút gọn còn hai câu; bỏ các dòng lặp ý.
+
 ## 2.0.0
 
 Bản đa nền tảng: cùng một bộ skill dùng được trong Claude Code, trên trang web chạy tại máy

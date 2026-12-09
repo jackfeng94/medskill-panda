@@ -48,7 +48,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 ## Where it runs
 
 <div align="center">
-<img src="assets/platforms.40e23b68.png" alt="Where Medskill Panda runs: four ways in (Claude Code, Medskill Panda Studio, ChatGPT and Codex, the Bamboo app in chat) lead to the Panda agent, which sends slides to medical-deck, posters to presentation-bamboo and papers to scientific-writing; the same checks everywhere and HTML, PPTX, PDF or DOCX files at the end" width="100%">
+<img src="assets/platforms.de62236c.png" alt="Where Medskill Panda runs: four ways in (Claude Code, Medskill Panda Studio, ChatGPT and Codex, the Bamboo app in chat) lead to the Panda agent, which sends slides to medical-deck, posters to presentation-bamboo and papers to scientific-writing; the same checks everywhere and HTML, PPTX, PDF or DOCX files at the end" width="100%">
 </div>
 
 | Way in | What you get | Approval gates |
@@ -171,7 +171,7 @@ translational, defense and dark. Panda picks layouts while planning and writes t
 deck: the content comes later, from your sources, through the same approvals.
 
 <div align="center">
-<img src="assets/bamboo.1dce2570.png" alt="Bamboo layouts: the S085 five-slide journal club opened in the offline catalogue, with its slide frames and a ready prompt; below, the same slide in the Academic, Wet Lab and Dark styles, the P001 poster frame, and the Bamboo app inside a chat" width="100%">
+<img src="assets/bamboo.ea5601b4.png" alt="Bamboo layouts: the S085 five-slide journal club opened in the offline catalogue, with its slide frames and a ready prompt; below, the same slide in the Academic, Wet Lab and Dark styles, the P001 poster frame, and the Bamboo app inside a chat" width="100%">
 </div>
 
 Three ways to browse it:
@@ -194,7 +194,7 @@ A local page in your browser, in Vietnamese, for people who would rather not use
 computer, uses the plugin in this folder, and drives Claude Code (or Codex) for you.
 
 <div align="center">
-<img src="assets/studio.d3ee62cb.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request, the brief questions and the Bamboo page" width="100%">
+<img src="assets/studio.90c1bb71.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request, the brief questions and the Bamboo page" width="100%">
 </div>
 
 1. Install Python 3.9+ and Claude Code, and sign in once in a terminal (`claude auth login`).

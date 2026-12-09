@@ -46,7 +46,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 ## Dùng ở đâu
 
 <div align="center">
-<img src="assets/platforms.vi.610a6ee9.png" alt="Dùng Medskill Panda ở đâu: bốn lối vào (Claude Code, Medskill Panda Studio, ChatGPT và Codex, ứng dụng Bamboo trong chat) cùng dẫn đến agent Panda; Panda chuyển slide cho medical-deck, poster cho presentation-bamboo, bài báo cho scientific-writing; cùng các bước kiểm tra, cuối cùng nhận file HTML, PPTX, PDF hoặc DOCX" width="100%">
+<img src="assets/platforms.vi.8fdaa2c2.png" alt="Dùng Medskill Panda ở đâu: bốn lối vào (Claude Code, Medskill Panda Studio, ChatGPT và Codex, ứng dụng Bamboo trong chat) cùng dẫn đến agent Panda; Panda chuyển slide cho medical-deck, poster cho presentation-bamboo, bài báo cho scientific-writing; cùng các bước kiểm tra, cuối cùng nhận file HTML, PPTX, PDF hoặc DOCX" width="100%">
 </div>
 
 | Lối vào | Bạn có gì | Bước duyệt |
@@ -168,7 +168,7 @@ có nhãn, chỉnh sửa được. Khung không bao giờ là bản cuối: nộ
 qua đủ các bước duyệt.
 
 <div align="center">
-<img src="assets/bamboo.vi.d0be1d8d.png" alt="Bố cục Bamboo: tình huống S085 journal club 5 slide mở trong danh mục offline, có khung từng slide và prompt dùng sẵn; bên dưới là cùng một slide ở style Academic, Wet Lab và Dark, khung poster P001, và ứng dụng Bamboo trong chat" width="100%">
+<img src="assets/bamboo.vi.43ba3786.png" alt="Bố cục Bamboo: tình huống S085 journal club 5 slide mở trong danh mục offline, có khung từng slide và prompt dùng sẵn; bên dưới là cùng một slide ở style Academic, Wet Lab và Dark, khung poster P001, và ứng dụng Bamboo trong chat" width="100%">
 </div>
 
 Ba cách xem danh mục:
@@ -191,7 +191,7 @@ Một trang web chạy ngay trên máy của bạn, cho người không muốn d
 trong thư mục này và điều khiển Claude Code (hoặc Codex) thay bạn.
 
 <div align="center">
-<img src="assets/studio.vi.2d4d1b82.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần cấu hình công việc và tài liệu nguồn; bên dưới là trang tổng quan, một yêu cầu cho phép dùng công cụ, câu hỏi brief và trang Bamboo" width="100%">
+<img src="assets/studio.vi.232c698e.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần cấu hình công việc và tài liệu nguồn; bên dưới là trang tổng quan, một yêu cầu cho phép dùng công cụ, câu hỏi brief và trang Bamboo" width="100%">
 </div>
 
 1. Cài Python 3.9+ và Claude Code, đăng nhập một lần trong terminal (`claude auth login`).

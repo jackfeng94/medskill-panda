@@ -398,7 +398,7 @@ mỗi lần cập nhật sẽ bị ghi đè.
 
 ## 12. Không dùng terminal: Studio, ChatGPT và Codex
 
-![Dùng Medskill Panda ở đâu](../assets/platforms.vi.610a6ee9.png)
+![Dùng Medskill Panda ở đâu](../assets/platforms.vi.8fdaa2c2.png)
 
 **Medskill Panda Studio** là một trang web chạy ngay trên máy của bạn. Vẫn cần cài Python 3.9+ và
 Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm việc hoàn toàn trên trình duyệt.
@@ -421,7 +421,7 @@ Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm vi�
    duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện.
 5. File kết quả hiện trong mục File dự án và trong thư mục `~/Medskill Panda Projects/`.
 
-![Medskill Panda Studio](../assets/studio.vi.2d4d1b82.png)
+![Medskill Panda Studio](../assets/studio.vi.232c698e.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
 cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn
