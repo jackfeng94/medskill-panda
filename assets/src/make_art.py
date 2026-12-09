@@ -184,11 +184,11 @@ PL = {
   callouts=[("Banner", "The document says the data are simulated."), ("Explicit gap", "[MISSING: authors to confirm] instead of an invented author."),
             ("English abstract", "Numbers written 0.68, 95% CI 0.52–0.91."), ("Tóm tắt (Vietnamese)", "Same numbers written 0,68; KTC 95% 0,52–0,91."),
             ("Introduction", "Background cited to EPOS 2020 and the SNOT-22 validation; full IMRaD follows.")],
-  st=("05", "Medskill Panda Studio", "A local page in your browser for the same plugin. Make a project, add source files, pick a Bamboo layout and talk to Panda. Each tool request is shown in full and runs only when you allow it once; that is not approval of the content.",
+  st=("05", "Medskill Panda Studio", "The plugin in a browser page on your own computer. Add your sources, talk to Panda, allow each tool request once. Allowing a tool does not approve the content.",
       ["page on <code>127.0.0.1</code>", "<code>studio/server.py</code>", "Claude Code or Codex CLI", "files stay in your project folder"],
-      [("studio-home", "Overview"), ("studio-permission", "A tool request to allow or refuse"), ("studio-brief", "Brief questions with suggested answers"), ("studio-bamboo", "Bamboo inside Studio")]),
-  bb=("06", "Bamboo layouts", "188 slide and 24 poster layouts in 7 styles, chosen during planning. The scripts draw labelled, editable wireframes; the content comes later, from your sources, through the usual approval steps.",
-      ["<code>.pptx</code> wireframe, HTML catalogue", "<code>presentation-bamboo</code>", "a wireframe is never the final file", "layouts only, no research data"],
+      [("studio-home", "Overview"), ("studio-permission", "Allow or refuse a tool"), ("studio-brief", "Brief questions"), ("studio-bamboo", "Bamboo inside Studio")]),
+  bb=("06", "Bamboo layouts", "188 slide and 24 poster layouts, 7 styles, chosen in the plan. Each one is an empty, editable frame; the content comes from your sources.",
+      ["<code>.pptx</code> frames, HTML catalogue", "<code>presentation-bamboo</code>"],
       [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "P001 poster, Wet Lab"), ("bamboo-widget", "Bamboo app in a chat")]),
   c=("04", "Charts from data", "Eight chart types common in medical talks and papers, drawn from the same simulated data as SVG, with labels in the deck's language.",
      ["SVG, English and Vietnamese", "<code>make_charts.py</code>", "values in <code>values.json</code>", "simulated DEMO-CRS trial"]),
@@ -208,18 +208,18 @@ PL = {
   callouts=[("Dòng cảnh báo", "Bài ghi rõ dữ liệu là mô phỏng."), ("Chỗ trống rõ ràng", "[MISSING: authors to confirm] thay vì bịa tên tác giả."),
             ("Abstract tiếng Anh", "Số viết 0.68, 95% CI 0.52–0.91."), ("Tóm tắt tiếng Việt", "Cùng số liệu viết 0,68; KTC 95% 0,52–0,91."),
             ("Introduction", "Nền tảng có trích dẫn EPOS 2020 và nghiên cứu thẩm định SNOT-22; tiếp theo đủ IMRaD.")],
-  st=("05", "Medskill Panda Studio", "Trang chạy trên máy, mở bằng trình duyệt, dùng cùng plugin. Tạo dự án, thêm tài liệu nguồn, chọn bố cục Bamboo và trao đổi với Panda. Mỗi yêu cầu dùng công cụ hiện đầy đủ và chỉ chạy khi bạn cho phép một lần; cho phép không có nghĩa là duyệt nội dung.",
+  st=("05", "Medskill Panda Studio", "Plugin trên một trang web chạy ngay trên máy bạn. Thêm tài liệu, trao đổi với Panda, cho phép từng lần dùng công cụ. Cho phép công cụ không phải là duyệt nội dung.",
       ["trang tại <code>127.0.0.1</code>", "<code>studio/server.py</code>", "Claude Code hoặc Codex CLI", "file nằm trong thư mục dự án"],
-      [("studio-home", "Tổng quan"), ("studio-permission", "Yêu cầu dùng công cụ, cho phép hoặc từ chối"), ("studio-brief", "Câu hỏi brief kèm đáp án gợi ý"), ("studio-bamboo", "Bamboo trong Studio")]),
-  bb=("06", "Bố cục Bamboo", "188 bố cục slide và 24 bố cục poster, 7 style, chọn ở bước lập dàn ý. Script vẽ khung có nhãn, chỉnh sửa được; nội dung đến sau, từ tài liệu của bạn, qua đủ các bước duyệt.",
-      ["khung <code>.pptx</code>, danh mục HTML", "<code>presentation-bamboo</code>", "khung không bao giờ là bản cuối", "chỉ bố cục, không có dữ liệu nghiên cứu"],
+      [("studio-home", "Tổng quan"), ("studio-permission", "Cho phép hoặc từ chối công cụ"), ("studio-brief", "Câu hỏi brief"), ("studio-bamboo", "Bamboo trong Studio")]),
+  bb=("06", "Bố cục Bamboo", "188 bố cục slide và 24 bố cục poster, 7 style, chọn ngay trong kế hoạch. Mỗi bố cục là khung trống sửa được; nội dung lấy từ tài liệu của bạn.",
+      ["khung <code>.pptx</code>, danh mục HTML", "<code>presentation-bamboo</code>"],
       [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "Poster P001, Wet Lab"), ("bamboo-widget", "Ứng dụng Bamboo trong chat")]),
   c=("04", "Biểu đồ từ dữ liệu", "Tám loại biểu đồ hay gặp trong slide và bài báo y khoa, vẽ từ cùng bộ dữ liệu mô phỏng, xuất SVG, nhãn theo ngôn ngữ của bài.",
      ["SVG, tiếng Anh và tiếng Việt", "<code>make_charts.py</code>", "giá trị trong <code>values.json</code>", "thử nghiệm mô phỏng DEMO-CRS"]),
  ),
 }
 COLORS = {"s": "#B4362C", "p": "#0F5E7A", "m": "#7A3E7A", "c": "#2C5F9E", "st": "#2E7D4F", "bb": "#A86A00"}
-SCREENS = ROOT / "assets" / "src" / "screens"  # Studio and Bamboo screenshots; see assets/src/screens/README.md
+SCREENS = ROOT / "assets" / "src" / "screens"  # Studio and Bamboo screenshots from a real run (2000 px wide)
 
 
 def caption(L, key, extra="", spec_heads=None, sim=True):
