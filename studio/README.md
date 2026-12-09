@@ -1,4 +1,39 @@
-# Medskill Panda Studio v2.0.0 — Claude / Codex
+# Medskill Panda Studio: Claude Code, Codex or a model on your computer
+
+## Interface language
+
+The page opens in Vietnamese; **VI | EN** at the top right switches to English and is remembered in
+the browser. All interface text lives in `web/i18n.js` (Vietnamese source → English); text built by
+`app.js` goes through `t()`. `tests/test_platforms.py` fails if a Vietnamese string has no English
+entry. This does not change the language of slides or papers (that is *Output language*).
+
+## Models on your own computer
+
+Choose **LLM trên máy / Local model** as the AI engine. Studio still runs Claude Code with the
+plugin, hooks and the browser permission bridge, but sets `ANTHROPIC_BASE_URL` to a server on this
+computer and points every model slot (main, background, subagents) at the model you pick
+(`local_llm.py`). Supported servers, all with an Anthropic-compatible `POST /v1/messages`:
+
+| Server | Default address |
+|--------|-----------------|
+| Ollama 0.14+ | `http://127.0.0.1:11434` |
+| LM Studio 0.4.1+ | `http://127.0.0.1:1234` |
+| llama.cpp `llama-server` | `http://127.0.0.1:8080` |
+| Custom (vLLM, LiteLLM proxy…) | your URL |
+
+**Load list** reads `/v1/models` (or Ollama's `/api/tags`). Studio connects only to loopback
+addresses unless `PANDA_LOCAL_LLM_ALLOW_REMOTE=1`; these requests bypass HTTP proxies. The child
+process gets a placeholder key (`PANDA_LOCAL_LLM_TOKEN` overrides it) and every Anthropic, Bedrock,
+Vertex or OAuth credential variable is removed, so your real sign-in is never sent to the local
+server; non-essential traffic to Anthropic is turned off. *Continue in Terminal* copies a command
+with the same variables.
+
+Limits: local models are much weaker at long tool-using work, so expect stops and wrong numbers and
+read the plan and audit closely; Claude's hosted web search is unavailable; use a context of 64k
+tokens or more. Checked with the real Claude Code CLI against a stand-in server, not with a real
+local model.
+
+## Codex
 
 In addition to the original Claude bridge described below, choose **OpenAI Codex (ChatGPT)** in the Agent screen after installing the official Codex CLI and signing in (`codex login`, `codex --version`). The full universal archive is required: the Codex adapter reads packaged portable workflows under `openai/plugin/skills`. It does not install a marketplace automatically, store API keys, or call an independent API. The selected model follows your Codex configuration. The first run binds the project session to the selected provider. To change engine, use a new project or explicitly reset the displayed conversation/session; project files remain. Reconfirm consent for the selected AI provider each run.
 

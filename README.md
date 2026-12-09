@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 86](https://img.shields.io/badge/unit%20tests-86-11607a)](tests/)
+[![unit tests 90](https://img.shields.io/badge/unit%20tests-90-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -54,7 +54,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 | Way in | What you get | Approval gates |
 |--------|--------------|----------------|
 | [Claude Code](#1-claude-code) (terminal, desktop app, claude.ai/code) | The full plugin: 37 skills, the Panda agent, slash commands and hooks | Enforced by hooks |
-| [Medskill Panda Studio](#2-medskill-panda-studio-browser-no-terminal-work) | A local page in your browser: projects, source files, Bamboo, chat with Panda; runs Claude Code or Codex for you | Hooks when the engine is Claude Code |
+| [Medskill Panda Studio](#2-medskill-panda-studio-browser-no-terminal-work) | A local page in your browser: projects, source files, Bamboo, chat with Panda; runs Claude Code, Codex or a model on your computer | Hooks when the engine is Claude Code |
 | [ChatGPT and Codex](#3-chatgpt-and-codex) | A portable package of 39 skills (`openai/plugin/`), Panda included | Written instructions only |
 | [Bamboo app](#4-bamboo-layouts-only) | A layout browser inside the chat (MCP widget); read-only | Writes no files |
 
@@ -131,15 +131,38 @@ Codex instead: the Codex CLI, signed in with `codex login`.
    ```
 
    A page opens at `127.0.0.1`. Keep the terminal window open while you work.
-3. Click **Dự án mới** (new project). The screens are in Vietnamese.
+3. The screens open in Vietnamese; click **EN** at the top right for English. Click **New project**.
 4. Add your source files (PDF, DOCX, PPTX, CSV, images; de-identified), choose the workflow,
    language and format on the right, tick the data-use box, type your request and click
-   **Gửi cho Agent** (send).
-5. Answer Panda in the chat. When a tool needs to run, a box shows the exact request: **Cho phép
-   một lần** (allow once) or **Từ chối** (deny). Allowing a tool does not approve the content.
-6. The results appear under **File dự án** (project files) and in `~/Medskill Panda Projects/`.
+   **Send to Agent**.
+5. Answer Panda in the chat. When a tool needs to run, a box shows the exact request: **Allow once**
+   or **Deny**. Allowing a tool does not approve the content.
+6. The results appear under **Project files** and in `~/Medskill Panda Projects/`.
 
 **Check:** the top right of the page shows **Claude CLI** with a green dot.
+
+**Optional: no paid tokens, with a model on your own computer.** Studio can run Claude Code
+against a model server on your machine instead of Anthropic's servers. Any of these works:
+[Ollama](https://ollama.com) 0.14 or later, [LM Studio](https://lmstudio.ai) 0.4.1 or later, or
+llama.cpp's `llama-server`; for anything else that speaks the Anthropic Messages API (vLLM, a
+LiteLLM proxy), use **Custom URL**.
+
+1. Install one of them and download a model that is good at tool use, with a context of 64k
+   tokens or more. With Ollama, for example:
+
+   ```bash
+   ollama pull qwen3-coder
+   ```
+
+2. Start its server (Ollama runs in the background; in LM Studio, turn on the local server).
+3. In Studio's **AI engine**, choose **Local model (Ollama, LM Studio…)**, pick the server and
+   click **Load list**. Choose a model and send your request as usual.
+
+Hooks, approvals and the permission box work as before, and nothing leaves your computer. Two
+things change: local models are much weaker at long, multi-step work (they may stop half-way or
+copy a number wrong, so read the plan and the audit report closely), and Claude's built-in web
+search is not available. Studio only connects to a server on this computer
+(`127.0.0.1`/`localhost`); set `PANDA_LOCAL_LLM_ALLOW_REMOTE=1` to use one elsewhere on your network.
 
 ### 3. ChatGPT and Codex
 
@@ -283,7 +306,7 @@ The frame scripts need Node.js and `pptxgenjs`.
 
 ## Medskill Panda Studio
 
-A local page in your browser, in Vietnamese, for people who would rather not use a terminal. It runs on your own
+A local page in your browser, in Vietnamese or English, for people who would rather not use a terminal. It runs on your own
 computer, uses the plugin in this folder, and drives Claude Code (or Codex) for you.
 
 <div align="center">
@@ -431,6 +454,7 @@ Studio stores no keys; it uses your own Claude Code or Codex sign-in.
 | Claude Code plugin | `claude plugin validate`; a real Panda session; the unit tests; the worked example | — |
 | Studio with Claude Code | A real signed-in run: project, Bamboo suggestions, tool permission allowed in the browser | Windows and macOS launchers |
 | Studio with Codex | Simulated Codex output (`studio/tests/test_codex.py`) | A signed-in Codex run |
+| Studio with a local model | The real Claude Code CLI run through Studio against a stand-in Anthropic-compatible server: model name, address and placeholder key arrive, no real sign-in token is sent | A real Ollama, LM Studio or llama.cpp model (no GPU here) |
 | ChatGPT and Codex package | Rebuilt from `skills/` and compared file by file in the tests | Installation in a ChatGPT account |
 | Bamboo app | MCP over HTTP, search, the widget in a browser, a real Claude Code session using it via `claude mcp add` | A live ChatGPT host |
 

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Medskill Panda Studio. Local-only UI with Claude Code and Codex CLI bridges.
+"""Medskill Panda Studio. Local-only UI with Claude Code and Codex CLI bridges, and Claude Code
+against a model server on this computer (Ollama, LM Studio, llama.cpp; see local_llm.py).
 Uses Python standard library. No API credentials are stored by Studio.
 """
 from __future__ import annotations
 import argparse, base64, hashlib, hmac, http.server, json, mimetypes, os, re, secrets, shlex, shutil, signal, subprocess, sys, threading, time, urllib.parse, uuid, webbrowser
 from pathlib import Path
 import codex_provider
+import local_llm
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
@@ -117,10 +119,16 @@ def run_worker(run,body):
         agent=(ROOT/'agents/panda.md').read_text(encoding='utf-8').split('---',2)[2].strip()
         args=[cli,'--print','--output-format','stream-json','--verbose','--plugin-dir',str(ROOT),'--permission-mode','default','--permission-prompt-tool','mcp__panda_permission__approve','--mcp-config',json.dumps(config),'--append-system-prompt',agent,'--max-turns','50','--disallowedTools','AskUserQuestion']
         args+=['--resume',session] if session else ['--session-id',sid]
-        model=body.get('model','default')
-        if model in ('sonnet','opus','haiku'):args+=['--model',model]
-        run.event('status','Starting Claude Code with Medskill Panda plugin; Manual permissions.')
         env=os.environ.copy();env.pop('CLAUDECODE',None)
+        if d.get('provider')=='local':
+            # Same Claude Code run, but every model request goes to the local server.
+            cfg=d.get('local') or {};lp=local_llm.resolve(cfg.get('server',''),cfg.get('url',''));lm=local_llm.check_model(cfg.get('model',''))
+            env=local_llm.child_env(env,lp,lm);args+=['--model',lm]
+            run.event('status','Starting Claude Code with Medskill Panda plugin on '+lp['label']+' ('+lm+', '+lp['url']+'); Manual permissions.')
+        else:
+            model=body.get('model','default')
+            if model in ('sonnet','opus','haiku'):args+=['--model',model]
+            run.event('status','Starting Claude Code with Medskill Panda plugin; Manual permissions.')
         # Avoid exposing the server's UI token in the child environment; bridge uses its own per-run secret.
         proc=subprocess.Popen(args,cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace',bufsize=1,env=env)
         with LOCK:run.proc=proc
@@ -220,7 +228,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/':
                 html=(WEB/'index.html').read_text(encoding='utf-8').replace('__PANDA_TOKEN__',TOKEN)
                 return self.respond(200,html,'text/html; charset=utf-8')
-            if path in ('/app.js','/style.css'):
+            if path in ('/app.js','/i18n.js','/style.css'):
                 return self.respond(200,(WEB/path[1:]).read_bytes(),mimetypes.guess_type(path)[0])
             if path=='/logo.svg':return self.respond(200,(ROOT/'assets/logo.svg').read_bytes(),'image/svg+xml')
             if path=='/bamboo':return self.respond(200,(BAMBOO/'assets/medskill-panda-bamboo.html').read_bytes(),'text/html; charset=utf-8')
@@ -228,6 +236,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/api/catalog':return self.respond(200,CATALOG)
             if path=='/api/status':
                 return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0]})
+            if path=='/api/local-models':
+                return self.respond(200,local_llm.list_models(params.get('server',['ollama'])[0],params.get('url',[''])[0]))
             if path=='/api/projects':
                 items=[]
                 with LOCK:
@@ -283,15 +293,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 pid=d.get('pid');_,project=get_project(pid)
                 if d.get('consent') is not True:raise ValueError('Confirm authorized/de-identified sources and processing by the selected provider before running.')
                 provider=d.get('provider','claude')
-                if provider not in ('claude','codex'):raise ValueError('Unknown provider')
+                if provider not in ('claude','codex','local'):raise ValueError('Unknown provider')
+                local=None
+                if provider=='local':
+                    lp=local_llm.resolve(str(d.get('local_server','')),str(d.get('local_url','')))
+                    local={'server':lp['id'],'url':lp['url'],'model':local_llm.check_model(d.get('local_model'))}
                 previous=project.get('provider') or ('claude' if project.get('session') else None)
                 if previous and previous!=provider:raise ValueError('This project session belongs to another provider. Start a new session or project to switch.')
-                if not (find_cli() if provider=='claude' else codex_provider.find_cli()):raise ValueError('Selected CLI not installed or not found on PATH. See Setup.')
+                if not (codex_provider.find_cli() if provider=='codex' else find_cli()):raise ValueError('Selected CLI not installed or not found on PATH. See Setup.')
                 with LOCK:
                     if any(r.status=='running' for r in RUNS.values()):raise ValueError('Another run is active. Finish or stop it first.')
                     prompt=build_prompt(project,d,bool(project.get('session')));run=Run(pid,prompt);RUNS[run.id]=run
                     def record(p):
                         p['provider']=provider
+                        if local:p['local']=local
                         p['messages'].append({'role':'user','text':str(d.get('prompt','')),'time':time.time()})
                     update_project(pid,record)
                 threading.Thread(target=run_worker,args=(run,d),daemon=True).start();return self.respond(201,{'id':run.id})
@@ -321,6 +336,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     args=[cli,'resume',p['session']] if p.get('session') else [cli,'Use the Medskill Panda instructions at '+str(ROOT/'openai/plugin/skills/panda-agent/SKILL.md')]
                 else:
                     args=[cli,'--plugin-dir',str(ROOT),'--permission-mode','default']
+                    if provider=='local':
+                        cfg=p.get('local') or {};lp=local_llm.resolve(cfg.get('server',''),cfg.get('url',''));lm=local_llm.check_model(cfg.get('model',''))
+                        args=local_llm.shell_prefix(lp,lm)+args+['--model',lm]
                     if p.get('session'):args+=['--resume',p['session']]
                 # Return a shell command for explicit copy/paste, never execute arbitrary shell in the server.
                 return self.respond(200,{'command':'cd '+shlex.quote(str(project_dir(pid)))+' && '+shlex.join(args)})

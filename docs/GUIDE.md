@@ -417,14 +417,20 @@ you work in the browser.
    ```
 
    Your browser opens a page at `127.0.0.1`. Keep the terminal window open while you work.
-3. The Studio screens are in Vietnamese. Click **Dự án mới** (new project), add your source files
-   (PDF, DOCX, PPTX, CSV, images; de-identified), choose the workflow, language and format on the
-   right, tick the data-use box, type your request and click **Gửi cho Agent** (send).
+3. The screens open in Vietnamese; click **EN** at the top right for English. Click **New
+   project**, add your source files (PDF, DOCX, PPTX, CSV, images; de-identified), choose the
+   workflow, language and format on the right, tick the data-use box, type your request and click
+   **Send to Agent**.
 4. Panda answers in the chat. When it needs a tool (writing a file, running a script), a box
-   shows the exact request: click **Cho phép một lần** (allow once) or **Từ chối** (deny).
-   Allowing a tool does not approve the content; you still approve the brief and the plan in the
-   chat.
-5. The files appear under **File dự án** (project files) and in `~/Medskill Panda Projects/`.
+   shows the exact request: click **Allow once** or **Deny**. Allowing a tool does not approve the
+   content; you still approve the brief and the plan in the chat.
+5. The files appear under **Project files** and in `~/Medskill Panda Projects/`.
+
+**No paid tokens:** Studio can also use a model on your own computer through Ollama, LM Studio or
+llama.cpp. Install one, download a model (for example `ollama pull qwen3-coder`), start its
+server, then choose **Local model (Ollama, LM Studio…)** under **AI engine** and click **Load
+list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
+report carefully. See the README for details.
 
 ![Medskill Panda Studio](../assets/studio.90c1bb71.png)
 

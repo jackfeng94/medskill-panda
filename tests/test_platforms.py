@@ -95,5 +95,90 @@ class OpenAIPackageTest(unittest.TestCase):
         self.assertEqual(manifest["version"], version)
 
 
+class LocalModelTest(unittest.TestCase):
+    """Studio's local-model engine: address checks, model listing, and a clean child environment."""
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("local_llm", ROOT / "studio" / "local_llm.py")
+        cls.m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.m)
+
+    def test_only_this_computer_unless_allowed(self):
+        m = self.m
+        self.assertEqual(m.check_url("http://127.0.0.1:11434/"), "http://127.0.0.1:11434")
+        self.assertEqual(m.check_url("http://localhost:1234"), "http://localhost:1234")
+        for bad in ("http://example.com:11434", "http://10.0.0.5:8080", "file:///etc/passwd", "http://u:p@127.0.0.1:1", "ftp://127.0.0.1"):
+            with self.subTest(url=bad), self.assertRaises(ValueError):
+                m.check_url(bad)
+        os.environ["PANDA_LOCAL_LLM_ALLOW_REMOTE"] = "1"
+        try:
+            self.assertEqual(m.check_url("http://10.0.0.5:8080"), "http://10.0.0.5:8080")
+        finally:
+            del os.environ["PANDA_LOCAL_LLM_ALLOW_REMOTE"]
+        with self.assertRaises(ValueError):
+            m.check_model("qwen3; rm -rf /")
+        self.assertEqual(m.check_model("qwen3-coder:30b"), "qwen3-coder:30b")
+
+    def test_child_env_points_every_model_at_the_local_server_and_drops_credentials(self):
+        m = self.m
+        base = {"PATH": "/bin", "ANTHROPIC_API_KEY": "sk-real", "CLAUDE_CODE_OAUTH_TOKEN": "oauth-real",
+                "CLAUDE_CODE_USE_BEDROCK": "1", "ANTHROPIC_CUSTOM_HEADERS": "x: y", "NO_PROXY": "corp"}
+        env = m.child_env(base, m.resolve("lmstudio"), "gpt-oss:20b")
+        self.assertEqual(env["ANTHROPIC_BASE_URL"], "http://127.0.0.1:1234")
+        self.assertEqual(env["ANTHROPIC_AUTH_TOKEN"], "lmstudio")
+        self.assertEqual(env["ANTHROPIC_API_KEY"], "")
+        for k in ("ANTHROPIC_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "ANTHROPIC_SMALL_FAST_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL"):
+            self.assertEqual(env[k], "gpt-oss:20b", k)
+        for k in ("CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "ANTHROPIC_CUSTOM_HEADERS"):
+            self.assertNotIn(k, env)
+        self.assertIn("127.0.0.1", env["NO_PROXY"])
+        self.assertTrue(env["NO_PROXY"].startswith("corp"))
+
+    def test_list_models_reads_the_running_server_and_reports_one_that_is_off(self):
+        import http.server
+        import threading
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                body = json.dumps({"data": [{"id": "qwen3-coder"}, {"id": "bad name;"}]}).encode()
+                self.send_response(200 if self.path == "/v1/models" else 404)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            got = self.m.list_models("custom", "http://127.0.0.1:%d" % srv.server_port)
+            self.assertTrue(got["reachable"])
+            self.assertEqual(got["models"], ["qwen3-coder"])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        off = self.m.list_models("custom", "http://127.0.0.1:%d" % srv.server_port)
+        self.assertFalse(off["reachable"])
+        self.assertEqual(off["models"], [])
+
+    def test_every_interface_string_has_an_english_version(self):
+        import re
+        i18n = (ROOT / "studio" / "web" / "i18n.js").read_text(encoding="utf-8")
+        app = (ROOT / "studio" / "web" / "app.js").read_text(encoding="utf-8")
+        html = (ROOT / "studio" / "web" / "index.html").read_text(encoding="utf-8")
+        keys = set(re.findall(r"(?:^|,)\s*'((?:[^'\\]|\\.)*)':", i18n, re.M))
+        vi = re.compile("[ăâđêôơưạảãầấậẩẫằắặẳẵẹẻẽềếệểễịỉĩọỏõồốộổỗờớợởỡụủũừứựửữỳýỵỷỹ]", re.I)
+        texts = re.findall(r">([^<>]+)<", html) + re.findall(r'placeholder="([^"]+)"', html)
+        texts += re.findall(r"t\('([^']+)'\)", app)
+        missing = []
+        for s in texts:
+            s = s.strip().replace("&nbsp;", "\u00a0").replace("&amp;", "&")
+            if s and vi.search(s) and s not in keys:
+                missing.append(s[:70])
+        self.assertEqual(missing, [], "Vietnamese text without an English entry in i18n.js")
+
+
 if __name__ == "__main__":
     unittest.main()

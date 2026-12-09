@@ -421,6 +421,13 @@ Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm vi�
    duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện.
 5. File kết quả hiện trong mục File dự án và trong thư mục `~/Medskill Panda Projects/`.
 
+Giao diện mở bằng tiếng Việt; bấm **EN** ở góc trên bên phải nếu muốn tiếng Anh.
+
+**Không tốn token:** Studio cũng dùng được mô hình chạy trên máy bạn qua Ollama, LM Studio hoặc
+llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-coder`), bật server, rồi ở ô
+**AI Engine** chọn **LLM trên máy (Ollama, LM Studio…)** và bấm **Tải danh sách**. Mô hình trên máy
+chậm hơn và dễ sai hơn ở việc dài: đọc kỹ kế hoạch và báo cáo kiểm tra. Chi tiết trong README.
+
 ![Medskill Panda Studio](../assets/studio.vi.232c698e.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
