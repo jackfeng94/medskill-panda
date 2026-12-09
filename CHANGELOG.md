@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Studio song ngữ:** nút **VI | EN** ở góc trên đổi toàn bộ giao diện sang tiếng Anh (nhớ lựa
+  chọn cho lần sau). Chữ giao diện gom trong `studio/web/i18n.js`; có test báo lỗi khi một câu
+  tiếng Việt chưa có bản tiếng Anh. Thẻ Bamboo hiện tên theo ngôn ngữ đã chọn.
+- **Studio dùng mô hình chạy trên máy (không tốn token):** engine mới "LLM trên máy" cho Claude Code
+  chạy với Ollama, LM Studio, llama.cpp server hoặc URL tuỳ chỉnh (vLLM, LiteLLM). Chọn phần mềm,
+  bấm "Tải danh sách" để lấy các model đang có, rồi chọn model. Hook, bước duyệt và hộp cho phép
+  công cụ giữ nguyên. Chỉ kết nối server trên chính máy (trừ khi đặt
+  `PANDA_LOCAL_LLM_ALLOW_REMOTE=1`); gỡ mọi biến chứa token Anthropic hoặc đám mây trước khi chạy,
+  nên token thật không bao giờ gửi tới server local (lỗi này phát hiện và sửa ngay khi chạy thử).
+  Đã thử với Claude Code thật và một server giả, chưa thử với model thật. Thêm 4 test.
 - **README có mục "Cài đặt và sử dụng từng bước"** cho bốn cách dùng: Claude Code, Studio,
   ChatGPT/Codex, và chỉ xem bố cục Bamboo (file HTML offline, hoặc nối server Bamboo vào Claude
   Code bằng `claude mcp add`, đã chạy thử thật). Các mục Studio và ChatGPT bên dưới bỏ phần bước

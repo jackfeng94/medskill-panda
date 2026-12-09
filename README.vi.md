@@ -17,7 +17,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 86](https://img.shields.io/badge/unit%20tests-86-11607a)](tests/)
+[![unit tests 90](https://img.shields.io/badge/unit%20tests-90-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -52,7 +52,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 | Lối vào | Bạn có gì | Bước duyệt |
 |---------|-----------|------------|
 | [Claude Code](#1-claude-code) (terminal, ứng dụng máy tính, claude.ai/code) | Plugin đầy đủ: 37 skill, agent Panda, lệnh tắt và hook | Hook cưỡng chế |
-| [Medskill Panda Studio](#2-medskill-panda-studio-trên-trình-duyệt-không-cần-gõ-lệnh) | Trang web chạy trên máy: dự án, tài liệu nguồn, Bamboo, trò chuyện với Panda; tự gọi Claude Code hoặc Codex | Có hook khi dùng Claude Code |
+| [Medskill Panda Studio](#2-medskill-panda-studio-trên-trình-duyệt-không-cần-gõ-lệnh) | Trang web chạy trên máy: dự án, tài liệu nguồn, Bamboo, trò chuyện với Panda; tự gọi Claude Code, Codex hoặc mô hình trên máy | Có hook khi dùng Claude Code |
 | [ChatGPT và Codex](#3-chatgpt-và-codex) | Gói 39 skill mang đi được (`openai/plugin/`), có cả Panda | Chỉ bằng hướng dẫn |
 | [Ứng dụng Bamboo](#4-chỉ-xem-bố-cục-bamboo) | Trình duyệt bố cục ngay trong chat (widget MCP), chỉ đọc | Không ghi file |
 
@@ -135,7 +135,30 @@ cài Codex CLI và đăng nhập bằng `codex login`.
    phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là duyệt nội dung.
 6. Kết quả hiện trong mục **File dự án** và trong thư mục `~/Medskill Panda Projects/`.
 
-**Kiểm tra:** góc trên bên phải trang hiện **Claude CLI** với chấm xanh.
+**Kiểm tra:** góc trên bên phải trang hiện **Claude CLI** với chấm xanh. Nút **VI | EN** cạnh đó đổi ngôn ngữ giao diện.
+
+**Tuỳ chọn: không tốn token, dùng mô hình chạy trên máy.** Studio có thể cho Claude Code chạy với
+một server mô hình trên máy bạn thay vì máy chủ của Anthropic. Dùng được với
+[Ollama](https://ollama.com) 0.14 trở lên, [LM Studio](https://lmstudio.ai) 0.4.1 trở lên, hoặc
+`llama-server` của llama.cpp; phần mềm khác có API kiểu Anthropic Messages (vLLM, proxy LiteLLM)
+thì chọn **URL tuỳ chỉnh**.
+
+1. Cài một trong các phần mềm trên và tải một model mạnh về gọi công cụ, ngữ cảnh từ 64k token
+   trở lên. Ví dụ với Ollama:
+
+   ```bash
+   ollama pull qwen3-coder
+   ```
+
+2. Bật server của phần mềm đó (Ollama tự chạy nền; trong LM Studio, bật local server).
+3. Ở ô **AI Engine** trong Studio, chọn **LLM trên máy (Ollama, LM Studio…)**, chọn phần mềm rồi
+   bấm **Tải danh sách**. Chọn model và gửi yêu cầu như bình thường.
+
+Hook, các bước duyệt và hộp cho phép công cụ vẫn hoạt động như cũ, và dữ liệu không rời khỏi máy.
+Có hai điểm khác: mô hình trên máy yếu hơn nhiều ở việc dài nhiều bước (có thể dừng giữa chừng hoặc
+chép sai số liệu, nên đọc kỹ kế hoạch và báo cáo kiểm tra), và không dùng được tìm kiếm web có sẵn
+của Claude. Studio chỉ kết nối tới server trên chính máy này (`127.0.0.1`/`localhost`); đặt
+`PANDA_LOCAL_LLM_ALLOW_REMOTE=1` nếu muốn dùng một máy khác trong mạng.
 
 ### 3. ChatGPT và Codex
 
@@ -276,7 +299,7 @@ Script vẽ khung cần Node.js và `pptxgenjs`.
 
 ## Medskill Panda Studio
 
-Một trang web chạy ngay trên máy của bạn, cho người không muốn dùng terminal. Studio dùng plugin
+Một trang web chạy ngay trên máy của bạn, giao diện tiếng Việt hoặc tiếng Anh, cho người không muốn dùng terminal. Studio dùng plugin
 trong thư mục này và điều khiển Claude Code (hoặc Codex) thay bạn.
 
 <div align="center">
@@ -421,6 +444,7 @@ Studio không lưu khoá nào; nó dùng tài khoản Claude Code hoặc Codex b
 | Plugin Claude Code | `claude plugin validate`; một phiên Panda thật; bộ unit test; ví dụ mẫu | — |
 | Studio với Claude Code | Chạy thật với tài khoản đã đăng nhập: dự án, gợi ý Bamboo, cho phép công cụ trên trình duyệt | Launcher trên Windows và macOS |
 | Studio với Codex | Đầu ra Codex mô phỏng (`studio/tests/test_codex.py`) | Chạy Codex đã đăng nhập |
+| Studio với mô hình trên máy | Claude Code thật chạy qua Studio với một server giả có API kiểu Anthropic: tên model, địa chỉ và khoá giả đến đúng, không gửi token đăng nhập thật | Model thật trên Ollama, LM Studio hoặc llama.cpp (máy kiểm tra không có GPU) |
 | Gói ChatGPT và Codex | Dựng lại từ `skills/` và so từng file trong test | Cài vào tài khoản ChatGPT |
 | Ứng dụng Bamboo | MCP qua HTTP, tìm kiếm, widget trên trình duyệt, một phiên Claude Code thật dùng nó qua `claude mcp add` | Chạy trong ChatGPT thật |
 

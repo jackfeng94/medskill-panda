@@ -30,7 +30,7 @@ The owner writes in Vietnamese. Answer in Vietnamese. Code, comments, commit mes
 | `hooks/hooks.json`, `run-hook.sh`, `*.py` | `route_prompt` (send slide requests to medical-deck), `plan_gate` (block build/ and out/ before the plan is approved), `slop_on_save` (lint and number check when a slide is saved), `talk.py` (shared helpers) |
 | `examples/demo-crs/` | Worked ENT example from simulated data: HTML deck, 12-slide PPTX, IMRaD manuscript, 8 charts |
 | `assets/` | Logo and README artwork; `assets/src/` holds the scripts that draw it (`platforms.py`, `swimlane.py`, `make_art.py`) and `screens/` the Studio and Bamboo screenshots used by `make_art.py` |
-| `studio/` | Medskill Panda Studio: `server.py` (127.0.0.1, token), `permission_mcp.py` (browser permission bridge), `codex_provider.py`, `web/`, script tests in `studio/tests/` (run by `tests/test_platforms.py`) |
+| `studio/` | Medskill Panda Studio: `server.py` (127.0.0.1, token), `permission_mcp.py` (browser permission bridge), `codex_provider.py`, `local_llm.py` (Claude Code against Ollama / LM Studio / llama.cpp on this computer), `web/` (interface text in `web/i18n.js`, Vietnamese source → English; wrap new strings in `t()`), script tests in `studio/tests/` (run by `tests/test_platforms.py`) |
 | `openai/` | `tools/build_plugin.py` (needs PyYAML) generates `plugin/` from `skills/`; never edit `plugin/` by hand, rebuild into a fresh folder and replace it. `mcp/server.py` is the Bamboo MCP app (127.0.0.1:8766/mcp) |
 | `.agents/plugins/marketplace.json` | OpenAI marketplace entry pointing to `./openai/plugin` |
 | `docs/GUIDE.md`, `docs/HUONG-DAN.md` | Beginner guides (EN, VI) |

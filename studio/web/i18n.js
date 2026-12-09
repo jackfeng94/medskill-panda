@@ -1,0 +1,122 @@
+// Interface language for Studio: Vietnamese (the source text) or English.
+// Static text in index.html is translated by walking the page once and remembering the
+// Vietnamese original of each text node and placeholder; text built by app.js goes through t().
+// The choice is kept in localStorage. Nothing here changes the language of slides or papers.
+'use strict';
+const EN={
+// sidebar and top bar
+'＋ Dự án mới':'＋ New project','Tổng quan':'Overview','Thư viện skill':'Skill library','File dự án':'Project files',
+'DỰ ÁN CỦA BẠN':'YOUR PROJECTS','⚙   Cài đặt & kết nối':'⚙   Setup & connection','Cài đặt & kết nối':'Setup & connection',
+'Đang kiểm tra':'Checking','Kết nối':'Connect','Chưa kết nối AI':'No AI connected',
+// home
+'Nghiên cứu khoa học.':'Scientific research.','Một không gian làm việc.':'One workspace.',
+'Từ câu hỏi nghiên cứu đến bài báo, slide và scientific poster. Sử dụng các skill trong plugin Medskill Panda với Claude Code, OpenAI Codex hoặc mô hình chạy trên máy, có quy trình kiểm chứng và phê duyệt rõ ràng.':
+ 'From a research question to a paper, slides and a scientific poster. Uses the Medskill Panda skills with Claude Code, OpenAI Codex or a model on your own computer, with clear checking and approval steps.',
+'✧   Mở Panda Agent':'✧   Open Panda Agent','Khám phá Bamboo ↗':'Explore Bamboo ↗',
+'Bạn muốn thực hiện công việc gì?':'What would you like to do?','Tất cả skill →':'All skills →',
+'Agent không tự phê duyệt plan, không bịa kết quả nghiên cứu và không tự cấp quyền cho thao tác cần người dùng cho phép.':
+ 'The agent never approves a plan for you, never invents research results and never grants itself permission for an action you must allow.',
+'Skill tích hợp':'Skills','Bố cục slide':'Slide layouts','Mẫu poster':'Poster layouts','Style khoa học':'Styles','Bắt đầu →':'Start →',
+'Tổng quan tài liệu':'Literature review','Tìm kiếm, đánh giá và tổng hợp bằng chứng khoa học.':'Search, appraise and synthesise the evidence.',
+'Viết bài báo khoa học':'Write a paper','Manuscript, abstract, discussion, peer review.':'Manuscript, abstract, discussion, peer review.',
+'Thiết kế PowerPoint':'PowerPoint talk','Journal club, seminar, báo cáo PhD, hội nghị.':'Journal club, seminar, PhD report, conference.',
+'Poster hội nghị, khổ in và e-poster.':'Conference poster, print size or e-poster.',
+'Nghiên cứu Dry Lab / Wet Lab':'Dry lab / wet lab research','Lập kế hoạch, phân tích nghiên cứu và trình bày kết quả.':'Plan, analyse and present results.',
+'Đề cương PhD / Grant':'PhD proposal / grant','Research gap, specific aims, phương pháp và timeline.':'Research gap, specific aims, methods and timeline.',
+'Thực hiện tổng quan tài liệu về: ':'Do a literature review on: ','Hỗ trợ viết bài báo khoa học dựa trên tài liệu đã cung cấp. ':'Help me write a paper from the sources provided. ',
+'Tạo bài thuyết trình khoa học từ tài liệu nguồn. ':'Make a scientific talk from the source files. ','Thiết kế scientific poster từ tài liệu nguồn. ':'Design a scientific poster from the source files. ',
+'Hỗ trợ nghiên cứu dry lab / wet lab. Mục tiêu: ':'Help with dry lab / wet lab research. Goal: ','Xây dựng đề cương nghiên cứu. Mục tiêu: ':'Draft a research proposal. Goal: ',
+// agent page
+'Chọn workflow, nhập yêu cầu và làm việc theo từng vòng hội thoại.':'Choose a workflow, type your request and work through it turn by turn.',
+'Tiếp tục trong Terminal ↗':'Continue in Terminal ↗','Chưa chọn dự án':'No project selected','Tạo dự án để bắt đầu':'Create a project to start','Phiên mới':'New session',
+'Chào bạn, tôi là Panda.':'Hello, I am Panda.','Chọn loại công việc ở bên phải, tải tài liệu nguồn và mô tả mục tiêu của bạn.':'Choose the kind of work on the right, add your sources and describe your goal.',
+'Chọn workflow, thêm tài liệu và mô tả mục tiêu nghiên cứu.':'Choose a workflow, add your sources and describe your research goal.',
+'Đang chạy...':'Running...','Dừng':'Stop','Ví dụ: Tạo 15 slide journal club từ bài báo đã tải lên...':'Example: Make a 15-slide journal club from the uploaded paper...',
+'Tôi có quyền sử dụng tài liệu và đã khử định danh dữ liệu bệnh nhân. Tôi đồng ý nhà cung cấp AI đã chọn xử lý nội dung theo tài khoản hiện có.':
+ 'I may use these sources and patient data is de-identified. I agree that the AI provider I chose processes this content under my account.',
+'Sao chép prompt':'Copy prompt','Gửi cho Agent ↑':'Send to Agent ↑','Cấu hình công việc':'Job settings','Tự động chọn skill':'Choose skill automatically',
+'Ngôn ngữ đầu ra':'Output language','Định dạng':'Format','AI Engine':'AI engine','LLM trên máy (Ollama, LM Studio…)':'Local model (Ollama, LM Studio…)',
+'Claude: quyền công cụ theo cấu hình Claude.':'Claude: tool permissions follow your Claude settings.',
+'Codex: workspace-write, không nâng quyền. Model theo cấu hình Codex.':'Codex: workspace-write, no escalation. Model follows your Codex settings.',
+'Claude Code chạy với mô hình trên máy bạn: không tốn token, nhưng yếu hơn ở việc dài nhiều bước. Luôn đọc kỹ kế hoạch và báo cáo kiểm tra.':
+ 'Claude Code runs with a model on your computer: no paid tokens, but weaker at long multi-step work. Always read the plan and the audit report.',
+'Model (Claude)':'Model (Claude)','Theo cấu hình Claude':'From your Claude settings',
+'Phần mềm':'Server','Địa chỉ server':'Server address','Model trên máy':'Local model','Tải danh sách':'Load list',
+'Gõ hoặc chọn tên model':'Type or pick a model name','Đang hỏi server...':'Asking the server...',
+'Không kết nối được server. Hãy mở phần mềm và bật server, rồi bấm Tải danh sách.':'Cannot reach the server. Open the app, start its server, then click Load list.',
+'Server chạy nhưng chưa có model nào. Tải một model trong phần mềm đó trước.':'The server is running but has no model. Download one in that app first.',
+'model sẵn sàng':'models available','URL tuỳ chỉnh':'Custom URL',
+'Bamboo · thiết kế':'Bamboo · design','Bố cục (ID)':'Layout (ID)','S002 hoặc P001':'S002 or P001','Phong cách':'Style','Tự động chọn':'Choose automatically',
+'Yêu cầu bổ sung':'Extra requirements','Ví dụ: A0 dọc, 15 phút, mẫu hội nghị...':'Example: A0 portrait, 15 minutes, congress template...',
+'Xem thư viện bố cục ↗':'Open the layout library ↗',
+'Cấu hình workflow được áp dụng ở đầu phiên; khi tiếp tục hội thoại, hãy nêu thay đổi trong tin nhắn.':'These settings apply when a session starts; later, state any change in your message.',
+'Tài liệu nguồn':'Source files','Thêm tài liệu':'Add files','PDF, DOCX, PPTX, CSV, hình ảnh · tối đa 25 MB/tệp':'PDF, DOCX, PPTX, CSV, images · up to 25 MB each',
+'Kết quả':'Results','Xem tất cả':'See all','Hoạt động':'Activity','Xóa hiển thị':'Clear','Chưa có hoạt động.':'No activity yet.',
+// bamboo, skills, files
+'188 slide · 24 poster · 7 style khoa học. Chọn ID để dùng trong Agent.':'188 slides · 24 posters · 7 styles. Pick an ID to use with the Agent.',
+'Mở Bamboo đầy đủ ↗':'Open full Bamboo ↗','Tìm RCT, RNA-seq, Western blot, ALI...':'Search RCT, RNA-seq, Western blot, ALI...','Tất cả nhóm':'All groups',
+'Dùng bố cục này →':'Use this layout →','Không tìm thấy bố cục phù hợp.':'No matching layout.',
+'Danh mục được đọc trực tiếp từ plugin đang chạy.':'Read directly from the running plugin.','Tìm skill...':'Search skills...','Tất cả':'All',
+'Sử dụng skill →':'Use skill →','Không tìm thấy skill.':'No skill found.',
+'Danh sách tài liệu nguồn và các file thực sự có trong thư mục dự án.':'Source files and the files that actually exist in the project folder.',
+'Làm mới':'Refresh','Chưa có tệp.':'No files yet.','Tải ↓':'Download ↓','Dự án:':'Project:','Chưa có dự án.':'No projects yet.',
+// setup
+'Studio hỗ trợ Claude Code, OpenAI Codex và mô hình chạy trên máy, không yêu cầu dán API key vào giao diện.':'Studio works with Claude Code, OpenAI Codex and models on your own computer; you never paste an API key here.',
+'Kiểm tra lại':'Check again','Trạng thái môi trường':'Environment',
+'Phát hiện CLI không đồng nghĩa đã đăng nhập. Lần chạy đầu có thể cần xác thực nhà cung cấp đã chọn.':'Finding a CLI does not mean you are signed in. The first run may ask you to sign in.',
+'Kết nối Claude Code':'Connect Claude Code','1. Cài Claude Code theo tài liệu chính thức.':'1. Install Claude Code from the official docs.',
+'Hướng dẫn cài đặt ↗':'Install guide ↗','2. Trong Terminal, đăng nhập và kiểm tra:':'2. In a terminal, sign in and check:',
+'Kết nối OpenAI Codex':'Connect OpenAI Codex','Cài Codex CLI từ tài liệu chính thức, đăng nhập tài khoản đủ điều kiện rồi chạy:':'Install the Codex CLI from the official docs, sign in with an eligible account, then run:',
+'Codex dùng sandbox workspace-write, không nâng quyền trong Studio. Dùng Terminal khi cần tương tác gốc. Không trộn phiên Claude và Codex.':
+ 'Codex uses a workspace-write sandbox with no escalation in Studio. Use a terminal when you need its own prompts. Do not mix Claude and Codex sessions.',
+'3. Mở lại Studio hoặc nhấn Kiểm tra lại. Plugin được nạp từ bản ZIP đã giải nén.':'3. Restart Studio or click Check again. The plugin is loaded from the unzipped folder.',
+'Mô hình chạy trên máy':'Models on your computer',
+'Cần Claude Code (không cần đăng nhập Anthropic) và một phần mềm có API /v1/messages: Ollama 0.14+, LM Studio 0.4.1+ hoặc llama.cpp server. Tải một model, bật server, rồi chọn “LLM trên máy” trong Agent.':
+ 'Needs Claude Code (no Anthropic sign-in) and an app with the /v1/messages API: Ollama 0.14+, LM Studio 0.4.1+ or llama.cpp server. Download a model, start the server, then choose “Model on this computer” in the Agent.',
+'Nên dùng model mạnh về gọi công cụ, ngữ cảnh từ 64k token trở lên (ví dụ qwen3-coder, gpt-oss). Model nhỏ thường dừng giữa chừng hoặc ghi sai số liệu. Tìm kiếm web có sẵn của Claude không dùng được.':
+ 'Use a model that is good at tool use, with a context of 64k tokens or more (for example qwen3-coder, gpt-oss). Small models often stop half-way or get numbers wrong. Claude’s built-in web search is not available.',
+'Quyền và bảo mật':'Permissions and security',
+'Studio chạy trên 127.0.0.1, không mở cổng công khai. Các yêu cầu công cụ cần phê duyệt sẽ xuất hiện trong Agent; quyết định chỉ áp dụng một lần. Quyền đã cấu hình sẵn trong Claude Code vẫn có hiệu lực.':
+ 'Studio runs on 127.0.0.1 and opens no public port. Tool requests that need approval appear in the Agent; each decision applies once. Permissions already set in Claude Code still apply.',
+'File nguồn và phiên chat được lưu cục bộ, nhưng nội dung cần thiết có thể được gửi đến Claude / OpenAI hoặc dịch vụ do bạn cấp quyền; với mô hình chạy trên máy, nội dung ở lại trên máy bạn. Không đưa thông tin bệnh nhân định danh, dữ liệu mật hoặc tài liệu không được phép xử lý.':
+ 'Source files and chats are stored locally, but content may be sent to Claude, OpenAI or a service you allow. With a model on your computer, it stays on your computer. Never add identifiable patient data, confidential data or files you may not process.',
+'Giới hạn':'Limits',
+'Giao diện không thay thế quyền và bước kiểm chứng của plugin. Một số connector yêu cầu tương tác gốc của Claude; dùng “Tiếp tục trong Terminal” khi bị chặn. Không tự cài đặt dependency của từng skill; Claude có thể yêu cầu bạn phê duyệt lệnh cài.':
+ 'This page does not replace the plugin’s permissions and checks. Some connectors need Claude’s own prompts; use “Continue in Terminal” when blocked. Studio does not install skill dependencies; Claude may ask you to approve an install command.',
+'Không có CLI AI, bạn vẫn có thể duyệt Bamboo và chuẩn bị prompt.':'Without an AI CLI you can still browse Bamboo and prepare prompts.',
+'Đã phát hiện CLI':'CLI found','Chưa tìm thấy':'Not found',
+// dialog and messages
+'Tạo dự án mới':'New project','Tên dự án':'Project name','Ví dụ: Nasal epithelial immunity':'Example: Nasal epithelial immunity','Hủy':'Cancel','Tạo dự án':'Create project',
+'Bạn':'You','Trạng thái':'Status','Phiên':'Session','có thể tiếp tục':'can be resumed','Sẵn sàng mở phiên mới':'Ready for a new session',
+'Hãy đợi hoặc dừng lượt chạy hiện tại trước khi đổi dự án.':'Wait for or stop the current run before switching projects.',
+'Nhập tên dự án.':'Enter a project name.','Đã sao chép.':'Copied.','Nhập nội dung yêu cầu trước.':'Type your request first.','Nhập nội dung yêu cầu.':'Type your request.',
+'Xác nhận quyền sử dụng dữ liệu và xử lý bởi AI đã chọn.':'Confirm you may use the data and that the chosen AI may process it.',
+'Chọn hoặc gõ tên model trên máy.':'Pick or type the local model name.',
+'Đang kết nối AI...':'Connecting to the AI...','Yêu cầu cấp quyền:':'Permission request:',
+'Xem toàn bộ tham số trước khi cho phép. Quyết định này không phải duyệt nội dung nghiên cứu. Yêu cầu tự từ chối nếu hết thời gian.':
+ 'Read every parameter before allowing. This is not approval of the research content. The request is refused automatically if it times out.',
+'Từ chối':'Deny','Cho phép một lần':'Allow once','Đang chờ bạn cấp quyền...':'Waiting for your permission...','Agent đang xử lý...':'Agent is working...',
+'Lỗi:':'Error:','Lượt chạy đã kết thúc.':'Run finished.','Đã dừng lượt chạy.':'Run stopped.','Kết nối:':'Connection:',
+'Hãy đợi lượt chạy kết thúc trước khi thêm tài liệu.':'Wait for the run to finish before adding files.','vượt quá 25 MB.':'is over 25 MB.','Đã thêm tài liệu nguồn.':'Source files added.',
+'Hãy kết thúc lượt chạy hiện tại.':'Finish the current run first.','Chọn dự án trước.':'Choose a project first.',
+'Đã sao chép lệnh. Dán vào Terminal để mở phiên AI. Đóng Terminal trước khi quay lại Studio.':'Command copied. Paste it into a terminal to open the AI session. Close that terminal before returning to Studio.',
+'Mở phiên mới? Lịch sử hiển thị trong Studio sẽ bị xóa, nhưng file dự án được giữ nguyên.':'Start a new session? The chat shown in Studio is cleared; project files are kept.',
+'Không kết nối được Studio:':'Cannot reach Studio:','Đã chọn':'Selected','Thiết kế scientific poster':'Design a scientific poster','Tạo bài thuyết trình':'Make a talk',
+'theo bố cục Bamboo':'with Bamboo layout','Tệp nguồn':'Source','Tệp dự án':'Project file',
+};
+let LANG=localStorage.getItem('panda-lang')||((navigator.language||'').toLowerCase().startsWith('vi')?'vi':'en');
+function t(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;}
+const I18N_NODES=[],I18N_ATTRS=[];
+(function collect(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){const s=n.nodeValue.trim();if(s&&EN[s]!==undefined)I18N_NODES.push([n,n.nodeValue,s]);}
+ for(const e of document.querySelectorAll('[placeholder],[title],[aria-label]'))for(const a of ['placeholder','title','aria-label']){const v=e.getAttribute(a);if(v&&EN[v]!==undefined)I18N_ATTRS.push([e,a,v]);}
+})();
+function applyLang(){
+ document.documentElement.lang=LANG;
+ for(const [n,orig,key] of I18N_NODES)n.nodeValue=orig.replace(key,t(key));
+ for(const [e,a,v] of I18N_ATTRS)e.setAttribute(a,t(v));
+ document.querySelectorAll('#langSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
+}
+function setLang(l){LANG=l==='en'?'en':'vi';localStorage.setItem('panda-lang',LANG);applyLang();if(typeof onLangChange==='function')onLangChange();}
+applyLang();
