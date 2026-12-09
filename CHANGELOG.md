@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **README có mục "Cài đặt và sử dụng từng bước"** cho bốn cách dùng: Claude Code, Studio,
+  ChatGPT/Codex, và chỉ xem bố cục Bamboo (file HTML offline, hoặc nối server Bamboo vào Claude
+  Code bằng `claude mcp add`, đã chạy thử thật). Các mục Studio và ChatGPT bên dưới bỏ phần bước
+  trùng lặp, chỉ còn mô tả và liên kết về hướng dẫn.
 - **Sơ đồ "Dùng Medskill Panda ở đâu" làm lại:** ít chữ hơn, chữ to hơn (nhỏ nhất 19 px thay vì
   13–14 px). Mỗi lối vào chỉ còn tên, nơi chạy, lệnh và một dòng về cách giữ bước duyệt; ba làn
   slide, poster, bài báo mỗi làn hai dòng (bố cục và định dạng xuất). Câu chữ viết lại cho tự nhiên.

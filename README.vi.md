@@ -12,8 +12,8 @@ Phỏng vấn bạn, cùng bạn lập kế hoạch bài nói, đối chiếu m�
 hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay trên máy, hoặc trong ChatGPT và Codex.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#cài-trong-claude-code)
-[![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-skills-4a5a6a)](#chatgpt-và-codex)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#1-claude-code)
+[![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-skills-4a5a6a)](#3-chatgpt-và-codex)
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
@@ -51,45 +51,138 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 
 | Lối vào | Bạn có gì | Bước duyệt |
 |---------|-----------|------------|
-| [Claude Code](#cài-trong-claude-code) (terminal, ứng dụng máy tính, claude.ai/code) | Plugin đầy đủ: 37 skill, agent Panda, lệnh tắt và hook | Hook cưỡng chế |
-| [Medskill Panda Studio](#medskill-panda-studio) | Trang web chạy trên máy: dự án, tài liệu nguồn, Bamboo, trò chuyện với Panda; tự gọi Claude Code hoặc Codex | Có hook khi dùng Claude Code |
-| [ChatGPT và Codex](#chatgpt-và-codex) | Gói 39 skill mang đi được (`openai/plugin/`), có cả Panda | Chỉ bằng hướng dẫn |
-| [Ứng dụng Bamboo](#bố-cục-bamboo) | Trình duyệt bố cục ngay trong chat (widget MCP), chỉ đọc | Không ghi file |
+| [Claude Code](#1-claude-code) (terminal, ứng dụng máy tính, claude.ai/code) | Plugin đầy đủ: 37 skill, agent Panda, lệnh tắt và hook | Hook cưỡng chế |
+| [Medskill Panda Studio](#2-medskill-panda-studio-trên-trình-duyệt-không-cần-gõ-lệnh) | Trang web chạy trên máy: dự án, tài liệu nguồn, Bamboo, trò chuyện với Panda; tự gọi Claude Code hoặc Codex | Có hook khi dùng Claude Code |
+| [ChatGPT và Codex](#3-chatgpt-và-codex) | Gói 39 skill mang đi được (`openai/plugin/`), có cả Panda | Chỉ bằng hướng dẫn |
+| [Ứng dụng Bamboo](#4-chỉ-xem-bố-cục-bamboo) | Trình duyệt bố cục ngay trong chat (widget MCP), chỉ đọc | Không ghi file |
 
 Skill ở mọi nơi là một. Khác nhau ở mức cưỡng chế: chỉ Claude Code chạy hook để thật sự chặn
 việc dựng slide khi kế hoạch chưa được duyệt.
 
-## Cài trong Claude Code
+## Cài đặt và sử dụng từng bước
 
-Lần đầu dùng? [Hướng dẫn từng bước](docs/HUONG-DAN.md) đi từ cài Claude Code, đăng nhập đến
-bài thuyết trình đầu tiên.
+Chọn một cách. Chưa biết chọn gì? Bắt đầu với **Claude Code**: đây là bản đầy đủ nhất. Nếu chưa
+từng dùng terminal, [hướng dẫn cho người mới](docs/HUONG-DAN.md) chỉ từng cú bấm.
 
-```bash
-claude plugin marketplace add jackfeng94/medskill-panda
-```
+### 1. Claude Code
 
-```bash
-claude plugin install medskill-panda@medskill-panda
-```
+Cần một gói Claude trả phí. Có Python 3.8+ thì hook mới chạy; không có thì hook tự im lặng.
 
-Hoặc gõ trong phiên Claude Code: `/plugin marketplace add jackfeng94/medskill-panda` rồi
-`/plugin install medskill-panda@medskill-panda`.
+1. Cài Claude Code. macOS hoặc Linux:
 
-Cập nhật bản mới:
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
 
-```bash
-claude plugin marketplace update medskill-panda
-```
+   Windows (PowerShell):
 
-Chạy thử từ bản clone:
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
 
-```bash
-git clone https://github.com/jackfeng94/medskill-panda.git
-```
+2. Tạo một thư mục cho bài nói, mở terminal trong thư mục đó rồi chạy Claude Code. Lần đầu sẽ có
+   bước đăng nhập.
 
-```bash
-claude --plugin-dir ./medskill-panda
-```
+   ```bash
+   claude
+   ```
+
+3. Cài plugin, gõ ngay trong phiên Claude Code đó:
+
+   ```text
+   /plugin marketplace add jackfeng94/medskill-panda
+   ```
+
+   ```text
+   /plugin install medskill-panda@medskill-panda
+   ```
+
+   Thoát (`/exit`) rồi chạy lại `claude` để plugin được nạp.
+4. Gõ yêu cầu bằng lời thường:
+
+   ```text
+   Làm journal club 15 phút bằng PowerPoint từ trial.pdf, tiếng Việt
+   ```
+
+5. Trả lời các câu hỏi, đọc `plan.md` và duyệt. File kết quả nằm trong `out/`, kèm báo cáo những
+   gì đã và chưa kiểm chứng.
+
+**Kiểm tra:** lệnh `/agents` có `medskill-panda:panda`. Muốn Panda tự chọn skill cho cả phiên:
+`claude --agent medskill-panda:panda`. Cập nhật về sau: `/plugin marketplace update medskill-panda`.
+Plugin dùng được cả trong ứng dụng Claude trên máy tính và trên claude.ai/code. Muốn thử bản tải
+về mà không cài: `claude --plugin-dir ./medskill-panda`.
+
+### 2. Medskill Panda Studio (trên trình duyệt, không cần gõ lệnh)
+
+Cần Python 3.9+ và Claude Code đã cài, đã đăng nhập một lần (bước 1 và 2 ở trên). Nếu dùng Codex:
+cài Codex CLI và đăng nhập bằng `codex login`.
+
+1. Tải repo này: trên GitHub bấm **Code → Download ZIP**, rồi giải nén. Đừng chạy ngay bên trong
+   file ZIP.
+2. Mở Studio từ thư mục vừa giải nén: bấm đúp `Start Medskill Panda.command` (macOS) hoặc
+   `Start Medskill Panda.bat` (Windows). Trên Linux, hoặc khi máy chặn bấm đúp, chạy lệnh này trong
+   thư mục đó:
+
+   ```bash
+   python3 -B studio/server.py
+   ```
+
+   Trình duyệt mở trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
+3. Bấm **Dự án mới**.
+4. Thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh), chọn workflow, ngôn ngữ
+   và định dạng ở cột phải, đánh dấu ô đồng ý xử lý dữ liệu, gõ yêu cầu rồi bấm **Gửi cho Agent**.
+5. Trả lời Panda trong khung chat. Khi cần chạy công cụ, một hộp hiện đúng yêu cầu đó: bấm **Cho
+   phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là duyệt nội dung.
+6. Kết quả hiện trong mục **File dự án** và trong thư mục `~/Medskill Panda Projects/`.
+
+**Kiểm tra:** góc trên bên phải trang hiện **Claude CLI** với chấm xanh.
+
+### 3. ChatGPT và Codex
+
+Cần Codex CLI hoặc ứng dụng ChatGPT trên máy tính có hỗ trợ plugin.
+
+1. Tải repo này về máy (Download ZIP hoặc `git clone`).
+2. Trong thư mục đó, thêm repo làm marketplace plugin, nếu phiên bản Codex của bạn có lệnh này:
+
+   ```bash
+   codex plugin marketplace add .
+   ```
+
+3. Mở mục Plugins, chọn **Medskill Panda** và cài. Khởi động lại ứng dụng nếu chưa thấy.
+4. Hỏi bằng lời thường:
+
+   ```text
+   Dùng Medskill Panda làm slide journal club từ bài báo đính kèm. Cho xem kế hoạch trước.
+   ```
+
+Ở đây không có hook, nên không có gì chặn việc dựng slide khi kế hoạch chưa duyệt: hãy yêu cầu
+xem kế hoạch trước và tự kiểm tra. Gói này chưa được cài thử vào một tài khoản ChatGPT đã đăng nhập.
+
+### 4. Chỉ xem bố cục Bamboo
+
+Không cần cài: mở `skills/presentation-bamboo/assets/medskill-panda-bamboo.html` bằng trình duyệt,
+tìm kiếm (ví dụ *journal club* hoặc *RCT*), lọc theo style rồi sao chép prompt dùng sẵn vào bất kỳ
+cuộc chat nào.
+
+Muốn xem bố cục ngay trong Claude Code:
+
+1. Chạy server Bamboo từ thư mục repo và để nó chạy:
+
+   ```bash
+   python3 -B openai/mcp/server.py
+   ```
+
+2. Ở một terminal khác, nối server vào Claude Code:
+
+   ```bash
+   claude mcp add --transport http bamboo http://127.0.0.1:8766/mcp
+   ```
+
+3. Mở `claude` rồi hỏi: *"Dùng bamboo tìm bố cục journal club."* Claude trả lời bằng mã như
+   *S085 Journal club five slides*.
+
+Server chỉ đọc danh mục: không giữ dữ liệu người dùng, không ghi file, không gọi ra ngoài. Widget
+cho ChatGPT mới là bản thử chạy trên máy, chưa triển khai ở đâu.
 
 ## Bắt đầu nhanh
 
@@ -176,12 +269,8 @@ Ba cách xem danh mục:
 - **Trong bất kỳ cuộc chat nào:** *"Cho xem bố cục Bamboo cho journal club 5 slide"*.
 - **Offline:** mở `skills/presentation-bamboo/assets/medskill-panda-bamboo.html` bằng trình duyệt.
   Tìm kiếm, lọc theo nhóm hoặc style, sao chép prompt.
-- **Như một ứng dụng trong chat:** `openai/mcp/server.py` là một MCP server nhỏ
-  (`http://127.0.0.1:8766/mcp`) có hai công cụ `browse_bamboo`, `get_bamboo_layout` và một widget.
-  Server không giữ dữ liệu người dùng, không ghi file, không gọi ra ngoài. Đây là bản thử chạy trên
-  máy, chưa triển khai ở đâu; nút *Use in conversation* của widget chỉ hoạt động khi ứng dụng chat
-  trả lời lời chào của widget, nếu không thì dùng *Copy selection*. Xem
-  [`openai/mcp/README.md`](openai/mcp/README.md).
+- **Như một ứng dụng:** `openai/mcp/server.py` đưa danh mục vào Claude Code hoặc widget trong chat;
+  xem [từng bước](#4-chỉ-xem-bố-cục-bamboo) và [`openai/mcp/README.md`](openai/mcp/README.md).
 
 Script vẽ khung cần Node.js và `pptxgenjs`.
 
@@ -194,21 +283,7 @@ trong thư mục này và điều khiển Claude Code (hoặc Codex) thay bạn.
 <img src="assets/studio.vi.232c698e.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần cấu hình công việc và tài liệu nguồn; bên dưới là trang tổng quan, một yêu cầu cho phép dùng công cụ, câu hỏi brief và trang Bamboo" width="100%">
 </div>
 
-1. Cài Python 3.9+ và Claude Code, đăng nhập một lần trong terminal (`claude auth login`).
-   Nếu dùng Codex: cài Codex CLI và chạy `codex login`.
-2. Mở Studio từ thư mục plugin: bấm đúp `Start Medskill Panda.command` (macOS) hoặc
-   `Start Medskill Panda.bat` (Windows), hoặc chạy:
-
-   ```bash
-   python3 -B studio/server.py
-   ```
-
-   Trên Linux, `sh start-studio.sh` làm việc tương tự. Studio in ra địa chỉ `127.0.0.1` và tự mở.
-3. Tạo dự án, thêm tài liệu nguồn được phép dùng và đã khử định danh, chọn workflow, ngôn ngữ,
-   định dạng, đánh dấu ô đồng ý xử lý dữ liệu rồi gửi yêu cầu.
-4. Trả lời câu hỏi của Panda. Khi Claude cần dùng công cụ (ghi file, chạy script), Studio hiện
-   đúng yêu cầu đó để bạn cho phép một lần hoặc từ chối. **Cho phép công cụ không phải là duyệt
-   nội dung**: brief, kế hoạch và bản cuối vẫn duyệt trong cuộc trò chuyện.
+Cách cài và mở: xem [từng bước](#2-medskill-panda-studio-trên-trình-duyệt-không-cần-gõ-lệnh).
 
 Dự án lưu ở `~/Medskill Panda Projects/` (đổi bằng `PANDA_STUDIO_HOME`). Studio chỉ nghe ở
 `127.0.0.1` với mã truy cập riêng cho mỗi lần mở, không lưu khoá API, không đăng gì lên mạng; đừng
@@ -216,18 +291,14 @@ mở nó ra mạng ngoài. Với Codex không có hook và không có cầu nố
 chạy trong sandbox riêng, tắt mạng, và các bước duyệt chỉ là hướng dẫn. Chi tiết và xử lý sự cố:
 [`studio/README.md`](studio/README.md).
 
-## ChatGPT và Codex
+## Gói ChatGPT và Codex
 
 `openai/plugin/` là bản mang đi được, dựng từ cùng bộ skill: 37 workflow cộng Panda và
 `scientific-writer-init` dưới dạng skill, tổng 39. Gói này không có hook, lệnh tắt hay Studio, nên
 các bước duyệt là hướng dẫn viết sẵn để mô hình làm theo, không bị cưỡng chế.
 `.agents/plugins/marketplace.json` trỏ đến gói này.
 
-- **Codex hoặc ứng dụng ChatGPT trên máy tính:** từ bản clone của repo, thêm nó làm marketplace
-  plugin (`codex plugin marketplace add .` nếu phiên bản Codex của bạn hỗ trợ), rồi cài
-  *Medskill Panda* trong mục Plugins.
-- **Sau đó hỏi bằng lời thường:** *"Dùng Medskill Panda lập kế hoạch poster khoa học từ bài báo
-  đính kèm."*
+Cách cài: xem [từng bước](#3-chatgpt-và-codex).
 
 Gói này chưa phải bản đã phát hành trên ChatGPT và chưa được cài thử vào một tài khoản ChatGPT đã
 đăng nhập. Một số skill gọi script cục bộ, cần Python, Node.js hoặc LaTeX trên máy chạy chúng.
@@ -351,7 +422,7 @@ Studio không lưu khoá nào; nó dùng tài khoản Claude Code hoặc Codex b
 | Studio với Claude Code | Chạy thật với tài khoản đã đăng nhập: dự án, gợi ý Bamboo, cho phép công cụ trên trình duyệt | Launcher trên Windows và macOS |
 | Studio với Codex | Đầu ra Codex mô phỏng (`studio/tests/test_codex.py`) | Chạy Codex đã đăng nhập |
 | Gói ChatGPT và Codex | Dựng lại từ `skills/` và so từng file trong test | Cài vào tài khoản ChatGPT |
-| Ứng dụng Bamboo | MCP JSON-RPC qua HTTP, tìm kiếm, widget trên trình duyệt | Chạy trong ChatGPT thật |
+| Ứng dụng Bamboo | MCP qua HTTP, tìm kiếm, widget trên trình duyệt, một phiên Claude Code thật dùng nó qua `claude mcp add` | Chạy trong ChatGPT thật |
 
 ## Phát triển
 
