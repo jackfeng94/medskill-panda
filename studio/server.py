@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse, base64, hashlib, hmac, http.server, json, mimetypes, os, re, secrets, shlex, shutil, signal, subprocess, sys, threading, time, urllib.parse, uuid, webbrowser
 from pathlib import Path
 import codex_provider
+import connect
 import local_llm
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -126,9 +127,9 @@ def run_worker(run,body):
             env=local_llm.child_env(env,lp,lm);args+=['--model',lm]
             run.event('status','Starting Claude Code with Medskill Panda plugin on '+lp['label']+' ('+lm+', '+lp['url']+'); Manual permissions.')
         else:
-            model=body.get('model','default')
-            if model in ('sonnet','opus','haiku'):args+=['--model',model]
-            run.event('status','Starting Claude Code with Medskill Panda plugin; Manual permissions.')
+            model=connect.claude_model(body.get('model'))
+            if model:args+=['--model',model]
+            run.event('status','Starting Claude Code with Medskill Panda plugin'+(' ('+model+')' if model else '')+'; Manual permissions.')
         # Avoid exposing the server's UI token in the child environment; bridge uses its own per-run secret.
         proc=subprocess.Popen(args,cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace',bufsize=1,env=env)
         with LOCK:run.proc=proc
@@ -236,6 +237,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/api/catalog':return self.respond(200,CATALOG)
             if path=='/api/status':
                 return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0]})
+            if path=='/api/codex-models':return self.respond(200,connect.codex_models())
             if path=='/api/local-models':
                 return self.respond(200,local_llm.list_models(params.get('server',['ollama'])[0],params.get('url',[''])[0]))
             if path=='/api/projects':
@@ -298,6 +300,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if provider=='local':
                     lp=local_llm.resolve(str(d.get('local_server','')),str(d.get('local_url','')))
                     local={'server':lp['id'],'url':lp['url'],'model':local_llm.check_model(d.get('local_model'))}
+                if provider=='claude':connect.claude_model(d.get('model'))
+                if provider=='codex':codex_provider.check_model(d.get('codex_model'))
                 previous=project.get('provider') or ('claude' if project.get('session') else None)
                 if previous and previous!=provider:raise ValueError('This project session belongs to another provider. Start a new session or project to switch.')
                 if not (codex_provider.find_cli() if provider=='codex' else find_cli()):raise ValueError('Selected CLI not installed or not found on PATH. See Setup.')
@@ -310,6 +314,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         p['messages'].append({'role':'user','text':str(d.get('prompt','')),'time':time.time()})
                     update_project(pid,record)
                 threading.Thread(target=run_worker,args=(run,d),daemon=True).start();return self.respond(201,{'id':run.id})
+            if path=='/api/check':
+                # One-click checks: fixed commands only, nothing from the request reaches a command line.
+                target=d.get('target')
+                if target=='claude':return self.respond(200,connect.check_claude(find_cli()))
+                if target=='codex':return self.respond(200,connect.check_codex(codex_provider.find_cli()))
+                if target=='local':return self.respond(200,local_llm.list_models(str(d.get('server','ollama')),str(d.get('url',''))))
+                raise ValueError('Unknown check')
+            if path=='/api/login':
+                target=d.get('target')
+                return self.respond(200,connect.start_login(target,codex_provider.find_cli() if target=='codex' else find_cli()))
             if path=='/api/decision':
                 r=RUNS.get(d.get('run'));decision=d.get('decision')
                 if decision not in ('allow','deny') or not r:raise ValueError('Invalid permission decision')
@@ -334,11 +348,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if any(r.pid==pid and r.status=='running' for r in RUNS.values()):raise ValueError('Stop the current run first')
                 if provider=='codex':
                     args=[cli,'resume',p['session']] if p.get('session') else [cli,'Use the Medskill Panda instructions at '+str(ROOT/'openai/plugin/skills/panda-agent/SKILL.md')]
+                    cm=codex_provider.check_model(d.get('codex_model'))
+                    if cm:args[1:1]=['-m',cm]
                 else:
                     args=[cli,'--plugin-dir',str(ROOT),'--permission-mode','default']
                     if provider=='local':
                         cfg=p.get('local') or {};lp=local_llm.resolve(cfg.get('server',''),cfg.get('url',''));lm=local_llm.check_model(cfg.get('model',''))
                         args=local_llm.shell_prefix(lp,lm)+args+['--model',lm]
+                    elif connect.claude_model(d.get('model')):args+=['--model',connect.claude_model(d.get('model'))]
                     if p.get('session'):args+=['--resume',p['session']]
                 # Return a shell command for explicit copy/paste, never execute arbitrary shell in the server.
                 return self.respond(200,{'command':'cd '+shlex.quote(str(project_dir(pid)))+' && '+shlex.join(args)})

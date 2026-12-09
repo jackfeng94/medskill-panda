@@ -33,13 +33,31 @@ read the plan and audit closely; Claude's hosted web search is unavailable; use 
 tokens or more. Checked with the real Claude Code CLI against a stand-in server, not with a real
 local model.
 
+## One-click connection and model choice
+
+**Setup & connection** (or **Connect** at the top right) runs the checks itself: `claude --version`,
+`claude auth status`, `codex --version`, `codex login status`, and a model-list request to the local
+server. Each is a fixed command; nothing typed in the browser reaches a command line. **Sign in**
+starts `claude auth login` or `codex login`, which open the provider's sign-in page in your browser;
+Studio shows that link too and never sees a password or token. The login process stops after ten
+minutes if it is not finished.
+
+The model box follows the engine. Claude Code: your default, the aliases `fable`, `opus`, `sonnet`,
+`haiku` (the latest model of each line), or a full name such as `claude-opus-5-5`. Codex: free text
+with suggestions read from your own `~/.codex/config.toml` and the CLI's model cache; empty keeps
+your Codex default. The choice is passed as `--model` / `-m`, validated on the server.
+
+Under **Bamboo · design**, **Browse** opens a window with previews of all 188 slide and 24 poster
+layouts, filterable by text and group and recoloured in the chosen style. Clicking one fills the
+layout ID and style.
+
 ## Codex
 
-In addition to the original Claude bridge described below, choose **OpenAI Codex (ChatGPT)** in the Agent screen after installing the official Codex CLI and signing in (`codex login`, `codex --version`). The full universal archive is required: the Codex adapter reads packaged portable workflows under `openai/plugin/skills`. It does not install a marketplace automatically, store API keys, or call an independent API. The selected model follows your Codex configuration. The first run binds the project session to the selected provider. To change engine, use a new project or explicitly reset the displayed conversation/session; project files remain. Reconfirm consent for the selected AI provider each run.
+In addition to the original Claude bridge described below, choose **OpenAI Codex (ChatGPT)** in the Agent screen after installing the official Codex CLI and signing in (`codex login`, `codex --version`). The full universal archive is required: the Codex adapter reads packaged portable workflows under `openai/plugin/skills`. It does not install a marketplace automatically, store API keys, or call an independent API. The model follows your Codex configuration unless you pick one in Studio. The first run binds the project session to the selected provider. To change engine, use a new project or explicitly reset the displayed conversation/session; project files remain. Reconfirm consent for the selected AI provider each run.
 
 Codex runs `codex --ask-for-approval never exec --json --sandbox workspace-write --skip-git-repo-check -c sandbox_workspace_write.network_access=false` with the prompt on stdin, resuming a validated UUID only for the same provider. This denies escalation, not a bypass of the sandbox. It is not an exact equivalent of the Claude browser permission bridge; shell network is disabled and required dependencies or research tools may be blocked. Use a native interactive Terminal session for permission-dependent work. Author approval gates are instructions on Codex/OpenAI, not Claude hooks. Review the actual plan, evidence, audit and generated files. Local data may be processed by the selected remote model; never upload unauthorized or identifying patient data.
 
-The status detects the CLI executable, not authenticated connectivity. Tests use synthetic CLI output only. See https://learn.chatgpt.com/docs/non-interactive-mode . The native ChatGPT plugin has its own separate package.
+The one-click check reports `codex login status`; it does not test a full run. Tests use synthetic CLI output only. See https://learn.chatgpt.com/docs/non-interactive-mode . The native ChatGPT plugin has its own separate package.
 
 ---
 

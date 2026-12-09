@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Studio: kết nối một chạm.** Trang Cài đặt & kết nối (hoặc nút Kết nối) tự chạy kiểm tra: phiên
+  bản Claude Code và Codex, đã đăng nhập chưa (`claude auth status`, `codex login status`), và
+  server mô hình trên máy. Nút **Đăng nhập** chạy `claude auth login` / `codex login`, mở trang đăng
+  nhập trong trình duyệt và hiện link dự phòng. Chỉ chạy lệnh cố định, không nhận lệnh từ trình
+  duyệt; không đọc email hay token. Code trong `studio/connect.py`.
+- **Studio: chọn bố cục bằng hình xem trước.** Nút **Xem và chọn** mở cửa sổ lưới hình thu nhỏ của
+  188 bố cục slide và 24 poster, lọc theo chữ, nhóm, và đổi màu theo phong cách đã chọn. Bấm là
+  điền sẵn ID và phong cách; dưới ô ID hiện hình bố cục đang chọn.
+- **Studio: model theo engine.** Claude dùng đúng tên trong Claude Code: mặc định của bạn, `fable`,
+  `opus`, `sonnet`, `haiku` (bản mới nhất của mỗi dòng) hoặc tên đầy đủ như `claude-opus-5-5`; bỏ
+  danh sách cũ thiếu Fable. Codex có ô model riêng, gợi ý lấy từ cấu hình Codex của bạn, truyền qua
+  `-m`. Server kiểm tra tên model trước khi chạy. Lệnh "Tiếp tục trong Terminal" mang theo model đã
+  chọn. Thêm 4 test.
 - **Studio song ngữ:** nút **VI | EN** ở góc trên đổi toàn bộ giao diện sang tiếng Anh (nhớ lựa
   chọn cho lần sau). Chữ giao diện gom trong `studio/web/i18n.js`; có test báo lỗi khi một câu
   tiếng Việt chưa có bản tiếng Anh. Thẻ Bamboo hiện tên theo ngôn ngữ đã chọn.

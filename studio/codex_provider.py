@@ -7,8 +7,18 @@ def find_cli():
     if v and Path(v).is_file():return v
     return shutil.which('codex') or next((str(p) for p in [Path.home()/'.local/bin/codex',Path('/opt/homebrew/bin/codex'),Path('/usr/local/bin/codex')] if p.is_file() and os.access(p,os.X_OK)),None)
 
-def arguments(cli,session=None):
+MODEL_RE=re.compile(r'[A-Za-z0-9][A-Za-z0-9._:-]{0,79}')
+
+def check_model(value):
+    """None keeps the model from the user's Codex config; otherwise a plain model name."""
+    v=str(value or '').strip()
+    if v in ('','default'):return None
+    if not MODEL_RE.fullmatch(v):raise ValueError('Invalid Codex model name')
+    return v
+
+def arguments(cli,session=None,model=None):
     args=[cli,'--ask-for-approval','never','exec','--json','--sandbox','workspace-write','--skip-git-repo-check','-c','sandbox_workspace_write.network_access=false']
+    if model:args+=['-m',check_model(model)]
     if session:
         uuid.UUID(session);args+=['resume',session]
     return args+['-']
@@ -31,7 +41,9 @@ def process(run,body,root,cwd,session,lock):
     prompt='\n\n'.join(context+['User turn / task context:\n'+prompt])
     run.event('status','Starting Codex CLI: workspace-write sandbox, no permission escalation. Use native Terminal for blocked tools.')
     env=os.environ.copy();env.pop('CLAUDECODE',None)
-    proc=subprocess.Popen(arguments(cli,session),cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace',bufsize=1,env=env)
+    model=check_model(body.get('codex_model'))
+    if model:run.event('status','Codex model: '+model)
+    proc=subprocess.Popen(arguments(cli,session,model),cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace',bufsize=1,env=env)
     with lock:run.proc=proc
     if run.stop:proc.terminate()
     # Do not persist raw stderr, tool arguments or command output: they may contain private data.

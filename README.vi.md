@@ -17,7 +17,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 90](https://img.shields.io/badge/unit%20tests-90-11607a)](tests/)
+[![unit tests 94](https://img.shields.io/badge/unit%20tests-94-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -135,7 +135,15 @@ cài Codex CLI và đăng nhập bằng `codex login`.
    phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là duyệt nội dung.
 6. Kết quả hiện trong mục **File dự án** và trong thư mục `~/Medskill Panda Projects/`.
 
-**Kiểm tra:** góc trên bên phải trang hiện **Claude CLI** với chấm xanh. Nút **VI | EN** cạnh đó đổi ngôn ngữ giao diện.
+**Kiểm tra:** bấm **Kết nối** ở góc trên bên phải. Studio tự chạy lệnh kiểm tra và cho biết
+Claude Code, Codex đã cài bản nào, đã đăng nhập chưa. Nếu chưa, bấm **Đăng nhập**: trang đăng nhập
+Claude hoặc ChatGPT mở trong trình duyệt. Cùng trang đó kiểm tra server mô hình trên máy bằng một
+lần bấm. Nút **VI | EN** cạnh đó đổi ngôn ngữ giao diện.
+
+Ô **Model** đổi theo engine: với Claude là các tên gọi tắt (Fable, Opus, Sonnet, Haiku, luôn là bản
+mới nhất của dòng đó) hoặc tên đầy đủ như `claude-opus-5-5`; với Codex là model tài khoản Codex của
+bạn có (để trống thì dùng model trong cấu hình Codex). Trong **Bamboo · thiết kế**, nút **Xem và
+chọn** mở cửa sổ hình xem trước các bố cục; bấm một bố cục để điền sẵn bố cục và phong cách.
 
 **Tuỳ chọn: không tốn token, dùng mô hình chạy trên máy.** Studio có thể cho Claude Code chạy với
 một server mô hình trên máy bạn thay vì máy chủ của Anthropic. Dùng được với
