@@ -1,0 +1,4 @@
+interface:
+  display_name: Clinical Reports
+  short_description: Create safety-bounded draft structures and run local deterministic
+    checks for clinical cas

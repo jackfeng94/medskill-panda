@@ -5,7 +5,10 @@ project file the plugin installs into a user's writing project is `templates/CLA
 
 ## What this is
 
-A Claude Code plugin with two halves:
+A Claude Code plugin with two halves, usable from four places: Claude Code (full plugin with hooks),
+Medskill Panda Studio (`studio/`, a local web UI that drives Claude Code or Codex), a portable
+ChatGPT/Codex package (`openai/plugin/`, generated) and a read-only Bamboo MCP app (`openai/mcp/`).
+The halves are:
 
 - **Medical slides:** `medical-deck` runs the pipeline brief → plan (approval gate) → evidence →
   figures → build (HTML / PPTX / Beamer) → audit → deliver. A "talk folder" holds `STATUS.md`,
@@ -21,12 +24,15 @@ The owner writes in Vietnamese. Answer in Vietnamese. Code, comments, commit mes
 | Path | What |
 |------|------|
 | `.claude-plugin/plugin.json`, `marketplace.json` | Manifest; the version lives in both |
-| `skills/<name>/SKILL.md` (+ `scripts/`, `references/`) | 36 skills |
+| `skills/<name>/SKILL.md` (+ `scripts/`, `references/`) | 37 skills (`presentation-bamboo` holds the 188 slide / 24 poster layouts) |
 | `agents/panda.md` | Panda, the coordinator agent: routes a request to the right skills (`claude --agent medskill-panda:panda`) |
 | `commands/*.md` | Slash commands (`audit-manuscript`, `paper-to-deck`, `scientific-writer-init`, `status`) |
 | `hooks/hooks.json`, `run-hook.sh`, `*.py` | `route_prompt` (send slide requests to medical-deck), `plan_gate` (block build/ and out/ before the plan is approved), `slop_on_save` (lint and number check when a slide is saved), `talk.py` (shared helpers) |
 | `examples/demo-crs/` | Worked ENT example from simulated data: HTML deck, 12-slide PPTX, IMRaD manuscript, 8 charts |
-| `assets/` | Logo and README artwork; `assets/src/` holds the scripts that draw it |
+| `assets/` | Logo and README artwork; `assets/src/` holds the scripts that draw it (`platforms.py`, `swimlane.py`, `make_art.py`) and `screens/` the Studio and Bamboo screenshots used by `make_art.py` |
+| `studio/` | Medskill Panda Studio: `server.py` (127.0.0.1, token), `permission_mcp.py` (browser permission bridge), `codex_provider.py`, `web/`, script tests in `studio/tests/` (run by `tests/test_platforms.py`) |
+| `openai/` | `tools/build_plugin.py` (needs PyYAML) generates `plugin/` from `skills/`; never edit `plugin/` by hand, rebuild into a fresh folder and replace it. `mcp/server.py` is the Bamboo MCP app (127.0.0.1:8766/mcp) |
+| `.agents/plugins/marketplace.json` | OpenAI marketplace entry pointing to `./openai/plugin` |
 | `docs/GUIDE.md`, `docs/HUONG-DAN.md` | Beginner guides (EN, VI) |
 | `README.md`, `README.vi.md` | Kept in step: same version, commands, images and sections |
 | `tests/` | unittest suite |

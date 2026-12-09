@@ -15,6 +15,8 @@ one-line request too.
 
 ## Overview
 
+Apply the bamboo choices recorded in the approved `plan.md`. Read the sibling `presentation-bamboo/references/integration.md` and `presentation-bamboo/references/design-system.md`; use `presentation-bamboo/scripts/resolve-design.py` for exact normalized regions and theme mapping. Map compatible patterns to the native spec types; for multi-region patterns not expressible by the stock builder, build native editable shapes/charts or adapt the pattern transparently. Preserve the institutional template above bamboo colors. Retain the original plan/evidence gate; bamboo template scripts are wireframes only.
+
 The user chose PowerPoint because someone will edit the deck after you. Every element
 should therefore be native and editable. Text sits in text boxes, diagrams are shapes and
 connectors, charts are PowerPoint charts, and pictures are used only for figures lifted

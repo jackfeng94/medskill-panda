@@ -18,10 +18,11 @@ top to bottom; each step says how to check that it worked. The first run takes 2
 9. [Write a paper, thesis or protocol](#9-write-a-paper-thesis-or-protocol)
 10. [Carry on the next day](#10-carry-on-the-next-day)
 11. [Let the Panda agent choose for you](#11-let-the-panda-agent-choose-for-you)
-12. [Update the plugin](#12-update-the-plugin)
-13. [Troubleshooting](#13-troubleshooting)
-14. [Data and responsibility](#14-data-and-responsibility)
-15. [Glossary](#15-glossary)
+12. [Without a terminal: Studio, ChatGPT and Codex](#12-without-a-terminal-studio-chatgpt-and-codex)
+13. [Update the plugin](#13-update-the-plugin)
+14. [Troubleshooting](#14-troubleshooting)
+15. [Data and responsibility](#15-data-and-responsibility)
+16. [Glossary](#16-glossary)
 
 ---
 
@@ -32,16 +33,17 @@ computer. Once installed, you type a request in plain English or Vietnamese, for
 *"Make a 15-minute journal club deck on the SINUS-52 trial"*, and the plugin:
 
 1. asks you one round of questions (audience, duration, language, format…);
-2. plans every slide and **waits for your approval**;
+2. plans every slide, with a layout from the Bamboo catalogue, and **waits for your approval**;
 3. searches PubMed, ClinicalTrials.gov and others, and records the source and quote for every number;
 4. draws charts from data and builds HTML, PowerPoint or PDF slides;
 5. checks its own work: numbers against sources, machine-made patterns, patient identifiers;
 6. delivers the files with a report of what was and was not verified.
 
 Papers, theses and protocols follow the same steps, producing Word, LaTeX or Markdown in
-English, Vietnamese or both.
+English, Vietnamese or both. This guide uses Claude Code in a terminal; to work in a browser
+instead, or in ChatGPT and Codex, see [section 12](#12-without-a-terminal-studio-chatgpt-and-codex).
 
-![How it works](../assets/pipeline.7d473381.png)
+![How it works](../assets/pipeline.3ed1ed49.png)
 
 ## 2. What you need
 
@@ -94,7 +96,7 @@ claude --version
 ```
 
 A version number means it worked. If you see *"claude is not recognized"* or *"command not
-found"*, see [Troubleshooting](#12-troubleshooting).
+found"*, see [Troubleshooting](#14-troubleshooting).
 
 > The install commands come from the official Claude Code documentation,
 > [code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup). If they fail,
@@ -249,6 +251,21 @@ PICO, the trial schema, results with a one-line takeaway, effect sizes, strength
 limitations, bottom line, references and a closing slide, with speaker notes on every slide.
 Before building, it checks that none of these parts is missing.
 
+### 7.9. Choose a layout first (Bamboo)
+
+While planning, the plugin picks a layout for each slide or section from the Bamboo catalogue
+(188 slide layouts, 24 poster layouts, 7 styles) and writes the choice into `plan.md`. You can
+also look first:
+
+```text
+Show me Bamboo layouts for a five-slide journal club, wetlab style
+```
+
+You get a short list such as *S085 Journal club 5 slide* with the order of slides and when each
+option suits. Say which one you want, or open the catalogue yourself in a browser:
+`skills/presentation-bamboo/assets/medskill-panda-bamboo.html` in the plugin folder. A layout is
+an empty, labelled frame: the content still comes from your sources and your approved plan.
+
 ## 8. Check an existing deck
 
 Copy the `.pptx` or `.html` file into your working folder and type:
@@ -382,7 +399,46 @@ plugin's copy: updates replace it.
 
 **Check:** type `/agents`; `medskill-panda:panda` should be listed.
 
-## 12. Update the plugin
+## 12. Without a terminal: Studio, ChatGPT and Codex
+
+![Where Medskill Panda runs](../assets/platforms.40e23b68.png)
+
+**Medskill Panda Studio** is a page in your browser that runs on your own computer. You still
+need Python 3.9+ and Claude Code installed and signed in once (sections 4 and 5), but after that
+you work in the browser.
+
+1. Download the plugin folder: on the GitHub page, **Code → Download ZIP**, then unzip it. Do not
+   run it from inside the ZIP.
+2. Double-click `Start Medskill Panda.command` (macOS) or `Start Medskill Panda.bat` (Windows).
+   On Linux, or if the double-click is blocked, open a terminal in the plugin folder and run:
+
+   ```bash
+   python3 -B studio/server.py
+   ```
+
+   Your browser opens a page at `127.0.0.1`. Keep the terminal window open while you work.
+3. The Studio screens are in Vietnamese. Click **Dự án mới** (new project), add your source files
+   (PDF, DOCX, PPTX, CSV, images; de-identified), choose the workflow, language and format on the
+   right, tick the data-use box, type your request and click **Gửi cho Agent** (send).
+4. Panda answers in the chat. When it needs a tool (writing a file, running a script), a box
+   shows the exact request: click **Cho phép một lần** (allow once) or **Từ chối** (deny).
+   Allowing a tool does not approve the content; you still approve the brief and the plan in the
+   chat.
+5. The files appear under **File dự án** (project files) and in `~/Medskill Panda Projects/`.
+
+![Medskill Panda Studio](../assets/studio.d3ee62cb.png)
+
+**ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
+Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
+has this command), then install *Medskill Panda* from the Plugins directory and ask in plain
+words: *"Use Medskill Panda to make a journal club deck from the attached paper."* There are no
+hooks there, so nothing physically stops a build before the plan is approved: say *"show me the
+plan first"* and check it yourself. This package has not yet been tested in a signed-in ChatGPT
+account.
+
+**Check:** in Studio, the top right shows **Claude CLI** with a green dot.
+
+## 13. Update the plugin
 
 In Claude Code:
 
@@ -394,7 +450,7 @@ Quit and restart `claude`. For writing projects set up earlier, run
 `/medskill-panda:scientific-writer-init` again and choose **Back up** to get the new
 instructions (the old file is kept as `CLAUDE.md.bak`).
 
-## 13. Troubleshooting
+## 14. Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
@@ -407,14 +463,16 @@ instructions (the old file is kept as `CLAUDE.md.bak`).
 | It only asks questions and builds nothing | By design: the first reply is always the interview. Answering continues the work |
 | The automatic checks never run | Python 3.8+ is missing. Install it (Windows: tick *Add to PATH*) and reopen the terminal |
 | Fonts look wrong in the `.pptx` | The template's font is not installed; install it, or choose an installed font when asked |
-| `--agent medskill-panda:panda` is not found | Update Claude Code (`claude update`) and the plugin (section 12), then restart `claude` |
+| `--agent medskill-panda:panda` is not found | Update Claude Code (`claude update`) and the plugin (section 13), then restart `claude` |
+| Studio says Claude CLI is not found | Check `claude --version` in a terminal, sign in with `claude auth login`, then restart Studio |
+| A Studio tool request disappeared | Requests expire after about two minutes; send your message again and answer the box sooner |
 | You want to stop mid-way | Press `Esc` to interrupt; work already written to files is kept |
 
 Still stuck? Open an issue at
 [github.com/jackfeng94/medskill-panda/issues](https://github.com/jackfeng94/medskill-panda/issues)
 with what you did and the error message.
 
-## 14. Data and responsibility
+## 15. Data and responsibility
 
 - **Do not put patient identifiers** (names, record numbers, dates of birth, facial photos)
   in the working folder. The plugin scans for them, but a scan is not de-identification.
@@ -425,7 +483,7 @@ with what you did and the error message.
 - The clinical skills (case reports, treatment plans) are for research or de-identified
   material only, never for treatment decisions.
 
-## 15. Glossary
+## 16. Glossary
 
 | Term | Meaning |
 |------|---------|
@@ -434,6 +492,8 @@ with what you did and the error message.
 | Claude Code | Anthropic's AI assistant that runs in the terminal and reads and writes files on your computer |
 | Plugin | An add-on installed into Claude Code; Medskill Panda is one |
 | Agent | A Claude with its own role and instructions; Panda is the plugin's agent that chooses the skills |
+| Bamboo | The catalogue of 188 slide and 24 poster layouts in 7 styles (`presentation-bamboo`) |
+| Studio | The local browser page for working with Panda without a terminal (`studio/server.py`) |
 | Skill | A specialised set of instructions in the plugin, e.g. `medical-deck`, `scientific-writing` |
 | `/…` command | A command typed at the Claude Code prompt, starting with `/` |
 | Hook | A part that runs automatically, e.g. the guard that blocks building before the plan is approved |

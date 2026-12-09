@@ -1,0 +1,50 @@
+# Medskill Panda Studio v2.0.0 — Claude / Codex
+
+In addition to the original Claude bridge described below, choose **OpenAI Codex (ChatGPT)** in the Agent screen after installing the official Codex CLI and signing in (`codex login`, `codex --version`). The full universal archive is required: the Codex adapter reads packaged portable workflows under `openai/plugin/skills`. It does not install a marketplace automatically, store API keys, or call an independent API. The selected model follows your Codex configuration. The first run binds the project session to the selected provider. To change engine, use a new project or explicitly reset the displayed conversation/session; project files remain. Reconfirm consent for the selected AI provider each run.
+
+Codex runs `codex --ask-for-approval never exec --json --sandbox workspace-write --skip-git-repo-check -c sandbox_workspace_write.network_access=false` with the prompt on stdin, resuming a validated UUID only for the same provider. This denies escalation, not a bypass of the sandbox. It is not an exact equivalent of the Claude browser permission bridge; shell network is disabled and required dependencies or research tools may be blocked. Use a native interactive Terminal session for permission-dependent work. Author approval gates are instructions on Codex/OpenAI, not Claude hooks. Review the actual plan, evidence, audit and generated files. Local data may be processed by the selected remote model; never upload unauthorized or identifying patient data.
+
+The status detects the CLI executable, not authenticated connectivity. Tests use synthetic CLI output only. See https://learn.chatgpt.com/docs/non-interactive-mode . The native ChatGPT plugin has its own separate package.
+
+---
+
+# Medskill Panda Studio
+
+## Quick start (macOS recommended)
+
+1. Extract the entire plugin ZIP, including hidden `.claude-plugin/`. Do not run from inside the ZIP.
+2. Install Python 3.9+ and Claude Code from https://code.claude.com/docs/en/quickstart . Sign in with `claude auth login` in Terminal, then check `claude --version`. An eligible Claude account or configured API access is required; use may incur charges. A separate Studio key is not required.
+3. Double-click `Start Medskill Panda.command` (if macOS blocks it, use Terminal instead). In Terminal: `cd /path/to/medskill-panda` then `python3 -B studio/server.py`. The server prints a loopback URL and opens the default browser. Linux: `sh start-studio.sh`. Windows: use `Start Medskill Panda.bat` or `py -3 -B studio/server.py`; the original plugin has POSIX hooks and some tasks may need WSL/Git Bash. Python 3.9+ required; Windows launchers have not been tested on Windows.
+4. Create a project. Pick a workflow, add permitted/de-identified source files, select your preferred output and enter a prompt. Confirm the data-processing checkbox and send.
+5. Respond to the agent's questions. Approve each content gate separately. Inspect the full tool request before allowing one call. Deny if unsure. Permission requests expire after 110 seconds. A tool permission is not author approval of a plan, data, or poster manifest.
+6. Download project files via the interface. Use the local folder for large files (>100 MB). Keep the Terminal running while using Studio; Ctrl+C stops the server and terminates the active Claude process.
+
+## What works without Claude
+
+Browse all installed skill descriptions and Bamboo scenarios/styles, prepare prompts, create local projects, and add permitted source files. Actual AI execution requires Claude Code. The status checks the presence of the CLI, not authentication. No model responses are simulated in normal operation.
+
+## Workflow
+
+- `Panda Agent` is a native Claude Code agent definition in `agents/panda.md`; Studio appends the same instructions to the CLI system prompt, and loads the complete plugin with `--plugin-dir`. It sends one real print-mode turn at a time, parses JSONL output, and resumes its Claude session ID. It displays actual assistant text, tool names, and results on disk.
+- For a new project turn, the selected skill, language, output format, source filenames and Bamboo preference are passed to Claude. Later turns send your typed reply as-is to preserve author confirmations. To change the job, create a new project or state the change explicitly; the settings in the right panel apply to the first turn. "Phiên mới" resets the Studio transcript and session reference, not Claude's stored session or local files.
+- Medical presentations retain all original brief, plan, evidence, render and audit gates. Posters retain exact author-approved manifest/asset requirements. Bamboo is design guidance, not an alternative evidence source. No fabricated data or clinical images.
+- Agent uses a small stdio MCP tool configured just for the active run (`--permission-prompt-tool`) to show unresolved tool requests in the browser. It only returns an explicit one-time user decision; errors/timeouts/stop deny. Existing Claude settings, hooks and organization policies remain authoritative; pre-authorized tool calls may not prompt. No permission bypass flags are used. User questions should be ordinary chat messages, not `AskUserQuestion`, which is disabled in print mode. Some tools/connectors require Claude's native interaction and cannot be approved through the bridge. Use "Tiếp tục trong Terminal" to copy a command for resuming the current session; do not run the same session in both clients simultaneously. Close the terminal session before resuming in Studio; messages from Terminal are not mirrored into the Studio transcript, but Claude can retain its own session context.
+- Claude Code's CLI/permission-tool contracts can change. Update Claude Code if a supported flag is rejected; refer to https://code.claude.com/docs/en/cli-reference and https://code.claude.com/docs/en/headless . If the local permission bridge is blocked or unsupported, use native interactive Claude Code. No browser tool can override managed policies. The Studio does not install skill dependencies automatically; the original skill requirements still apply (Node/PptxGenJS, uv/Python packages, LaTeX, etc.).
+
+## Files and privacy
+
+The server binds only to `127.0.0.1`, chooses a random free port, validates Host, uses per-launch UI and per-run bridge tokens, and provides no public endpoints or shell-command API. Do not expose it through a reverse proxy, tunnel or public network. Local tokens are not a sandbox against other same-user processes; Claude Code still has its configured file and tool permissions. Review the source, trust only your own plugin and project files, and do not allow unsafe commands. The server does not install packages or run arbitrary command strings supplied by the browser. It launches the installed CLI with argument arrays. `PANDA_CLAUDE_BIN` is an optional executable override set in the local environment (not exposed in the UI); use only a trusted CLI executable.
+
+Default workspace: `~/Medskill Panda Projects/` (`PANDA_STUDIO_HOME` can override). `projects/<id>/sources/` stores uploaded files; other output paths are determined by the selected skill. `_studio/<id>.json` contains the local transcript and Claude session reference. Claude Code also keeps its own session logs. The Studio lists only supported file types in each project, skips hidden and symlinked paths, and offers attachment downloads. Uploads: permitted extensions, 25 MB per file. Download cap: 100 MB per file. Nothing is automatically published to GitHub. Studio does not store API credentials. Its local file storage does not imply that model processing is local: Claude may transmit source contents to Anthropic or authorized connectors per your account and permission choices. Use authorized, de-identified inputs; clinical content is for professional review.
+
+## Troubleshooting
+
+- CLI not detected: check `claude --version`, add its directory to PATH, restart Studio. The launcher includes standard macOS paths.
+- Sign-in error: sign in using the native terminal, then retry. Check `claude doctor`.
+- Permission bridge not found/unsupported: update Claude Code, or resume via native Terminal. The run will surface errors instead of claiming success.
+- Dependencies: see the selected skill's SKILL.md. A successful agent reply is not necessarily a final artifact: inspect actual files and required approvals/audits.
+- Local port: `python3 -B studio/server.py --port 8765`; avoid exposing it publicly.
+
+## Verification status
+
+The local web interface, request validation, local file handling, CLI stream parsing and permission bridge can be exercised using the included test harness with an explicitly simulated CLI. Real authenticated Claude Code runs depend on the user's installation, plan, OS and policies. One signed-in Claude Code run on Linux (project, Bamboo suggestions, a tool permission allowed in the browser) has been checked; Codex runs and the Windows and macOS launchers have not. Use the native Terminal fallback if a CLI contract differs. The original plugin's external dependencies and clinical outputs are not certified by this UI test.

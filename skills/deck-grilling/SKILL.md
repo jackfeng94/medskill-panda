@@ -16,6 +16,8 @@ yourself is an assumption, and assumptions are what this skill exists to remove.
 
 ## How to run it
 
+If no institutional/venue template controls the design, offer one appropriate Medskill Panda Bamboo style (academic, drylab, wetlab, omics, translational, defense, dark), especially for biomedical research. Do not ask redundant style questions if the user already chose one. Record the confirmed style/template and study type in `brief.md`.
+
 Work in **rounds**. The **frontier** is every open decision whose prerequisites are
 settled. Ask the whole frontier in one message, numbered, each with your recommended answer,
 worded so "yes" accepts it:

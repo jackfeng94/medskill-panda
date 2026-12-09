@@ -13,6 +13,8 @@ metadata:
 
 ## Scope
 
+When the user selects a Medskill Panda Bamboo poster, load `medskill-panda:presentation-bamboo`, then consult its `presentation-bamboo/references/integration.md` and `presentation-bamboo/references/poster-design.md`. Map P001–P024 regions into the confirmed physical manifest and use the selected theme as design guidance only. Keep all hard gates below, including exact local approved content, source IDs, hashes, conference/printer confirmation, author approval and package checks. The optional Bamboo wireframe is never an approved final poster.
+
 Use this skill only when the requested source/deliverable is an editable PowerPoint
 poster. Do not route an unspecified poster request here merely because PowerPoint is
 available.

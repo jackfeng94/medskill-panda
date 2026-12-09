@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "medskill-panda",
+  "version": "2.0.0",
+  "description": "Biomedical research workflows, scientific writing, evidence synthesis, and Bamboo slide and poster design.",
+  "author": {
+    "name": "Nguyen-Minh-Tan Phung",
+    "url": "https://github.com/jackfeng94"
+  },
+  "homepage": "https://github.com/jackfeng94/medskill-panda",
+  "repository": "https://github.com/jackfeng94/medskill-panda",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Medskill Panda",
+        "shortDescription": "Biomedical research, writing, slides and posters",
+        "longDescription": "Coordinate evidence-grounded research, scientific writing, and editable medical presentations or posters using Panda Agent and Bamboo. Clinical material is for professional review.",
+        "developerName": "Nguyen-Minh-Tan Phung",
+        "category": "Productivity",
+        "logo": "./assets/logo.png",
+        "defaultPrompt": [
+          "Use Panda Agent to plan a journal club from my article.",
+          "Find a Bamboo layout for my research poster.",
+          "Help me organize a systematic review protocol."
+        ]
+      }
+    }
+  }
+}

@@ -17,6 +17,8 @@ stage shorter; it never removes one.
 
 ## Stages and gates
 
+**Medskill Panda Bamboo integration:** load `medskill-panda:presentation-bamboo` during stage 3, after the confirmed brief. Choose the scenario IDs, individual layout patterns, variant and deck-wide theme, and record them in the approval plan. Use the lab-specific guidance for dry lab, wet lab and hybrid studies. The existing template, approval, evidence, rendering and audit gates remain mandatory. A static scientific poster is not a deck: route it to the bamboo and its selected `pptx-posters` or `latex-posters` backend; a poster *talk* is a deck. Explicit layout browsing or empty wireframes may start from the bamboo without the deck interview.
+
 | # | Stage | Skill to load | Output (in the talk folder) | Gate |
 |---|-------|---------------|------------------------------|------|
 | 1 | Interview | deck-grilling | `brief.md` | user confirms the brief |

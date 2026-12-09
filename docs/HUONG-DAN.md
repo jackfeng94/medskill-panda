@@ -18,10 +18,11 @@ trên xuống; mỗi bước có cách kiểm tra đã làm đúng chưa. Lần 
 9. [Viết bài báo, luận văn, đề cương](#9-viết-bài-báo-luận-văn-đề-cương)
 10. [Làm tiếp vào hôm sau](#10-làm-tiếp-vào-hôm-sau)
 11. [Để agent Panda chọn giúp bạn](#11-để-agent-panda-chọn-giúp-bạn)
-12. [Cập nhật plugin](#12-cập-nhật-plugin)
-13. [Xử lý sự cố](#13-xử-lý-sự-cố)
-14. [Lưu ý về dữ liệu và trách nhiệm](#14-lưu-ý-về-dữ-liệu-và-trách-nhiệm)
-15. [Giải thích thuật ngữ](#15-giải-thích-thuật-ngữ)
+12. [Không dùng terminal: Studio, ChatGPT và Codex](#12-không-dùng-terminal-studio-chatgpt-và-codex)
+13. [Cập nhật plugin](#13-cập-nhật-plugin)
+14. [Xử lý sự cố](#14-xử-lý-sự-cố)
+15. [Lưu ý về dữ liệu và trách nhiệm](#15-lưu-ý-về-dữ-liệu-và-trách-nhiệm)
+16. [Giải thích thuật ngữ](#16-giải-thích-thuật-ngữ)
 
 ---
 
@@ -32,16 +33,18 @@ tính của bạn. Sau khi cài, bạn chỉ cần gõ yêu cầu bằng tiếng
 *"Làm slide journal club 15 phút về thử nghiệm SINUS-52"*, và plugin sẽ:
 
 1. hỏi bạn một lượt câu hỏi (đối tượng nghe, thời lượng, ngôn ngữ, định dạng…);
-2. lập kế hoạch từng slide và **chờ bạn duyệt**;
+2. lập kế hoạch từng slide, chọn bố cục trong danh mục Bamboo, và **chờ bạn duyệt**;
 3. tra cứu PubMed, ClinicalTrials.gov…, ghi lại nguồn và câu trích cho từng con số;
 4. vẽ biểu đồ từ dữ liệu, dựng slide HTML, PowerPoint hoặc PDF;
 5. tự kiểm tra: số liệu so với nguồn, dấu hiệu "slide do máy làm", thông tin bệnh nhân;
 6. giao file cùng báo cáo: cái gì đã kiểm chứng, cái gì chưa.
 
 Với bài báo, luận văn, đề cương, quy trình tương tự nhưng đầu ra là file Word, LaTeX hoặc
-Markdown, bằng tiếng Việt, tiếng Anh hoặc song ngữ.
+Markdown, bằng tiếng Việt, tiếng Anh hoặc song ngữ. Hướng dẫn này dùng Claude Code trong
+terminal; muốn làm trên trình duyệt, hoặc trong ChatGPT và Codex, xem
+[mục 12](#12-không-dùng-terminal-studio-chatgpt-và-codex).
 
-![Quy trình](../assets/pipeline.vi.44dd65cc.png)
+![Quy trình](../assets/pipeline.vi.e8ded3ad.png)
 
 ## 2. Cần chuẩn bị gì
 
@@ -94,7 +97,7 @@ claude --version
 ```
 
 Nếu thấy một số phiên bản là đã cài xong. Nếu báo *"claude is not recognized"* hoặc
-*"command not found"*, xem [Xử lý sự cố](#12-xử-lý-sự-cố).
+*"command not found"*, xem [Xử lý sự cố](#14-xử-lý-sự-cố).
 
 > Lệnh cài lấy từ tài liệu chính thức của Claude Code:
 > [code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup). Nếu lệnh trên không
@@ -248,6 +251,21 @@ trang và câu trích, lấy hình (đường Kaplan–Meier, forest plot) từ 
 một câu chốt, độ lớn hiệu quả, điểm mạnh và hạn chế, kết luận, tài liệu tham khảo và slide kết,
 có ghi chú người nói trên mọi slide. Trước khi dựng, plugin kiểm tra không thiếu phần nào.
 
+### 7.9. Chọn bố cục trước (Bamboo)
+
+Lúc lập kế hoạch, plugin chọn cho mỗi slide hoặc mỗi mục một bố cục trong danh mục Bamboo
+(188 bố cục slide, 24 bố cục poster, 7 style) và ghi lựa chọn vào `plan.md`. Bạn cũng có thể
+xem trước:
+
+```text
+Cho xem bố cục Bamboo cho journal club 5 slide, style wetlab
+```
+
+Bạn nhận một danh sách ngắn, ví dụ *S085 Journal club 5 slide*, kèm thứ tự slide và khi nào hợp
+với từng phương án. Nói phương án bạn chọn, hoặc tự mở danh mục bằng trình duyệt:
+`skills/presentation-bamboo/assets/medskill-panda-bamboo.html` trong thư mục plugin. Bố cục chỉ
+là khung trống có nhãn: nội dung vẫn lấy từ tài liệu của bạn và kế hoạch bạn đã duyệt.
+
 ## 8. Kiểm tra một bộ slide có sẵn
 
 Chép file `.pptx` hoặc `.html` vào thư mục làm việc, rồi gõ:
@@ -378,7 +396,43 @@ mỗi lần cập nhật sẽ bị ghi đè.
 
 **Kiểm tra:** gõ `/agents`; phải thấy `medskill-panda:panda` trong danh sách.
 
-## 12. Cập nhật plugin
+## 12. Không dùng terminal: Studio, ChatGPT và Codex
+
+![Dùng Medskill Panda ở đâu](../assets/platforms.vi.610a6ee9.png)
+
+**Medskill Panda Studio** là một trang web chạy ngay trên máy của bạn. Vẫn cần cài Python 3.9+ và
+Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm việc hoàn toàn trên trình duyệt.
+
+1. Tải thư mục plugin: trên trang GitHub, bấm **Code → Download ZIP** rồi giải nén. Đừng chạy
+   ngay bên trong file ZIP.
+2. Bấm đúp `Start Medskill Panda.command` (macOS) hoặc `Start Medskill Panda.bat` (Windows).
+   Trên Linux, hoặc khi máy chặn bấm đúp, mở terminal trong thư mục plugin rồi chạy:
+
+   ```bash
+   python3 -B studio/server.py
+   ```
+
+   Trình duyệt mở một trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
+3. Bấm **Dự án mới**, thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh),
+   chọn workflow, ngôn ngữ và định dạng ở cột phải, đánh dấu ô đồng ý xử lý dữ liệu, gõ yêu cầu
+   rồi bấm **Gửi cho Agent**.
+4. Panda trả lời trong khung chat. Khi cần dùng công cụ (ghi file, chạy script), một hộp hiện
+   đúng yêu cầu đó: bấm **Cho phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là
+   duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện.
+5. File kết quả hiện trong mục File dự án và trong thư mục `~/Medskill Panda Projects/`.
+
+![Medskill Panda Studio](../assets/studio.vi.2d4d1b82.png)
+
+**ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
+cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn
+có lệnh này), rồi cài *Medskill Panda* trong mục Plugins và hỏi bằng lời thường: *"Dùng Medskill
+Panda làm slide journal club từ bài báo đính kèm."* Ở đó không có hook, nên không có gì thật sự
+chặn việc dựng slide khi kế hoạch chưa duyệt: hãy nói *"cho xem kế hoạch trước"* và tự kiểm tra.
+Gói này chưa được thử trong một tài khoản ChatGPT đã đăng nhập.
+
+**Kiểm tra:** trong Studio, góc trên bên phải hiện **Claude CLI** với chấm xanh.
+
+## 13. Cập nhật plugin
 
 Trong Claude Code:
 
@@ -390,7 +444,7 @@ Thoát và mở lại `claude`. Với dự án viết đã thiết lập từ tr
 `/medskill-panda:scientific-writer-init` và chọn **Back up** để nhận hướng dẫn mới (bản cũ
 được giữ thành `CLAUDE.md.bak`).
 
-## 13. Xử lý sự cố
+## 14. Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |
 |------------|------------|
@@ -403,14 +457,16 @@ Thoát và mở lại `claude`. Với dự án viết đã thiết lập từ tr
 | Plugin chỉ hỏi mà không làm slide | Đúng thiết kế: lượt đầu luôn là phỏng vấn. Trả lời các câu hỏi là tiếp tục |
 | Các bước tự kiểm tra không thấy chạy | Chưa có Python 3.8+. Cài Python (Windows: tích *Add to PATH*), mở lại terminal |
 | File `.pptx` mở bị lệch phông | Máy thiếu phông của template; cài phông đó hoặc chọn phông có sẵn khi trả lời câu hỏi |
-| Báo không tìm thấy `--agent medskill-panda:panda` | Cập nhật Claude Code (`claude update`) và plugin (mục 12), rồi mở lại `claude` |
+| Báo không tìm thấy `--agent medskill-panda:panda` | Cập nhật Claude Code (`claude update`) và plugin (mục 13), rồi mở lại `claude` |
+| Studio báo không tìm thấy Claude CLI | Gõ `claude --version` trong terminal, đăng nhập bằng `claude auth login`, rồi mở lại Studio |
+| Hộp cho phép công cụ trong Studio biến mất | Yêu cầu hết hạn sau khoảng hai phút; gửi lại tin nhắn và trả lời hộp sớm hơn |
 | Muốn dừng giữa chừng | Nhấn `Esc` để ngắt lượt đang chạy; công việc đã ghi file không mất |
 
 Vẫn không được: mở một *issue* tại
 [github.com/jackfeng94/medskill-panda/issues](https://github.com/jackfeng94/medskill-panda/issues),
 mô tả việc bạn làm và dán thông báo lỗi.
 
-## 14. Lưu ý về dữ liệu và trách nhiệm
+## 15. Lưu ý về dữ liệu và trách nhiệm
 
 - **Không đưa thông tin định danh bệnh nhân** (họ tên, số hồ sơ, ngày sinh, ảnh khuôn mặt) vào
   thư mục làm việc. Plugin có bước quét, nhưng bước quét không thay được việc khử định danh.
@@ -421,7 +477,7 @@ mô tả việc bạn làm và dán thông báo lỗi.
 - Các skill lâm sàng (báo cáo ca, phác đồ) chỉ dùng cho tài liệu nghiên cứu hoặc đã khử định
   danh, không dùng để ra quyết định điều trị.
 
-## 15. Giải thích thuật ngữ
+## 16. Giải thích thuật ngữ
 
 | Thuật ngữ | Nghĩa |
 |-----------|-------|
@@ -430,6 +486,8 @@ mô tả việc bạn làm và dán thông báo lỗi.
 | Claude Code | Trợ lý AI của Anthropic chạy trong terminal, đọc và ghi file trên máy bạn |
 | Plugin | Gói mở rộng cài thêm vào Claude Code; Medskill Panda là một plugin |
 | Agent | Một Claude có vai trò và hướng dẫn riêng; Panda là agent của plugin, tự chọn skill |
+| Bamboo | Danh mục 188 bố cục slide và 24 bố cục poster, 7 style (`presentation-bamboo`) |
+| Studio | Trang web chạy trên máy để làm việc với Panda mà không cần terminal (`studio/server.py`) |
 | Skill | Một bộ hướng dẫn chuyên biệt trong plugin, ví dụ `medical-deck`, `scientific-writing` |
 | Lệnh `/…` | Lệnh gõ trong Claude Code, bắt đầu bằng dấu `/` |
 | Hook | Bộ phận chạy tự động, ví dụ chặn dựng slide khi kế hoạch chưa duyệt |

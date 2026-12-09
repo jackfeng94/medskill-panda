@@ -1,0 +1,5243 @@
+{
+  "version": "2.0.0",
+  "scenarios": [
+    {
+      "id": "S001",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "RCT pha 3 trong 1 slide",
+      "en": "Phase 3 RCT in one slide",
+      "sequence": [
+        "trial"
+      ],
+      "guidance": "Design, population, primary endpoint with effect and confidence interval, safety; retain denominator and follow-up.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S002",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "RCT pha 3 trong 4 slide",
+      "en": "Phase 3 RCT in four slides",
+      "sequence": [
+        "pico",
+        "flow",
+        "result",
+        "safety"
+      ],
+      "guidance": "Design and PICO; participant flow and baseline; efficacy; adverse events and limitations.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S003",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "RCT pha 3 trong 2 slide",
+      "en": "Phase 3 RCT in two slides",
+      "sequence": [
+        "design",
+        "result"
+      ],
+      "guidance": "Design and baseline first; effect estimates and safety second.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S004",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "RCT pha 3 trong 6 slide",
+      "en": "Phase 3 RCT in six slides",
+      "sequence": [
+        "pico",
+        "flow",
+        "table",
+        "result",
+        "safety",
+        "summary"
+      ],
+      "guidance": "Question, allocation, baseline, primary outcome, harm and applicability.",
+      "slides": 6,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S005",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm không thua kém",
+      "en": "Non-inferiority trial",
+      "sequence": [
+        "design",
+        "forest"
+      ],
+      "guidance": "Include prespecified margin, confidence interval, analysis populations and direction of benefit.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S006",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm bắt chéo",
+      "en": "Crossover trial",
+      "sequence": [
+        "crossover",
+        "result"
+      ],
+      "guidance": "Show sequences, periods, washout and paired estimates; disclose possible carryover.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S007",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm cụm ngẫu nhiên",
+      "en": "Cluster randomized trial",
+      "sequence": [
+        "cluster",
+        "forest"
+      ],
+      "guidance": "Distinguish clusters and participants; report ICC or clustering-adjusted estimates where provided.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S008",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm pha 2 một nhánh",
+      "en": "Single-arm phase 2 trial",
+      "sequence": [
+        "waterfall"
+      ],
+      "guidance": "Population, regimen, evaluable denominator, response and uncertainty; do not imply comparative efficacy.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S009",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm liều đáp ứng",
+      "en": "Dose-response trial",
+      "sequence": [
+        "dose"
+      ],
+      "guidance": "Show doses, schedule, efficacy and toxicity; avoid interpolation beyond observed doses.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S010",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm factorial",
+      "en": "Factorial trial",
+      "sequence": [
+        "matrix",
+        "result"
+      ],
+      "guidance": "Show factorial cells, main effects and interaction only if reported.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S011",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Thử nghiệm thích ứng",
+      "en": "Adaptive trial",
+      "sequence": [
+        "flow",
+        "timeline",
+        "result"
+      ],
+      "guidance": "Separate planned adaptation, decision points and final estimand.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S012",
+      "group": "Thử nghiệm can thiệp / Interventional studies",
+      "vi": "Phân tích phân nhóm RCT",
+      "en": "RCT subgroup analysis",
+      "sequence": [
+        "forest"
+      ],
+      "guidance": "Show prespecified groups, interaction tests, CIs, and multiplicity caveats.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S013",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Slide mở đầu học thuật",
+      "en": "Academic title slide",
+      "sequence": [
+        "cover"
+      ],
+      "guidance": "Title, author, affiliation, event and date; avoid decorative clutter.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S014",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Một thông điệp chính",
+      "en": "Single key takeaway",
+      "sequence": [
+        "hero"
+      ],
+      "guidance": "One conclusion plus supporting evidence and limitation.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S015",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Mục tiêu học tập",
+      "en": "Learning objectives",
+      "sequence": [
+        "cards"
+      ],
+      "guidance": "Use three or four actionable objectives.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S016",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Dàn ý bài trình bày",
+      "en": "Presentation roadmap",
+      "sequence": [
+        "timeline"
+      ],
+      "guidance": "Sequence the talk by question rather than generic labels.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S017",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "So sánh hai khái niệm",
+      "en": "Two-way comparison",
+      "sequence": [
+        "compare"
+      ],
+      "guidance": "Use matched dimensions and balanced space.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S018",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "So sánh ba phương án",
+      "en": "Three-way comparison",
+      "sequence": [
+        "cards"
+      ],
+      "guidance": "Use consistent measures and a clear decision criterion.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S019",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Số liệu nổi bật",
+      "en": "Key metrics",
+      "sequence": [
+        "metrics"
+      ],
+      "guidance": "Show denominator, units, period and contextual interpretation.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S020",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Hình minh họa kèm diễn giải",
+      "en": "Annotated figure",
+      "sequence": [
+        "figure"
+      ],
+      "guidance": "Make the image primary; use direct callouts and source.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S021",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Kết luận và take-home message",
+      "en": "Take-home messages",
+      "sequence": [
+        "summary"
+      ],
+      "guidance": "Three defensible conclusions and next step.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S022",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Câu hỏi thảo luận",
+      "en": "Discussion questions",
+      "sequence": [
+        "hero"
+      ],
+      "guidance": "Use one actionable question; show the unresolved issue.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S023",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Nghiên cứu đoàn hệ",
+      "en": "Cohort study",
+      "sequence": [
+        "design",
+        "result"
+      ],
+      "guidance": "Specify exposure, time zero, follow-up, outcome, adjusted effect and confounders.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S024",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Nghiên cứu bệnh chứng",
+      "en": "Case-control study",
+      "sequence": [
+        "compare",
+        "forest"
+      ],
+      "guidance": "Define cases, controls, sampling and adjusted odds ratios.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S025",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Nghiên cứu cắt ngang",
+      "en": "Cross-sectional study",
+      "sequence": [
+        "design",
+        "bar"
+      ],
+      "guidance": "Show sampling, prevalence with denominator, association not causality.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S026",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Nghiên cứu registry",
+      "en": "Registry study",
+      "sequence": [
+        "flow",
+        "metrics",
+        "result"
+      ],
+      "guidance": "Eligibility, linked records, missingness and outcome measures.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S027",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Phân tích sống còn",
+      "en": "Survival analysis",
+      "sequence": [
+        "survival"
+      ],
+      "guidance": "Report time origin, censoring, risk table, HR and CI if available.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S028",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Mô hình hồi quy đa biến",
+      "en": "Multivariable regression",
+      "sequence": [
+        "forest"
+      ],
+      "guidance": "Show model type, covariates, reference categories and adjusted estimates.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S029",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Propensity score matching",
+      "en": "Propensity score matching",
+      "sequence": [
+        "flow",
+        "forest"
+      ],
+      "guidance": "Report matching method, overlap and balance, then matched estimate.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S030",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Phân tích yếu tố nguy cơ",
+      "en": "Risk factor analysis",
+      "sequence": [
+        "forest"
+      ],
+      "guidance": "Distinguish predictor associations from causal factors; report model adjustment.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S031",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Nghiên cứu tỷ lệ mắc",
+      "en": "Incidence study",
+      "sequence": [
+        "trend"
+      ],
+      "guidance": "Display person-time denominators and confidence intervals by interval.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S032",
+      "group": "Nghiên cứu quan sát / Observational studies",
+      "vi": "Nghiên cứu bệnh án hồi cứu",
+      "en": "Retrospective chart review",
+      "sequence": [
+        "flow",
+        "table",
+        "result"
+      ],
+      "guidance": "Show setting, selection, missing records and outcome definition.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S033",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Systematic review trong 1 slide",
+      "en": "Systematic review in one slide",
+      "sequence": [
+        "review"
+      ],
+      "guidance": "Question, search dates, included studies, synthesis and limitations.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S034",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Systematic review và meta-analysis",
+      "en": "Systematic review and meta-analysis",
+      "sequence": [
+        "pico",
+        "prisma",
+        "forest",
+        "summary"
+      ],
+      "guidance": "Show PECO/PICO, PRISMA, pooled estimate and heterogeneity, certainty and caveats.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S035",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "PRISMA flow diagram",
+      "en": "PRISMA flow diagram",
+      "sequence": [
+        "prisma"
+      ],
+      "guidance": "Use actual counts and exclusion reasons; reconcile totals.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S036",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Forest plot meta-analysis",
+      "en": "Meta-analysis forest plot",
+      "sequence": [
+        "forest"
+      ],
+      "guidance": "Use real effect sizes, confidence intervals, study weights, pooled effect and I-squared where available.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S037",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Funnel plot",
+      "en": "Funnel plot",
+      "sequence": [
+        "scatter"
+      ],
+      "guidance": "Label axes, number of studies and small-study effects; asymmetry alone is not proof of bias.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S038",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Risk of bias",
+      "en": "Risk-of-bias assessment",
+      "sequence": [
+        "heatmap"
+      ],
+      "guidance": "Use exact assessment tool, domains and ratings; retain legend and judgment rationale.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S039",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "GRADE certainty",
+      "en": "GRADE evidence certainty",
+      "sequence": [
+        "table"
+      ],
+      "guidance": "For each outcome state effect, certainty and downgrading reasons.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S040",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Network meta-analysis",
+      "en": "Network meta-analysis",
+      "sequence": [
+        "network",
+        "forest"
+      ],
+      "guidance": "Show network structure and relative effects with uncertainty; distinguish direct and indirect comparisons.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S041",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Phân tích độ nhạy",
+      "en": "Sensitivity analysis",
+      "sequence": [
+        "forest"
+      ],
+      "guidance": "Compare primary and alternative models with estimates and CIs.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S042",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Scoping review",
+      "en": "Scoping review",
+      "sequence": [
+        "prisma",
+        "matrix"
+      ],
+      "guidance": "Show search and evidence mapping without claiming pooled efficacy.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S043",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Độ nhạy và độ đặc hiệu",
+      "en": "Diagnostic accuracy",
+      "sequence": [
+        "diagnostic"
+      ],
+      "guidance": "Show index test, reference standard, confusion matrix and threshold-specific measures.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S044",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "ROC và AUC",
+      "en": "ROC curve and AUC",
+      "sequence": [
+        "roc"
+      ],
+      "guidance": "Use true ROC and AUC with CI; identify validation set and threshold.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S045",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Giá trị tiên đoán PPV NPV",
+      "en": "Predictive values",
+      "sequence": [
+        "diagnostic"
+      ],
+      "guidance": "Include prevalence, reference standard and uncertainty.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S046",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Xây dựng mô hình tiên lượng",
+      "en": "Prognostic model development",
+      "sequence": [
+        "flow",
+        "roc",
+        "calibration"
+      ],
+      "guidance": "Separate training, internal validation and calibration.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S047",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "External validation",
+      "en": "External model validation",
+      "sequence": [
+        "compare",
+        "calibration"
+      ],
+      "guidance": "Show setting, cohort differences, discrimination and calibration.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S048",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Decision curve analysis",
+      "en": "Decision curve analysis",
+      "sequence": [
+        "trend"
+      ],
+      "guidance": "Plot true net benefit and threshold probability, with comparator strategies.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S049",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Chẩn đoán phân biệt",
+      "en": "Differential diagnosis",
+      "sequence": [
+        "table"
+      ],
+      "guidance": "Compare distinguishing features, tests and red flags.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S050",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Biomarker chẩn đoán",
+      "en": "Diagnostic biomarker",
+      "sequence": [
+        "figure",
+        "roc"
+      ],
+      "guidance": "Specify sample, assay, threshold, study population and performance.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S051",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Biomarker tiên lượng",
+      "en": "Prognostic biomarker",
+      "sequence": [
+        "survival",
+        "forest"
+      ],
+      "guidance": "State cutoff selection and adjusted outcome association.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S052",
+      "group": "Chẩn đoán và tiên lượng / Diagnosis and prognosis",
+      "vi": "Thuật toán chẩn đoán",
+      "en": "Diagnostic algorithm",
+      "sequence": [
+        "flow"
+      ],
+      "guidance": "Make decision branches clear and label uncertain or escalation paths.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S053",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Ca bệnh trong 1 slide",
+      "en": "Clinical case in one slide",
+      "sequence": [
+        "case"
+      ],
+      "guidance": "Age/sex if relevant, symptoms, timeline, key findings, diagnosis and learning point; de-identify.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S054",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Ca bệnh chuyên sâu",
+      "en": "Clinical case conference",
+      "sequence": [
+        "case",
+        "timeline",
+        "figure",
+        "summary"
+      ],
+      "guidance": "History, work-up, diagnosis and management discussion with learning points.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S055",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Bệnh học đại thể và vi thể",
+      "en": "Gross and microscopic pathology",
+      "sequence": [
+        "compare"
+      ],
+      "guidance": "Pair matched views, stain, magnification or scale and interpretation.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S056",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Cơ chế bệnh sinh",
+      "en": "Pathophysiology",
+      "sequence": [
+        "pathway"
+      ],
+      "guidance": "Distinguish established and proposed mechanisms.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S057",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Phân độ và giai đoạn bệnh",
+      "en": "Disease staging and grading",
+      "sequence": [
+        "table"
+      ],
+      "guidance": "Name classification version and criteria; avoid unverified staging rules.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S058",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Triệu chứng và dấu hiệu",
+      "en": "Symptoms and signs",
+      "sequence": [
+        "cards"
+      ],
+      "guidance": "Group characteristic findings and urgent features.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S059",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Biến chứng bệnh",
+      "en": "Disease complications",
+      "sequence": [
+        "network"
+      ],
+      "guidance": "Group by system and severity; avoid invented rates.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S060",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Diễn tiến bệnh",
+      "en": "Natural history",
+      "sequence": [
+        "timeline"
+      ],
+      "guidance": "Show clinically relevant stages and uncertainty.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S061",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "So sánh điều trị",
+      "en": "Treatment comparison",
+      "sequence": [
+        "table"
+      ],
+      "guidance": "Compare indication, outcomes, harms and constraints; source claims.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S062",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Quy trình xử trí",
+      "en": "Clinical management pathway",
+      "sequence": [
+        "flow"
+      ],
+      "guidance": "Use current cited guidance; label decision and referral points.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S063",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "ECG phân tích",
+      "en": "ECG interpretation",
+      "sequence": [
+        "figure"
+      ],
+      "guidance": "Preserve full lead labels, calibration and scale; annotate without obscuring tracing.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S064",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "CT và MRI so sánh",
+      "en": "CT and MRI comparison",
+      "sequence": [
+        "compare"
+      ],
+      "guidance": "Use actual source images, planes, sequences and orientation; no synthetic diagnostic scan.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S065",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "X-quang có chú thích",
+      "en": "Annotated radiograph",
+      "sequence": [
+        "figure"
+      ],
+      "guidance": "Preserve orientation and identify finding with clear arrows.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S066",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "Nội soi mũi xoang",
+      "en": "Nasal endoscopy",
+      "sequence": [
+        "figure"
+      ],
+      "guidance": "Label anatomy, laterality, examination findings and image source.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S067",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "Giải phẫu vùng đầu cổ",
+      "en": "Head and neck anatomy",
+      "sequence": [
+        "figure"
+      ],
+      "guidance": "Use accurate labeled anatomy and distinguish schematic from clinical image.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S068",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "Sinh thiết và nhuộm H&E",
+      "en": "Biopsy and H&E",
+      "sequence": [
+        "compare"
+      ],
+      "guidance": "Show representative regions and scale/magnification with diagnosis context.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S069",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "Immunohistochemistry",
+      "en": "Immunohistochemistry",
+      "sequence": [
+        "figure",
+        "result"
+      ],
+      "guidance": "Show marker, localization, controls, quantification and scale.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S070",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "Flow cytometry",
+      "en": "Flow cytometry gating",
+      "sequence": [
+        "flow",
+        "figure"
+      ],
+      "guidance": "Show gating order, controls and denominators; avoid invented gates.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S071",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "Western blot",
+      "en": "Western blot and quantification",
+      "sequence": [
+        "figure",
+        "result"
+      ],
+      "guidance": "Show relevant uncropped context, molecular weights, loading control and real quantification.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S072",
+      "group": "Kỹ thuật xét nghiệm và hình ảnh / Tests and imaging",
+      "vi": "qPCR và biểu hiện gene",
+      "en": "qPCR gene expression",
+      "sequence": [
+        "bar"
+      ],
+      "guidance": "Show normalization method, biological replicates, units and uncertainty.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S073",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Mô hình tế bào ALI",
+      "en": "Air-liquid interface cell model",
+      "sequence": [
+        "figure",
+        "timeline"
+      ],
+      "guidance": "Show differentiation, exposure and assay timing; specify biological donor replicates.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S074",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Phơi nhiễm PM2.5 hoặc DEP",
+      "en": "PM2.5 or diesel exhaust exposure",
+      "sequence": [
+        "design",
+        "dose"
+      ],
+      "guidance": "Show material, dose units, duration, delivery and vehicle controls.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S075",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Nhiễm virus in vitro",
+      "en": "In vitro viral infection",
+      "sequence": [
+        "timeline",
+        "result"
+      ],
+      "guidance": "Show cell system, MOI, exposure timing and assay readout.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S076",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Mô hình phơi nhiễm kết hợp",
+      "en": "Combined exposure and infection",
+      "sequence": [
+        "matrix",
+        "timeline",
+        "result"
+      ],
+      "guidance": "Separate exposure-only, virus-only, co-exposure and control conditions.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S077",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Đáp ứng interferon và ISG",
+      "en": "Interferon and ISG response",
+      "sequence": [
+        "pathway",
+        "heatmap"
+      ],
+      "guidance": "Separate measured expression from inferred signaling and identify time points.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S078",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Hàng rào biểu mô và TEER",
+      "en": "Epithelial barrier and TEER",
+      "sequence": [
+        "figure",
+        "trend"
+      ],
+      "guidance": "State baseline normalization, units and tight-junction evidence.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S079",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Cytokine multiplex",
+      "en": "Multiplex cytokine assay",
+      "sequence": [
+        "heatmap"
+      ],
+      "guidance": "Use measured units or clearly labeled standardized scores and controls.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S080",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Mô hình động vật",
+      "en": "Animal model experiment",
+      "sequence": [
+        "design",
+        "timeline",
+        "result"
+      ],
+      "guidance": "Show species, groups, randomization if reported, experimental unit and endpoints.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S081",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "RNA-seq volcano plot",
+      "en": "RNA-seq volcano plot",
+      "sequence": [
+        "scatter"
+      ],
+      "guidance": "Label log fold change, adjusted p-value, thresholds and comparison.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S082",
+      "group": "Nghiên cứu cơ bản và chuyển giao / Basic and translational science",
+      "vi": "Single-cell RNA-seq",
+      "en": "Single-cell RNA sequencing",
+      "sequence": [
+        "figure",
+        "heatmap"
+      ],
+      "guidance": "Use actual embedding, cluster labels, marker genes and biological replicate context.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S083",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Đề cương nghiên cứu 1 slide",
+      "en": "Research proposal one slide",
+      "sequence": [
+        "proposal"
+      ],
+      "guidance": "Question, gap, aims, methods, feasibility and expected contribution without invented results.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S084",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Đề cương PhD 6 slide",
+      "en": "PhD proposal six slides",
+      "sequence": [
+        "hero",
+        "review",
+        "pico",
+        "design",
+        "timeline",
+        "summary"
+      ],
+      "guidance": "Gap, evidence, aims, design, milestones, risks and contribution.",
+      "slides": 6,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "defense"
+    },
+    {
+      "id": "S085",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Journal club 5 slide",
+      "en": "Journal club five slides",
+      "sequence": [
+        "cover",
+        "pico",
+        "design",
+        "result",
+        "summary"
+      ],
+      "guidance": "Citation, question, methods, main finding and critical appraisal.",
+      "slides": 5,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S086",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Journal club 8 slide",
+      "en": "Journal club eight slides",
+      "sequence": [
+        "cover",
+        "hero",
+        "pico",
+        "design",
+        "flow",
+        "result",
+        "safety",
+        "summary"
+      ],
+      "guidance": "Add background, sample flow, secondary outcomes or harm, and appraisal.",
+      "slides": 8,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S087",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Research gap",
+      "en": "Research gap",
+      "sequence": [
+        "compare"
+      ],
+      "guidance": "Contrast established evidence with unresolved question; cite both.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S088",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Specific aims",
+      "en": "Specific aims",
+      "sequence": [
+        "cards"
+      ],
+      "guidance": "For each aim state question, approach and expected deliverable.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S089",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Giả thuyết nghiên cứu",
+      "en": "Research hypothesis",
+      "sequence": [
+        "pathway"
+      ],
+      "guidance": "State testable relationship, direction if prespecified, alternatives and measurements.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S090",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Phương pháp nghiên cứu",
+      "en": "Study methods",
+      "sequence": [
+        "design",
+        "flow"
+      ],
+      "guidance": "Describe sample, controls, measures, timing and analysis.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S091",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Gantt tiến độ nghiên cứu",
+      "en": "Research project timeline",
+      "sequence": [
+        "gantt"
+      ],
+      "guidance": "Use real dates, dependencies and milestones; distinguish planned from completed.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S092",
+      "group": "Đề cương và seminar / Research proposals and journal clubs",
+      "vi": "Kế hoạch phân tích thống kê",
+      "en": "Statistical analysis plan",
+      "sequence": [
+        "table"
+      ],
+      "guidance": "Map outcomes to estimands, tests, missingness and sensitivity analyses.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S093",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Tóm tắt guideline",
+      "en": "Clinical guideline summary",
+      "sequence": [
+        "cards"
+      ],
+      "guidance": "Name organization, version/year and strength of recommendations.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S094",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Guideline cũ và mới",
+      "en": "Guideline update comparison",
+      "sequence": [
+        "compare"
+      ],
+      "guidance": "Show changes by recommendation and applicable population.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S095",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Cập nhật nghiên cứu tại hội nghị",
+      "en": "Conference research update",
+      "sequence": [
+        "review"
+      ],
+      "guidance": "Identify meeting, abstract status and preliminary limitations.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S096",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Đường dẫn chăm sóc đa chuyên khoa",
+      "en": "Multidisciplinary care pathway",
+      "sequence": [
+        "flow"
+      ],
+      "guidance": "Clarify hand-offs, roles and escalation criteria.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S097",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Phân loại cấp cứu",
+      "en": "Triage classification",
+      "sequence": [
+        "matrix"
+      ],
+      "guidance": "Use validated local categories and urgency criteria.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S098",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Giáo dục bệnh nhân",
+      "en": "Patient education",
+      "sequence": [
+        "cards"
+      ],
+      "guidance": "Plain language, actionable advice and red flags; no individualized diagnosis.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S099",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Giảng bài cơ chế tác dụng thuốc",
+      "en": "Drug mechanism lecture",
+      "sequence": [
+        "pathway"
+      ],
+      "guidance": "Distinguish binding target, downstream effects and clinical relevance.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S100",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Kỹ thuật phẫu thuật",
+      "en": "Surgical technique overview",
+      "sequence": [
+        "timeline"
+      ],
+      "guidance": "Use source-supported high-level phases and safety context; do not invent operative details.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S101",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Đào tạo kỹ năng lâm sàng",
+      "en": "Clinical skills teaching",
+      "sequence": [
+        "flow"
+      ],
+      "guidance": "Learning objectives, steps, checkpoints and supervision context.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S102",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Hỏi đáp hội nghị",
+      "en": "Conference Q&A",
+      "sequence": [
+        "hero"
+      ],
+      "guidance": "Concise discussion question or invitation with contact details if authorized.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic"
+    },
+    {
+      "id": "S103",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Quy trình phân tích tin sinh học",
+      "en": "Bioinformatics pipeline",
+      "sequence": [
+        "pipeline"
+      ],
+      "guidance": "Show data source, cohort, processing, QC, tools and outputs; report only documented software versions.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S104",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Kiểm soát chất lượng dữ liệu omics",
+      "en": "Omics quality control",
+      "sequence": [
+        "qc_grid"
+      ],
+      "guidance": "Show actual QC distributions and exclusions; distinguish sample, donor and feature counts.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S105",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "PCA và hiệu ứng batch",
+      "en": "PCA and batch effects",
+      "sequence": [
+        "embedding",
+        "qc_grid"
+      ],
+      "guidance": "Identify axes, variance explained where applicable, color/shape mapping and batch; avoid interpreting separation as mechanism.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S106",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Phân tích RNA-seq tổng quan",
+      "en": "Bulk RNA-seq analysis",
+      "sequence": [
+        "pipeline",
+        "embedding",
+        "deg",
+        "enrich",
+        "summary"
+      ],
+      "guidance": "Show cohort and contrast, normalization, QC, differential expression, enrichment and uncertainty.",
+      "slides": 5,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S107",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Volcano plot và gen khác biệt",
+      "en": "Differential expression volcano plot",
+      "sequence": [
+        "deg"
+      ],
+      "guidance": "Label contrast direction, log2 fold change, adjusted P threshold and gene labeling policy.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S108",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "MA plot",
+      "en": "MA plot and expression-dependent effects",
+      "sequence": [
+        "deg"
+      ],
+      "guidance": "Use correct MA axes and source values; state model contrast and FDR.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S109",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Heatmap biểu hiện gen",
+      "en": "Gene expression heatmap",
+      "sequence": [
+        "heatmap"
+      ],
+      "guidance": "Specify scaling by gene or sample, transformation, clustering and missingness.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S110",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "GO enrichment",
+      "en": "Gene Ontology enrichment",
+      "sequence": [
+        "enrich"
+      ],
+      "guidance": "State ontology, gene universe, multiple testing and effect/enrichment direction where available.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S111",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "KEGG pathway enrichment",
+      "en": "KEGG pathway enrichment",
+      "sequence": [
+        "enrich",
+        "pathway"
+      ],
+      "guidance": "Preserve pathway ID, version/date, background set and FDR; pathway membership is not causal evidence.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S112",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "GSEA",
+      "en": "Gene set enrichment analysis",
+      "sequence": [
+        "gsea"
+      ],
+      "guidance": "Show actual ranked-list plot, NES, FDR and gene-set database; no synthetic running scores.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S113",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Gene signature",
+      "en": "Gene signature discovery",
+      "sequence": [
+        "pipeline",
+        "heatmap",
+        "model_eval"
+      ],
+      "guidance": "Separate discovery, feature selection and held-out validation; report fixed signature and metrics.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S114",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "WGCNA và module gen",
+      "en": "WGCNA co-expression modules",
+      "sequence": [
+        "network",
+        "heatmap",
+        "enrich"
+      ],
+      "guidance": "Show module definitions, association metrics, correction and independent replication where reported.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S115",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Protein-protein interaction network",
+      "en": "Protein-protein interaction network",
+      "sequence": [
+        "network",
+        "enrich"
+      ],
+      "guidance": "Explain edge source/confidence and hub criteria; distinguish database prediction from physical validation.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S116",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Single-cell RNA-seq tổng quan",
+      "en": "Single-cell RNA-seq overview",
+      "sequence": [
+        "pipeline",
+        "qc_grid",
+        "singlecell",
+        "summary"
+      ],
+      "guidance": "Report donor and cell counts, QC, clustering and annotation basis; avoid cell-level pseudoreplication.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S117",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "UMAP và phân cụm tế bào",
+      "en": "UMAP cell clustering",
+      "sequence": [
+        "embedding"
+      ],
+      "guidance": "Retain embedding parameters if reported and label cell types; distances are not exact biological relationships.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S118",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Marker genes theo loại tế bào",
+      "en": "Cell-type marker dot plot",
+      "sequence": [
+        "singlecell"
+      ],
+      "guidance": "Explain dot size/color and markers; distinguish annotated from validated cell identities.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S119",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "So sánh tỷ lệ tế bào",
+      "en": "Cell composition comparison",
+      "sequence": [
+        "bar",
+        "paired_time"
+      ],
+      "guidance": "Use sample/donor-level denominators and uncertainty; do not treat every cell as independent.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S120",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Pseudobulk differential expression",
+      "en": "Pseudobulk differential expression",
+      "sequence": [
+        "pipeline",
+        "deg"
+      ],
+      "guidance": "Describe aggregation unit and model; distinguish donor replication from cell count.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S121",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Pseudotime và trajectory",
+      "en": "Pseudotime and trajectory inference",
+      "sequence": [
+        "embedding",
+        "pathway"
+      ],
+      "guidance": "Mark inferred trajectory, root and method; pseudotime is not measured chronological time.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S122",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Tương tác ligand-receptor",
+      "en": "Ligand-receptor inference",
+      "sequence": [
+        "network",
+        "heatmap"
+      ],
+      "guidance": "Specify inference tool and score; label computational predictions, not proven signaling.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S123",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Spatial transcriptomics",
+      "en": "Spatial transcriptomics",
+      "sequence": [
+        "spatial",
+        "singlecell"
+      ],
+      "guidance": "Retain tissue coordinates, image orientation, spot/cell resolution and scale; distinguish inferred from measured labels.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S124",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "ATAC-seq và chromatin accessibility",
+      "en": "ATAC-seq and accessibility",
+      "sequence": [
+        "pipeline",
+        "qc_grid",
+        "figure",
+        "deg"
+      ],
+      "guidance": "Document QC, genome build, peak definition and differential accessibility; source tracks retain axes.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S125",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "DNA methylation",
+      "en": "DNA methylation analysis",
+      "sequence": [
+        "pipeline",
+        "heatmap",
+        "deg"
+      ],
+      "guidance": "Distinguish CpG/region, assay, methylation scale and multiple testing.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S126",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Proteomics định lượng",
+      "en": "Quantitative proteomics",
+      "sequence": [
+        "pipeline",
+        "qc_grid",
+        "deg",
+        "enrich"
+      ],
+      "guidance": "Report protein/peptide identification, normalization, missingness and adjusted significance.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S127",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Metabolomics",
+      "en": "Metabolomics analysis",
+      "sequence": [
+        "qc_grid",
+        "embedding",
+        "deg",
+        "enrich"
+      ],
+      "guidance": "Report metabolite identity confidence and preprocessing; label putative annotations.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S128",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Tích hợp đa omics",
+      "en": "Multi-omics integration",
+      "sequence": [
+        "multiomics",
+        "enrich",
+        "summary"
+      ],
+      "guidance": "Identify matched versus unmatched samples, scaling, integration method, uncertainty and validation.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "omics"
+    },
+    {
+      "id": "S129",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "GWAS Manhattan và QQ plot",
+      "en": "GWAS Manhattan and QQ plots",
+      "sequence": [
+        "figure",
+        "qc_grid"
+      ],
+      "guidance": "Retain genome build, association scale, threshold, ancestry and sample counts; no invented peaks.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S130",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "eQTL và colocalization",
+      "en": "eQTL and colocalization",
+      "sequence": [
+        "figure",
+        "compare"
+      ],
+      "guidance": "Label locus, alleles, ancestry and method assumptions; colocalization is not proof of causal mediation.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S131",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Mendelian randomization",
+      "en": "Mendelian randomization",
+      "sequence": [
+        "design",
+        "forest",
+        "scatter",
+        "summary"
+      ],
+      "guidance": "State instruments, estimand, assumptions, pleiotropy and sensitivity checks; avoid unconditional causal claims.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S132",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Causal DAG",
+      "en": "Causal directed acyclic graph",
+      "sequence": [
+        "pathway"
+      ],
+      "guidance": "Label assumed arrows, exposure, outcome and confounders; do not present assumptions as established facts.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S133",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Machine learning phát triển mô hình",
+      "en": "Machine learning model development",
+      "sequence": [
+        "pipeline",
+        "model_eval",
+        "attribution"
+      ],
+      "guidance": "Report splits, preprocessing within training, baseline, tuning and independent evaluation.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S134",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "External validation và transportability",
+      "en": "External validation and transportability",
+      "sequence": [
+        "compare",
+        "model_eval"
+      ],
+      "guidance": "Contrast derivation and external cohorts; show discrimination, calibration, uncertainty and shift.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S135",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "SHAP và feature importance",
+      "en": "SHAP and feature importance",
+      "sequence": [
+        "attribution"
+      ],
+      "guidance": "Explain model attribution scale and dependence; do not imply causal importance.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S136",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Ablation study và benchmark",
+      "en": "Model benchmarking and ablation",
+      "sequence": [
+        "benchmark"
+      ],
+      "guidance": "Compare on same splits and metrics; report uncertainty and fair baselines.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S137",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Molecular docking",
+      "en": "Molecular docking evidence",
+      "sequence": [
+        "structure"
+      ],
+      "guidance": "Show source structure and scoring method; distinguish docking scores from measured binding affinity.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S138",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Molecular dynamics",
+      "en": "Molecular dynamics analysis",
+      "sequence": [
+        "structure",
+        "trend"
+      ],
+      "guidance": "Show source trajectories and metric definitions; distinguish simulation from experimental validation.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S139",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Phân tích dữ liệu EHR",
+      "en": "Electronic health record analysis",
+      "sequence": [
+        "pipeline",
+        "design",
+        "forest"
+      ],
+      "guidance": "Report cohort construction, coding, missingness and covariate handling; avoid leakage and causal overstatement.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S140",
+      "group": "Dry Lab / Computational and secondary-data research",
+      "vi": "Missing data và imputation",
+      "en": "Missing data and imputation",
+      "sequence": [
+        "heatmap",
+        "compare"
+      ],
+      "guidance": "Show missingness pattern, assumptions, imputation design and sensitivity; no invented counts.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "drylab"
+    },
+    {
+      "id": "S141",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Thiết kế thí nghiệm in vitro",
+      "en": "In vitro study design",
+      "sequence": [
+        "assay_design"
+      ],
+      "guidance": "Show experimental unit, groups, controls, readouts and sampling; avoid invented results.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S142",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Cell line và primary cell",
+      "en": "Cell line versus primary cells",
+      "sequence": [
+        "compare",
+        "assay_design"
+      ],
+      "guidance": "Show model provenance, donor/cell line differences, authentication and limits of generalizability.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S143",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Cell culture và cell viability",
+      "en": "Cell culture and viability",
+      "sequence": [
+        "assay_design",
+        "bar"
+      ],
+      "guidance": "Report model, condition, assay unit and independent replicates; separate viability from proliferation.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S144",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "ALI epithelial model",
+      "en": "Air-liquid interface epithelial model",
+      "sequence": [
+        "assay_design",
+        "microgrid",
+        "paired_time"
+      ],
+      "guidance": "Show model schematic and sourced barrier readouts; distinguish donor replication and technical wells.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S145",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Organoid và spheroid",
+      "en": "Organoid and spheroid experiment",
+      "sequence": [
+        "assay_design",
+        "microgrid"
+      ],
+      "guidance": "Show model source, morphology, matched imaging and quantification; retain scale bars.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S146",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Co-culture và mô hình mô",
+      "en": "Co-culture and tissue model",
+      "sequence": [
+        "assay_design",
+        "microgrid",
+        "summary"
+      ],
+      "guidance": "State compartments, experimental unit, sample provenance and scope of inference.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S147",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Dose-response và IC50",
+      "en": "Dose-response and IC50",
+      "sequence": [
+        "dose",
+        "assay_validation"
+      ],
+      "guidance": "Show fitted curve, units, fit uncertainty and tested range; no invented points.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S148",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Time-course experiment",
+      "en": "Time-course experiment",
+      "sequence": [
+        "timeline",
+        "paired_time"
+      ],
+      "guidance": "State time origin, sample independence and repeated-measure handling.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S149",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Factorial exposure design",
+      "en": "Factorial exposure design",
+      "sequence": [
+        "assay_design",
+        "matrix",
+        "paired_time"
+      ],
+      "guidance": "Identify factors, controls, estimand and interaction term when reported.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S150",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Western blot đa panel",
+      "en": "Western blot multipanel",
+      "sequence": [
+        "blot"
+      ],
+      "guidance": "Preserve original lanes, molecular weight labels, crop disclosures and loading normalization.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S151",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Protein knockdown validation",
+      "en": "Protein knockdown validation",
+      "sequence": [
+        "assay_design",
+        "blot"
+      ],
+      "guidance": "Report control and verification readouts from source; distinguish reduction of transcript and protein.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S152",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "qPCR và delta-delta Ct",
+      "en": "qPCR relative expression",
+      "sequence": [
+        "assay_validation",
+        "bar"
+      ],
+      "guidance": "Report reference gene, normalization method, biological n and expression scale; no fictitious Ct values.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S153",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "ELISA và đường chuẩn",
+      "en": "ELISA and standard curve",
+      "sequence": [
+        "assay_validation",
+        "bar"
+      ],
+      "guidance": "State analyte, units, standard range, below-limit handling and biological n.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S154",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Multiplex cytokine panel",
+      "en": "Multiplex cytokine panel",
+      "sequence": [
+        "heatmap",
+        "bar"
+      ],
+      "guidance": "Show units and assay limits, correction across analytes and missingness.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S155",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Flow cytometry gating",
+      "en": "Flow cytometry gating and population comparison",
+      "sequence": [
+        "cytometry"
+      ],
+      "guidance": "Retain source plots, axis transforms, gates, population denominator and control labels.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S156",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Immunofluorescence định lượng",
+      "en": "Quantitative immunofluorescence",
+      "sequence": [
+        "microgrid"
+      ],
+      "guidance": "Match channels, display scale and acquisition/processing disclosure; report biological rather than image n.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S157",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Immunohistochemistry scoring",
+      "en": "Immunohistochemistry scoring",
+      "sequence": [
+        "microgrid",
+        "bar"
+      ],
+      "guidance": "Preserve scoring system, scale and blinded/independent assessment if reported.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S158",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Histology H&E và pathology",
+      "en": "Histology and pathology scoring",
+      "sequence": [
+        "microgrid"
+      ],
+      "guidance": "Use authentic source micrographs, scale bars and matching magnification; preserve pathology uncertainty.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S159",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Confocal microscopy z-stack",
+      "en": "Confocal microscopy and z-stack",
+      "sequence": [
+        "figure",
+        "microgrid"
+      ],
+      "guidance": "Label channels, projection/section method and image scale; do not misrepresent colocalization.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S160",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Live-cell imaging",
+      "en": "Live-cell imaging and dynamics",
+      "sequence": [
+        "timeline",
+        "figure",
+        "paired_time"
+      ],
+      "guidance": "Label actual observation times, image scale and trajectory analysis; no simulated experimental images.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S161",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Cell migration và wound healing",
+      "en": "Cell migration and wound healing",
+      "sequence": [
+        "microgrid",
+        "paired_time"
+      ],
+      "guidance": "Show matched time points, baseline normalization and biological unit; distinguish migration/proliferation limitations.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S162",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Transwell invasion assay",
+      "en": "Transwell migration or invasion assay",
+      "sequence": [
+        "assay_design",
+        "microgrid"
+      ],
+      "guidance": "Preserve source counts/images and controls; specify denominator and experimental unit.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S163",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Apoptosis và cell death",
+      "en": "Apoptosis and cell death",
+      "sequence": [
+        "cytometry",
+        "bar"
+      ],
+      "guidance": "Show actual assay readouts and population gates; avoid inferring a specific death mechanism from one marker.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S164",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Cell cycle analysis",
+      "en": "Cell cycle analysis",
+      "sequence": [
+        "figure",
+        "bar"
+      ],
+      "guidance": "Keep source histograms, phase gates/model and denominators.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S165",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Reactive oxygen species assay",
+      "en": "Oxidative stress readouts",
+      "sequence": [
+        "assay_validation",
+        "paired_time"
+      ],
+      "guidance": "Report probe specificity limits, normalization and controls; do not infer all ROS species from one probe.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S166",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "TEER và permeability",
+      "en": "TEER and epithelial permeability",
+      "sequence": [
+        "assay_design",
+        "paired_time",
+        "microgrid"
+      ],
+      "guidance": "Report area correction, units, baseline, tracer and donor counts; distinguish resistance from permeability.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S167",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Tight junction proteins",
+      "en": "Tight junction protein readouts",
+      "sequence": [
+        "blot",
+        "microgrid",
+        "paired_time"
+      ],
+      "guidance": "Integrate protein abundance, localization and functional readout without assuming equivalence.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S168",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Epithelial antiviral response",
+      "en": "Epithelial antiviral response panel",
+      "sequence": [
+        "multiassay",
+        "mechanism_evidence"
+      ],
+      "guidance": "Distinguish viral burden, IFN/ISG and inflammation; source all actual endpoints and units.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S169",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Viral load và infectious titer",
+      "en": "Viral RNA versus infectious titer",
+      "sequence": [
+        "compare",
+        "paired_time"
+      ],
+      "guidance": "Distinguish genome copies from infectious units; show sourced assay limits and time points.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S170",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Cell signaling và phosphorylation",
+      "en": "Cell signaling and phosphorylation",
+      "sequence": [
+        "blot",
+        "mechanism_evidence"
+      ],
+      "guidance": "Show phospho/total normalization and time point; distinguish association from causal pathway evidence.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S171",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "CRISPR perturbation evidence",
+      "en": "CRISPR perturbation evidence",
+      "sequence": [
+        "rescue",
+        "blot"
+      ],
+      "guidance": "Show documented perturbation/control comparison, verification and limits; no invented editing results.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S172",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Rescue experiment",
+      "en": "Rescue experiment",
+      "sequence": [
+        "rescue",
+        "multiassay"
+      ],
+      "guidance": "Distinguish restoration of target/readout from proof of complete mechanism.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S173",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Animal model in vivo",
+      "en": "Animal model study overview",
+      "sequence": [
+        "animal",
+        "paired_time",
+        "microgrid",
+        "summary"
+      ],
+      "guidance": "State experimental unit, allocation, blinding, attrition and welfare context when reported.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S174",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Animal phenotype và histology",
+      "en": "Animal phenotype and histology",
+      "sequence": [
+        "animal",
+        "microgrid"
+      ],
+      "guidance": "Show sourced phenotype, histology and scoring; avoid treating multiple sections as independent animals.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S175",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Ex vivo nasal tissue explant",
+      "en": "Ex vivo nasal tissue explant",
+      "sequence": [
+        "assay_design",
+        "microgrid",
+        "paired_time"
+      ],
+      "guidance": "Show tissue provenance and donor-level design; distinguish ex vivo and in vivo findings.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S176",
+      "group": "Wet Lab / Experimental and laboratory research",
+      "vi": "Assay reproducibility và batch",
+      "en": "Assay reproducibility and batch",
+      "sequence": [
+        "qc_grid",
+        "paired_time"
+      ],
+      "guidance": "Report lot/batch, technical precision versus biological variability, and documented acceptance criteria.",
+      "slides": 2,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "wetlab"
+    },
+    {
+      "id": "S177",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Dry Lab đến Wet Lab",
+      "en": "Computational discovery to experimental validation",
+      "sequence": [
+        "translation",
+        "multiassay",
+        "summary"
+      ],
+      "guidance": "Separate discovery cohort, experimental validation and remaining uncertainty; do not equate correlation with mechanism.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S178",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Wet Lab đến Dry Lab",
+      "en": "Experimental data to computational analysis",
+      "sequence": [
+        "assay_design",
+        "pipeline",
+        "deg",
+        "enrich"
+      ],
+      "guidance": "Trace actual sample IDs and assays into analysis; separate measured endpoints from inferred pathways.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S179",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Phát hiện biomarker và xác thực",
+      "en": "Biomarker discovery and validation",
+      "sequence": [
+        "deg",
+        "translation",
+        "model_eval"
+      ],
+      "guidance": "Separate discovery, analytical validation and clinical validation; report independent samples and uncertainty.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S180",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Multi-omics kết hợp thực nghiệm",
+      "en": "Multi-omics with experimental validation",
+      "sequence": [
+        "multiomics",
+        "translation",
+        "mechanism_evidence"
+      ],
+      "guidance": "Show matched modalities, candidate selection and independent supporting assays; mark conflicting evidence.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S181",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Single-cell kết hợp IHC hoặc IF",
+      "en": "Single-cell to tissue imaging validation",
+      "sequence": [
+        "singlecell",
+        "microgrid",
+        "translation"
+      ],
+      "guidance": "Distinguish cell annotation from protein localization and tissue/donor heterogeneity.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S182",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Pathway prediction và functional validation",
+      "en": "Pathway prediction and functional validation",
+      "sequence": [
+        "enrich",
+        "rescue",
+        "mechanism_evidence"
+      ],
+      "guidance": "Label pathway enrichment as inference; connect only supported perturbation findings.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S183",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "In silico docking và binding assay",
+      "en": "In silico docking and binding assay",
+      "sequence": [
+        "structure",
+        "assay_validation",
+        "translation"
+      ],
+      "guidance": "Separate computational score, measured affinity and functional readout; do not claim clinical activity.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S184",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "In vitro và in vivo validation",
+      "en": "In vitro and in vivo triangulation",
+      "sequence": [
+        "assay_design",
+        "animal",
+        "translation"
+      ],
+      "guidance": "Compare models and endpoint definitions; identify limits to extrapolation across species.",
+      "slides": 3,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S185",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Clinical samples và molecular profiling",
+      "en": "Clinical samples and molecular profiling",
+      "sequence": [
+        "design",
+        "pipeline",
+        "singlecell",
+        "translation"
+      ],
+      "guidance": "Track cohort and sample provenance; separate patient-level associations and molecular evidence.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S186",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Meta-analysis đến thực nghiệm",
+      "en": "Evidence synthesis to experimental study",
+      "sequence": [
+        "review",
+        "forest",
+        "assay_design",
+        "proposal"
+      ],
+      "guidance": "Use published evidence for rationale and explicitly label new experiments and outcomes as planned.",
+      "slides": 4,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S187",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "Graphical abstract nghiên cứu cơ chế",
+      "en": "Mechanistic graphical abstract",
+      "sequence": [
+        "mechanism_evidence"
+      ],
+      "guidance": "Use supported relationships, explicitly label proposed links and avoid fabricated measured data.",
+      "slides": 1,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    },
+    {
+      "id": "S188",
+      "group": "Hybrid Lab / Translational and integrated research",
+      "vi": "PhD đa phương pháp Dry-Wet Lab",
+      "en": "Integrated dry-wet lab PhD proposal",
+      "sequence": [
+        "proposal",
+        "multiomics",
+        "assay_design",
+        "translation",
+        "gantt",
+        "summary"
+      ],
+      "guidance": "Link distinct aims through testable hypotheses, planned analysis and milestones; never present proposed results as observed.",
+      "slides": 6,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "translational"
+    }
+  ],
+  "patterns": {
+    "cover": {
+      "label": "Title and attribution",
+      "regions": [
+        {
+          "key": "title",
+          "label": "Presentation title",
+          "kind": "hero",
+          "x": 0,
+          "y": 0.16,
+          "w": 1,
+          "h": 0.38
+        },
+        {
+          "key": "author",
+          "label": "Author / affiliation / event",
+          "kind": "text",
+          "x": 0,
+          "y": 0.6,
+          "w": 0.72,
+          "h": 0.25
+        }
+      ]
+    },
+    "hero": {
+      "label": "Message and proof",
+      "regions": [
+        {
+          "key": "claim",
+          "label": "Main message",
+          "kind": "hero",
+          "x": 0,
+          "y": 0.04,
+          "w": 1,
+          "h": 0.28
+        },
+        {
+          "key": "evidence",
+          "label": "Supporting evidence",
+          "kind": "text",
+          "x": 0,
+          "y": 0.38,
+          "w": 0.62,
+          "h": 0.52
+        },
+        {
+          "key": "caveat",
+          "label": "Context / caveat",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.38,
+          "w": 0.35,
+          "h": 0.52
+        }
+      ]
+    },
+    "cards": {
+      "label": "Three equal concepts",
+      "regions": [
+        {
+          "key": "one",
+          "label": "First concept",
+          "kind": "text",
+          "x": 0,
+          "y": 0.05,
+          "w": 0.316,
+          "h": 0.82
+        },
+        {
+          "key": "two",
+          "label": "Second concept",
+          "kind": "text",
+          "x": 0.342,
+          "y": 0.05,
+          "w": 0.316,
+          "h": 0.82
+        },
+        {
+          "key": "three",
+          "label": "Third concept",
+          "kind": "text",
+          "x": 0.684,
+          "y": 0.05,
+          "w": 0.316,
+          "h": 0.82
+        }
+      ]
+    },
+    "compare": {
+      "label": "Matched side-by-side comparison",
+      "regions": [
+        {
+          "key": "left",
+          "label": "Group / concept A",
+          "kind": "text",
+          "x": 0,
+          "y": 0.05,
+          "w": 0.485,
+          "h": 0.86
+        },
+        {
+          "key": "right",
+          "label": "Group / concept B",
+          "kind": "text",
+          "x": 0.515,
+          "y": 0.05,
+          "w": 0.485,
+          "h": 0.86
+        }
+      ]
+    },
+    "metrics": {
+      "label": "Key metrics and interpretation",
+      "regions": [
+        {
+          "key": "a",
+          "label": "Metric 1",
+          "kind": "metric",
+          "x": 0,
+          "y": 0.03,
+          "w": 0.31,
+          "h": 0.36
+        },
+        {
+          "key": "b",
+          "label": "Metric 2",
+          "kind": "metric",
+          "x": 0.345,
+          "y": 0.03,
+          "w": 0.31,
+          "h": 0.36
+        },
+        {
+          "key": "c",
+          "label": "Metric 3",
+          "kind": "metric",
+          "x": 0.69,
+          "y": 0.03,
+          "w": 0.31,
+          "h": 0.36
+        },
+        {
+          "key": "interpret",
+          "label": "Context / denominator / interpretation",
+          "kind": "text",
+          "x": 0,
+          "y": 0.45,
+          "w": 1,
+          "h": 0.47
+        }
+      ]
+    },
+    "figure": {
+      "label": "Dominant figure with annotations",
+      "regions": [
+        {
+          "key": "figure",
+          "label": "Source figure / image",
+          "kind": "image",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.69,
+          "h": 0.91
+        },
+        {
+          "key": "annotation",
+          "label": "Key observations / legend",
+          "kind": "text",
+          "x": 0.72,
+          "y": 0.02,
+          "w": 0.28,
+          "h": 0.91
+        }
+      ]
+    },
+    "summary": {
+      "label": "Conclusion and implications",
+      "regions": [
+        {
+          "key": "conclusion",
+          "label": "Main conclusion",
+          "kind": "hero",
+          "x": 0,
+          "y": 0.02,
+          "w": 1,
+          "h": 0.28
+        },
+        {
+          "key": "evidence",
+          "label": "What the evidence supports",
+          "kind": "text",
+          "x": 0,
+          "y": 0.36,
+          "w": 0.48,
+          "h": 0.53
+        },
+        {
+          "key": "next",
+          "label": "Limitations / next step",
+          "kind": "text",
+          "x": 0.52,
+          "y": 0.36,
+          "w": 0.48,
+          "h": 0.53
+        }
+      ]
+    },
+    "pico": {
+      "label": "PICO / PECO framework",
+      "regions": [
+        {
+          "key": "population",
+          "label": "P · Population",
+          "kind": "text",
+          "x": 0,
+          "y": 0.03,
+          "w": 0.235,
+          "h": 0.63
+        },
+        {
+          "key": "intervention",
+          "label": "I / E · Intervention or exposure",
+          "kind": "text",
+          "x": 0.255,
+          "y": 0.03,
+          "w": 0.235,
+          "h": 0.63
+        },
+        {
+          "key": "comparator",
+          "label": "C · Comparator",
+          "kind": "text",
+          "x": 0.51,
+          "y": 0.03,
+          "w": 0.235,
+          "h": 0.63
+        },
+        {
+          "key": "outcome",
+          "label": "O · Outcome",
+          "kind": "text",
+          "x": 0.765,
+          "y": 0.03,
+          "w": 0.235,
+          "h": 0.63
+        },
+        {
+          "key": "question",
+          "label": "Research question / estimand",
+          "kind": "text",
+          "x": 0,
+          "y": 0.72,
+          "w": 1,
+          "h": 0.21
+        }
+      ]
+    },
+    "design": {
+      "label": "Study design and baseline",
+      "regions": [
+        {
+          "key": "design",
+          "label": "Study design / allocation",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.56,
+          "h": 0.92
+        },
+        {
+          "key": "baseline",
+          "label": "Population / baseline",
+          "kind": "table",
+          "x": 0.59,
+          "y": 0.02,
+          "w": 0.41,
+          "h": 0.52
+        },
+        {
+          "key": "endpoint",
+          "label": "Endpoints / analysis",
+          "kind": "text",
+          "x": 0.59,
+          "y": 0.59,
+          "w": 0.41,
+          "h": 0.35
+        }
+      ]
+    },
+    "trial": {
+      "label": "Single-slide trial overview",
+      "regions": [
+        {
+          "key": "design",
+          "label": "Design / allocation",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.48,
+          "h": 0.48
+        },
+        {
+          "key": "result",
+          "label": "Primary efficacy result",
+          "kind": "chart",
+          "x": 0.51,
+          "y": 0.02,
+          "w": 0.49,
+          "h": 0.48
+        },
+        {
+          "key": "baseline",
+          "label": "Population / key baseline",
+          "kind": "table",
+          "x": 0,
+          "y": 0.55,
+          "w": 0.48,
+          "h": 0.38
+        },
+        {
+          "key": "safety",
+          "label": "Safety / absolute risks",
+          "kind": "text",
+          "x": 0.51,
+          "y": 0.55,
+          "w": 0.49,
+          "h": 0.38
+        }
+      ]
+    },
+    "result": {
+      "label": "Result-led evidence",
+      "regions": [
+        {
+          "key": "result",
+          "label": "Primary result / chart",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.67,
+          "h": 0.92
+        },
+        {
+          "key": "effect",
+          "label": "Effect / confidence interval",
+          "kind": "metric",
+          "x": 0.7,
+          "y": 0.02,
+          "w": 0.3,
+          "h": 0.38
+        },
+        {
+          "key": "context",
+          "label": "Interpretation / limitations",
+          "kind": "text",
+          "x": 0.7,
+          "y": 0.45,
+          "w": 0.3,
+          "h": 0.49
+        }
+      ]
+    },
+    "safety": {
+      "label": "Safety and adverse events",
+      "regions": [
+        {
+          "key": "events",
+          "label": "Adverse events by group",
+          "kind": "table",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.67,
+          "h": 0.92
+        },
+        {
+          "key": "harm",
+          "label": "Serious harm / discontinuation",
+          "kind": "metric",
+          "x": 0.7,
+          "y": 0.02,
+          "w": 0.3,
+          "h": 0.38
+        },
+        {
+          "key": "notes",
+          "label": "Denominators / follow-up",
+          "kind": "text",
+          "x": 0.7,
+          "y": 0.45,
+          "w": 0.3,
+          "h": 0.49
+        }
+      ]
+    },
+    "flow": {
+      "label": "Flow / decision pathway",
+      "regions": [
+        {
+          "key": "flow",
+          "label": "Flowchart / decision nodes",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Criteria / decision notes",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "timeline": {
+      "label": "Horizontal timeline",
+      "regions": [
+        {
+          "key": "timeline",
+          "label": "Sequence / time points",
+          "kind": "timeline",
+          "x": 0,
+          "y": 0.05,
+          "w": 1,
+          "h": 0.51
+        },
+        {
+          "key": "notes",
+          "label": "Events / intervention / milestones",
+          "kind": "text",
+          "x": 0,
+          "y": 0.63,
+          "w": 1,
+          "h": 0.3
+        }
+      ]
+    },
+    "crossover": {
+      "label": "Crossover periods and washout",
+      "regions": [
+        {
+          "key": "sequence",
+          "label": "Randomized sequences / washout",
+          "kind": "timeline",
+          "x": 0,
+          "y": 0.02,
+          "w": 1,
+          "h": 0.48
+        },
+        {
+          "key": "outcome",
+          "label": "Paired outcome / analysis",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.55,
+          "w": 0.62,
+          "h": 0.38
+        },
+        {
+          "key": "notes",
+          "label": "Period / carryover considerations",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.55,
+          "w": 0.35,
+          "h": 0.38
+        }
+      ]
+    },
+    "cluster": {
+      "label": "Cluster allocation",
+      "regions": [
+        {
+          "key": "clusters",
+          "label": "Clusters / allocation",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.62,
+          "h": 0.92
+        },
+        {
+          "key": "units",
+          "label": "Clusters and participants",
+          "kind": "table",
+          "x": 0.65,
+          "y": 0.02,
+          "w": 0.35,
+          "h": 0.48
+        },
+        {
+          "key": "icc",
+          "label": "Clustering / analysis",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.55,
+          "w": 0.35,
+          "h": 0.39
+        }
+      ]
+    },
+    "forest": {
+      "label": "Forest plot and interpretation",
+      "regions": [
+        {
+          "key": "forest",
+          "label": "Effect estimates and confidence intervals",
+          "kind": "forest",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.74,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Effect measure / CI / interpretation",
+          "kind": "text",
+          "x": 0.77,
+          "y": 0.02,
+          "w": 0.23,
+          "h": 0.92
+        }
+      ]
+    },
+    "waterfall": {
+      "label": "Waterfall and response",
+      "regions": [
+        {
+          "key": "waterfall",
+          "label": "Response by participant",
+          "kind": "waterfall",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "metric",
+          "label": "Response measure / denominator",
+          "kind": "metric",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.38
+        },
+        {
+          "key": "notes",
+          "label": "Eligibility / follow-up / caveat",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.45,
+          "w": 0.27,
+          "h": 0.49
+        }
+      ]
+    },
+    "dose": {
+      "label": "Dose and response",
+      "regions": [
+        {
+          "key": "dose",
+          "label": "Dose-response / efficacy",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.66,
+          "h": 0.92
+        },
+        {
+          "key": "doses",
+          "label": "Dose schedule and toxicity",
+          "kind": "table",
+          "x": 0.69,
+          "y": 0.02,
+          "w": 0.31,
+          "h": 0.55
+        },
+        {
+          "key": "notes",
+          "label": "Exposure / interpretation",
+          "kind": "text",
+          "x": 0.69,
+          "y": 0.62,
+          "w": 0.31,
+          "h": 0.32
+        }
+      ]
+    },
+    "matrix": {
+      "label": "Two-dimensional matrix",
+      "regions": [
+        {
+          "key": "matrix",
+          "label": "Groups / conditions / evidence matrix",
+          "kind": "matrix",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.72,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Factors / contrasts / caveats",
+          "kind": "text",
+          "x": 0.75,
+          "y": 0.02,
+          "w": 0.25,
+          "h": 0.92
+        }
+      ]
+    },
+    "table": {
+      "label": "Evidence table",
+      "regions": [
+        {
+          "key": "table",
+          "label": "Comparison table / key data",
+          "kind": "table",
+          "x": 0,
+          "y": 0.02,
+          "w": 1,
+          "h": 0.69
+        },
+        {
+          "key": "notes",
+          "label": "Interpretation / definitions",
+          "kind": "text",
+          "x": 0,
+          "y": 0.76,
+          "w": 1,
+          "h": 0.17
+        }
+      ]
+    },
+    "bar": {
+      "label": "Categorical outcomes",
+      "regions": [
+        {
+          "key": "chart",
+          "label": "Group comparison / bar or dot plot",
+          "kind": "bar",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Units / n / uncertainty / takeaway",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "survival": {
+      "label": "Time-to-event evidence",
+      "regions": [
+        {
+          "key": "curve",
+          "label": "Kaplan-Meier or survival curve",
+          "kind": "survival",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.7
+        },
+        {
+          "key": "risk",
+          "label": "At-risk table / time scale",
+          "kind": "table",
+          "x": 0,
+          "y": 0.76,
+          "w": 0.7,
+          "h": 0.17
+        },
+        {
+          "key": "notes",
+          "label": "HR / CI / events / censoring",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "trend": {
+      "label": "Longitudinal trends",
+      "regions": [
+        {
+          "key": "trend",
+          "label": "Time series / measured change",
+          "kind": "trend",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Timing / units / uncertainty",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "review": {
+      "label": "Evidence synthesis overview",
+      "regions": [
+        {
+          "key": "question",
+          "label": "Review question / search",
+          "kind": "text",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.37,
+          "h": 0.35
+        },
+        {
+          "key": "studies",
+          "label": "Included studies / population",
+          "kind": "metric",
+          "x": 0,
+          "y": 0.42,
+          "w": 0.37,
+          "h": 0.52
+        },
+        {
+          "key": "synthesis",
+          "label": "Evidence synthesis / key finding",
+          "kind": "chart",
+          "x": 0.4,
+          "y": 0.02,
+          "w": 0.6,
+          "h": 0.6
+        },
+        {
+          "key": "limits",
+          "label": "Certainty / limitations",
+          "kind": "text",
+          "x": 0.4,
+          "y": 0.68,
+          "w": 0.6,
+          "h": 0.26
+        }
+      ]
+    },
+    "prisma": {
+      "label": "PRISMA study selection",
+      "regions": [
+        {
+          "key": "prisma",
+          "label": "Identification / screening / inclusion",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "exclusions",
+          "label": "Reasons for exclusion / notes",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "scatter": {
+      "label": "Scatter or volcano plot",
+      "regions": [
+        {
+          "key": "scatter",
+          "label": "Source scatter plot",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Axes / thresholds / interpretation",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "heatmap": {
+      "label": "Heatmap / domain-level assessment",
+      "regions": [
+        {
+          "key": "heatmap",
+          "label": "Measured values / domain ratings",
+          "kind": "heatmap",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.72,
+          "h": 0.92
+        },
+        {
+          "key": "legend",
+          "label": "Color legend / scale / notes",
+          "kind": "text",
+          "x": 0.75,
+          "y": 0.02,
+          "w": 0.25,
+          "h": 0.92
+        }
+      ]
+    },
+    "network": {
+      "label": "Network diagram",
+      "regions": [
+        {
+          "key": "network",
+          "label": "Relationships / evidence network",
+          "kind": "network",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Nodes / edges / assumptions",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.92
+        }
+      ]
+    },
+    "diagnostic": {
+      "label": "Diagnostic test performance",
+      "regions": [
+        {
+          "key": "matrix",
+          "label": "2 × 2 diagnostic table",
+          "kind": "matrix",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.54,
+          "h": 0.55
+        },
+        {
+          "key": "metrics",
+          "label": "Sensitivity / specificity / PPV / NPV",
+          "kind": "metric",
+          "x": 0.57,
+          "y": 0.02,
+          "w": 0.43,
+          "h": 0.55
+        },
+        {
+          "key": "notes",
+          "label": "Reference standard / threshold / prevalence",
+          "kind": "text",
+          "x": 0,
+          "y": 0.64,
+          "w": 1,
+          "h": 0.3
+        }
+      ]
+    },
+    "roc": {
+      "label": "Discrimination and threshold",
+      "regions": [
+        {
+          "key": "roc",
+          "label": "ROC curve / AUC",
+          "kind": "roc",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.66,
+          "h": 0.92
+        },
+        {
+          "key": "auc",
+          "label": "AUC / confidence interval",
+          "kind": "metric",
+          "x": 0.69,
+          "y": 0.02,
+          "w": 0.31,
+          "h": 0.38
+        },
+        {
+          "key": "notes",
+          "label": "Threshold / validation population",
+          "kind": "text",
+          "x": 0.69,
+          "y": 0.45,
+          "w": 0.31,
+          "h": 0.49
+        }
+      ]
+    },
+    "calibration": {
+      "label": "Calibration and validation",
+      "regions": [
+        {
+          "key": "calibration",
+          "label": "Observed vs predicted calibration",
+          "kind": "calibration",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.66,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Calibration metrics / validation cohort",
+          "kind": "text",
+          "x": 0.69,
+          "y": 0.02,
+          "w": 0.31,
+          "h": 0.92
+        }
+      ]
+    },
+    "case": {
+      "label": "Clinical case snapshot",
+      "regions": [
+        {
+          "key": "history",
+          "label": "Presentation / history",
+          "kind": "text",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.38,
+          "h": 0.42
+        },
+        {
+          "key": "image",
+          "label": "Key clinical image / test",
+          "kind": "image",
+          "x": 0.41,
+          "y": 0.02,
+          "w": 0.59,
+          "h": 0.58
+        },
+        {
+          "key": "workup",
+          "label": "Key findings / differential",
+          "kind": "text",
+          "x": 0,
+          "y": 0.5,
+          "w": 0.38,
+          "h": 0.44
+        },
+        {
+          "key": "learning",
+          "label": "Diagnosis / learning point",
+          "kind": "text",
+          "x": 0.41,
+          "y": 0.66,
+          "w": 0.59,
+          "h": 0.28
+        }
+      ]
+    },
+    "pathway": {
+      "label": "Mechanistic pathway",
+      "regions": [
+        {
+          "key": "pathway",
+          "label": "Mechanistic diagram / signaling",
+          "kind": "network",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.72,
+          "h": 0.92
+        },
+        {
+          "key": "notes",
+          "label": "Measured vs hypothesized / evidence",
+          "kind": "text",
+          "x": 0.75,
+          "y": 0.02,
+          "w": 0.25,
+          "h": 0.92
+        }
+      ]
+    },
+    "proposal": {
+      "label": "Proposal overview",
+      "regions": [
+        {
+          "key": "gap",
+          "label": "Research gap / question",
+          "kind": "text",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.45,
+          "h": 0.38
+        },
+        {
+          "key": "aims",
+          "label": "Specific aims / hypothesis",
+          "kind": "text",
+          "x": 0.48,
+          "y": 0.02,
+          "w": 0.52,
+          "h": 0.38
+        },
+        {
+          "key": "methods",
+          "label": "Study design / methods",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.46,
+          "w": 0.63,
+          "h": 0.48
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility / contribution",
+          "kind": "text",
+          "x": 0.66,
+          "y": 0.46,
+          "w": 0.34,
+          "h": 0.48
+        }
+      ]
+    },
+    "gantt": {
+      "label": "Timeline and workstreams",
+      "regions": [
+        {
+          "key": "gantt",
+          "label": "Workstreams / milestones / dependencies",
+          "kind": "gantt",
+          "x": 0,
+          "y": 0.02,
+          "w": 1,
+          "h": 0.72
+        },
+        {
+          "key": "notes",
+          "label": "Risks / deliverables",
+          "kind": "text",
+          "x": 0,
+          "y": 0.8,
+          "w": 1,
+          "h": 0.14
+        }
+      ]
+    },
+    "pipeline": {
+      "label": "Computational workflow and reproducibility",
+      "regions": [
+        {
+          "key": "inputs",
+          "label": "Inputs / cohort / accessions",
+          "kind": "text",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.25,
+          "h": 0.42
+        },
+        {
+          "key": "pipeline",
+          "label": "Processing and analysis pipeline",
+          "kind": "flow",
+          "x": 0.28,
+          "y": 0.02,
+          "w": 0.72,
+          "h": 0.55
+        },
+        {
+          "key": "qc",
+          "label": "QC / exclusions",
+          "kind": "table",
+          "x": 0,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.44
+        },
+        {
+          "key": "outputs",
+          "label": "Outputs / software / versions",
+          "kind": "text",
+          "x": 0.28,
+          "y": 0.64,
+          "w": 0.72,
+          "h": 0.3
+        }
+      ]
+    },
+    "qc_grid": {
+      "label": "Quality-control dashboard",
+      "regions": [
+        {
+          "key": "qc1",
+          "label": "QC metric / plot 1",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.485,
+          "h": 0.4
+        },
+        {
+          "key": "qc2",
+          "label": "QC metric / plot 2",
+          "kind": "chart",
+          "x": 0.515,
+          "y": 0.02,
+          "w": 0.485,
+          "h": 0.4
+        },
+        {
+          "key": "qc3",
+          "label": "QC metric / plot 3",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.49,
+          "w": 0.485,
+          "h": 0.44
+        },
+        {
+          "key": "threshold",
+          "label": "Thresholds / retained samples",
+          "kind": "text",
+          "x": 0.515,
+          "y": 0.49,
+          "w": 0.485,
+          "h": 0.44
+        }
+      ]
+    },
+    "embedding": {
+      "label": "PCA / UMAP / t-SNE embedding",
+      "regions": [
+        {
+          "key": "embedding",
+          "label": "Embedding / clusters",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.92
+        },
+        {
+          "key": "legend",
+          "label": "Sample or cluster key",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.4
+        },
+        {
+          "key": "notes",
+          "label": "Method / batch / interpretation",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.48,
+          "w": 0.27,
+          "h": 0.46
+        }
+      ]
+    },
+    "deg": {
+      "label": "Differential expression panel",
+      "regions": [
+        {
+          "key": "volcano",
+          "label": "Volcano / MA plot",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.55,
+          "h": 0.91
+        },
+        {
+          "key": "genes",
+          "label": "Selected genes / adjusted P / effect",
+          "kind": "table",
+          "x": 0.58,
+          "y": 0.02,
+          "w": 0.42,
+          "h": 0.55
+        },
+        {
+          "key": "threshold",
+          "label": "Contrast / FDR / gene universe",
+          "kind": "text",
+          "x": 0.58,
+          "y": 0.64,
+          "w": 0.42,
+          "h": 0.3
+        }
+      ]
+    },
+    "enrich": {
+      "label": "Pathway enrichment and direction",
+      "regions": [
+        {
+          "key": "pathways",
+          "label": "Enrichment dot / bar plot",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.68,
+          "h": 0.91
+        },
+        {
+          "key": "terms",
+          "label": "Database / gene set / FDR",
+          "kind": "text",
+          "x": 0.71,
+          "y": 0.02,
+          "w": 0.29,
+          "h": 0.48
+        },
+        {
+          "key": "direction",
+          "label": "Direction / leading edge / context",
+          "kind": "text",
+          "x": 0.71,
+          "y": 0.56,
+          "w": 0.29,
+          "h": 0.38
+        }
+      ]
+    },
+    "gsea": {
+      "label": "Gene set enrichment running score",
+      "regions": [
+        {
+          "key": "running",
+          "label": "Running enrichment score",
+          "kind": "trend",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.7,
+          "h": 0.48
+        },
+        {
+          "key": "ranks",
+          "label": "Ranked genes / hit positions",
+          "kind": "bar",
+          "x": 0,
+          "y": 0.57,
+          "w": 0.7,
+          "h": 0.36
+        },
+        {
+          "key": "stats",
+          "label": "NES / FDR / ranking metric",
+          "kind": "text",
+          "x": 0.73,
+          "y": 0.02,
+          "w": 0.27,
+          "h": 0.91
+        }
+      ]
+    },
+    "singlecell": {
+      "label": "Single-cell cluster and markers",
+      "regions": [
+        {
+          "key": "umap",
+          "label": "Cluster / cell type embedding",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.47,
+          "h": 0.6
+        },
+        {
+          "key": "markers",
+          "label": "Marker dot plot / heatmap",
+          "kind": "heatmap",
+          "x": 0.5,
+          "y": 0.02,
+          "w": 0.5,
+          "h": 0.6
+        },
+        {
+          "key": "annotation",
+          "label": "Annotation evidence / donor composition",
+          "kind": "text",
+          "x": 0,
+          "y": 0.69,
+          "w": 1,
+          "h": 0.25
+        }
+      ]
+    },
+    "spatial": {
+      "label": "Spatial transcriptomics panel",
+      "regions": [
+        {
+          "key": "tissue",
+          "label": "Tissue section / spatial coordinates",
+          "kind": "image",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.61
+        },
+        {
+          "key": "expression",
+          "label": "Spatial expression / cell type map",
+          "kind": "image",
+          "x": 0.49,
+          "y": 0.02,
+          "w": 0.51,
+          "h": 0.61
+        },
+        {
+          "key": "quant",
+          "label": "Region-level quantification / legend",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.7,
+          "w": 0.63,
+          "h": 0.24
+        },
+        {
+          "key": "notes",
+          "label": "Resolution / provenance",
+          "kind": "text",
+          "x": 0.66,
+          "y": 0.7,
+          "w": 0.34,
+          "h": 0.24
+        }
+      ]
+    },
+    "model_eval": {
+      "label": "Prediction model evaluation",
+      "regions": [
+        {
+          "key": "discrimination",
+          "label": "ROC / PR performance",
+          "kind": "roc",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.485,
+          "h": 0.43
+        },
+        {
+          "key": "calibration",
+          "label": "Calibration / reliability",
+          "kind": "calibration",
+          "x": 0.515,
+          "y": 0.02,
+          "w": 0.485,
+          "h": 0.43
+        },
+        {
+          "key": "validation",
+          "label": "External / held-out metrics",
+          "kind": "table",
+          "x": 0,
+          "y": 0.52,
+          "w": 0.62,
+          "h": 0.42
+        },
+        {
+          "key": "limits",
+          "label": "Leakage / uncertainty / limitations",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.52,
+          "w": 0.35,
+          "h": 0.42
+        }
+      ]
+    },
+    "attribution": {
+      "label": "Explainable model and validation",
+      "regions": [
+        {
+          "key": "importance",
+          "label": "Feature importance / SHAP",
+          "kind": "bar",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.64,
+          "h": 0.92
+        },
+        {
+          "key": "local",
+          "label": "Local explanation / example",
+          "kind": "chart",
+          "x": 0.67,
+          "y": 0.02,
+          "w": 0.33,
+          "h": 0.49
+        },
+        {
+          "key": "caveat",
+          "label": "Association, not mechanism",
+          "kind": "text",
+          "x": 0.67,
+          "y": 0.58,
+          "w": 0.33,
+          "h": 0.36
+        }
+      ]
+    },
+    "benchmark": {
+      "label": "Benchmark and ablation matrix",
+      "regions": [
+        {
+          "key": "comparison",
+          "label": "Performance by method / dataset",
+          "kind": "table",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.62,
+          "h": 0.91
+        },
+        {
+          "key": "ablation",
+          "label": "Ablation / sensitivity",
+          "kind": "bar",
+          "x": 0.65,
+          "y": 0.02,
+          "w": 0.35,
+          "h": 0.51
+        },
+        {
+          "key": "notes",
+          "label": "Fair splits / metric definitions",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.61,
+          "w": 0.35,
+          "h": 0.33
+        }
+      ]
+    },
+    "structure": {
+      "label": "Molecular structure or docking evidence",
+      "regions": [
+        {
+          "key": "structure",
+          "label": "Source structure / molecular image",
+          "kind": "image",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.62,
+          "h": 0.92
+        },
+        {
+          "key": "contacts",
+          "label": "Interactions / scores / reference",
+          "kind": "table",
+          "x": 0.65,
+          "y": 0.02,
+          "w": 0.35,
+          "h": 0.51
+        },
+        {
+          "key": "caveat",
+          "label": "Model assumptions / uncertainty",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.61,
+          "w": 0.35,
+          "h": 0.33
+        }
+      ]
+    },
+    "assay_design": {
+      "label": "Experimental model and condition matrix",
+      "regions": [
+        {
+          "key": "model",
+          "label": "Model / biological sample",
+          "kind": "image",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.35,
+          "h": 0.51
+        },
+        {
+          "key": "conditions",
+          "label": "Groups / control / conditions",
+          "kind": "matrix",
+          "x": 0.38,
+          "y": 0.02,
+          "w": 0.62,
+          "h": 0.51
+        },
+        {
+          "key": "timeline",
+          "label": "Sampling / assay time points",
+          "kind": "timeline",
+          "x": 0,
+          "y": 0.6,
+          "w": 1,
+          "h": 0.34
+        }
+      ]
+    },
+    "assay_validation": {
+      "label": "Assay validation and quality controls",
+      "regions": [
+        {
+          "key": "curve",
+          "label": "Standard curve / response / QC",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.61,
+          "h": 0.92
+        },
+        {
+          "key": "controls",
+          "label": "Controls / range / normalization",
+          "kind": "table",
+          "x": 0.64,
+          "y": 0.02,
+          "w": 0.36,
+          "h": 0.49
+        },
+        {
+          "key": "notes",
+          "label": "Acceptance criteria / batch",
+          "kind": "text",
+          "x": 0.64,
+          "y": 0.58,
+          "w": 0.36,
+          "h": 0.36
+        }
+      ]
+    },
+    "blot": {
+      "label": "Representative blot and densitometry",
+      "regions": [
+        {
+          "key": "blot",
+          "label": "Original blot / lanes / molecular weights",
+          "kind": "image",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.56,
+          "h": 0.62
+        },
+        {
+          "key": "quant",
+          "label": "Densitometry / individual replicates",
+          "kind": "bar",
+          "x": 0.59,
+          "y": 0.02,
+          "w": 0.41,
+          "h": 0.62
+        },
+        {
+          "key": "controls",
+          "label": "Loading control / normalization / n",
+          "kind": "text",
+          "x": 0,
+          "y": 0.71,
+          "w": 1,
+          "h": 0.23
+        }
+      ]
+    },
+    "microgrid": {
+      "label": "Matched microscopy images and quantification",
+      "regions": [
+        {
+          "key": "image_a",
+          "label": "Source image: condition A",
+          "kind": "image",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.315,
+          "h": 0.64
+        },
+        {
+          "key": "image_b",
+          "label": "Source image: condition B",
+          "kind": "image",
+          "x": 0.34,
+          "y": 0.02,
+          "w": 0.315,
+          "h": 0.64
+        },
+        {
+          "key": "quant",
+          "label": "Matched quantitative endpoint",
+          "kind": "bar",
+          "x": 0.68,
+          "y": 0.02,
+          "w": 0.32,
+          "h": 0.64
+        },
+        {
+          "key": "notes",
+          "label": "Scale bars / channels / biological n",
+          "kind": "text",
+          "x": 0,
+          "y": 0.73,
+          "w": 1,
+          "h": 0.21
+        }
+      ]
+    },
+    "cytometry": {
+      "label": "Flow cytometry and population quantification",
+      "regions": [
+        {
+          "key": "gating",
+          "label": "Gating hierarchy / plots",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.55,
+          "h": 0.92
+        },
+        {
+          "key": "pop",
+          "label": "Population frequencies / counts",
+          "kind": "bar",
+          "x": 0.58,
+          "y": 0.02,
+          "w": 0.42,
+          "h": 0.55
+        },
+        {
+          "key": "notes",
+          "label": "Gating controls / denominator / n",
+          "kind": "text",
+          "x": 0.58,
+          "y": 0.64,
+          "w": 0.42,
+          "h": 0.3
+        }
+      ]
+    },
+    "paired_time": {
+      "label": "Paired or longitudinal biological outcomes",
+      "regions": [
+        {
+          "key": "paired",
+          "label": "Donor-level or paired observations",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.47,
+          "h": 0.76
+        },
+        {
+          "key": "time",
+          "label": "Time course / condition interaction",
+          "kind": "trend",
+          "x": 0.5,
+          "y": 0.02,
+          "w": 0.5,
+          "h": 0.76
+        },
+        {
+          "key": "notes",
+          "label": "Biological n / model / uncertainty",
+          "kind": "text",
+          "x": 0,
+          "y": 0.84,
+          "w": 1,
+          "h": 0.1
+        }
+      ]
+    },
+    "animal": {
+      "label": "In vivo study design and endpoint panel",
+      "regions": [
+        {
+          "key": "groups",
+          "label": "Animals / assignment / group labels",
+          "kind": "flow",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.42,
+          "h": 0.45
+        },
+        {
+          "key": "timeline",
+          "label": "Study timeline / sampled endpoints",
+          "kind": "timeline",
+          "x": 0.45,
+          "y": 0.02,
+          "w": 0.55,
+          "h": 0.45
+        },
+        {
+          "key": "outcome",
+          "label": "Source outcome / histology",
+          "kind": "image",
+          "x": 0,
+          "y": 0.54,
+          "w": 0.62,
+          "h": 0.4
+        },
+        {
+          "key": "notes",
+          "label": "Experimental unit / welfare / n",
+          "kind": "text",
+          "x": 0.65,
+          "y": 0.54,
+          "w": 0.35,
+          "h": 0.4
+        }
+      ]
+    },
+    "rescue": {
+      "label": "Perturbation and rescue comparison",
+      "regions": [
+        {
+          "key": "groups",
+          "label": "Control / perturbation / rescue",
+          "kind": "matrix",
+          "x": 0,
+          "y": 0.02,
+          "w": 1,
+          "h": 0.34
+        },
+        {
+          "key": "result",
+          "label": "Matched outcome by group",
+          "kind": "bar",
+          "x": 0,
+          "y": 0.43,
+          "w": 0.67,
+          "h": 0.51
+        },
+        {
+          "key": "logic",
+          "label": "Specificity / alternatives",
+          "kind": "text",
+          "x": 0.7,
+          "y": 0.43,
+          "w": 0.3,
+          "h": 0.51
+        }
+      ]
+    },
+    "multiassay": {
+      "label": "Converging experimental readouts",
+      "regions": [
+        {
+          "key": "a",
+          "label": "Readout A / source figure",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.485,
+          "h": 0.43
+        },
+        {
+          "key": "b",
+          "label": "Readout B / source figure",
+          "kind": "image",
+          "x": 0.515,
+          "y": 0.02,
+          "w": 0.485,
+          "h": 0.43
+        },
+        {
+          "key": "c",
+          "label": "Readout C / source figure",
+          "kind": "chart",
+          "x": 0,
+          "y": 0.52,
+          "w": 0.485,
+          "h": 0.42
+        },
+        {
+          "key": "synthesis",
+          "label": "Convergence / disagreement / limitation",
+          "kind": "text",
+          "x": 0.515,
+          "y": 0.52,
+          "w": 0.485,
+          "h": 0.42
+        }
+      ]
+    },
+    "translation": {
+      "label": "Discovery-to-validation evidence bridge",
+      "regions": [
+        {
+          "key": "discovery",
+          "label": "Computational discovery / candidate",
+          "kind": "scatter",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.3,
+          "h": 0.65
+        },
+        {
+          "key": "validation",
+          "label": "Independent experimental validation",
+          "kind": "bar",
+          "x": 0.35,
+          "y": 0.02,
+          "w": 0.3,
+          "h": 0.65
+        },
+        {
+          "key": "implication",
+          "label": "Clinical / mechanistic interpretation",
+          "kind": "text",
+          "x": 0.7,
+          "y": 0.02,
+          "w": 0.3,
+          "h": 0.65
+        },
+        {
+          "key": "limits",
+          "label": "What is supported vs still hypothetical",
+          "kind": "text",
+          "x": 0,
+          "y": 0.74,
+          "w": 1,
+          "h": 0.2
+        }
+      ]
+    },
+    "multiomics": {
+      "label": "Multi-omics integration overview",
+      "regions": [
+        {
+          "key": "layer1",
+          "label": "Data layer 1",
+          "kind": "heatmap",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.3,
+          "h": 0.38
+        },
+        {
+          "key": "layer2",
+          "label": "Data layer 2",
+          "kind": "heatmap",
+          "x": 0,
+          "y": 0.48,
+          "w": 0.3,
+          "h": 0.38
+        },
+        {
+          "key": "integration",
+          "label": "Integration / concordance",
+          "kind": "network",
+          "x": 0.34,
+          "y": 0.02,
+          "w": 0.38,
+          "h": 0.84
+        },
+        {
+          "key": "validation",
+          "label": "Validation / limitations",
+          "kind": "text",
+          "x": 0.76,
+          "y": 0.02,
+          "w": 0.24,
+          "h": 0.84
+        }
+      ]
+    },
+    "mechanism_evidence": {
+      "label": "Mechanism with graded evidence",
+      "regions": [
+        {
+          "key": "mechanism",
+          "label": "Measured and proposed relationships",
+          "kind": "network",
+          "x": 0,
+          "y": 0.02,
+          "w": 0.69,
+          "h": 0.92
+        },
+        {
+          "key": "support",
+          "label": "Evidence by assay / source",
+          "kind": "table",
+          "x": 0.72,
+          "y": 0.02,
+          "w": 0.28,
+          "h": 0.52
+        },
+        {
+          "key": "gaps",
+          "label": "Alternatives / unsupported links",
+          "kind": "text",
+          "x": 0.72,
+          "y": 0.62,
+          "w": 0.28,
+          "h": 0.32
+        }
+      ]
+    }
+  },
+  "themes": {
+    "academic": {
+      "label": "Academic Light",
+      "bg": "FFFFFF",
+      "ink": "142B42",
+      "accent": "167C80",
+      "muted": "52677A",
+      "panel": "F3F6F8",
+      "border": "CBD6DF",
+      "mode": "rule",
+      "guidance": "Clean academic baseline; title, central visual, source footer."
+    },
+    "drylab": {
+      "label": "Dry Lab · Data First",
+      "bg": "FFFFFF",
+      "ink": "17263A",
+      "accent": "3153A6",
+      "muted": "495C77",
+      "panel": "F1F5FC",
+      "border": "C4D1E8",
+      "mode": "rule",
+      "guidance": "Give plots and data tables the largest share of canvas. Use aligned axes, concise legends and minimal annotation. Keep chart condition colors consistent."
+    },
+    "wetlab": {
+      "label": "Wet Lab · Figure First",
+      "bg": "FFFFFF",
+      "ink": "173A36",
+      "accent": "237C64",
+      "muted": "49665F",
+      "panel": "F1F7F4",
+      "border": "C5DDD3",
+      "mode": "side",
+      "guidance": "Prioritize original image/assay panels; align matched conditions, use A/B/C panel labels, preserve scale bars and place quantification alongside representative images."
+    },
+    "omics": {
+      "label": "Omics · Precision",
+      "bg": "FFFFFF",
+      "ink": "322641",
+      "accent": "7455A6",
+      "muted": "62586E",
+      "panel": "F6F3FA",
+      "border": "DDD2ED",
+      "mode": "rule",
+      "guidance": "Use generous room for legends, heatmap scales and annotation strips. Use source color encodings or appropriate perceptually ordered palettes; avoid decorative rainbow maps."
+    },
+    "translational": {
+      "label": "Translational · Evidence Bridge",
+      "bg": "FFFFFF",
+      "ink": "243547",
+      "accent": "286C92",
+      "muted": "526479",
+      "panel": "F1F6FA",
+      "border": "CBDCE8",
+      "mode": "side",
+      "guidance": "Use a discovery-to-validation sequence, matched experimental evidence and an explicit limitation/translation boundary. Show direction without asserting untested causality."
+    },
+    "defense": {
+      "label": "PhD Defense · Minimal",
+      "bg": "FFFFFF",
+      "ink": "1D2939",
+      "accent": "985D28",
+      "muted": "535F6E",
+      "panel": "F8F6F2",
+      "border": "E3D8C9",
+      "mode": "minimal",
+      "guidance": "Use a strong short takeaway headline and sparse supporting text. Favor clear hierarchy and transitions; split crowded methods or results over multiple slides."
+    },
+    "dark": {
+      "label": "Conference Dark",
+      "bg": "101C2D",
+      "ink": "F3F7FF",
+      "accent": "6DD7D0",
+      "muted": "BDCADB",
+      "panel": "1B2C42",
+      "border": "47617A",
+      "mode": "rule",
+      "guidance": "Use high-contrast text and source figure containers. Keep white-background scientific figures intact; do not invert or recolor measured images."
+    }
+  }
+}

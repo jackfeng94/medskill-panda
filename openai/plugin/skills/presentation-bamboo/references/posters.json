@@ -1,0 +1,1137 @@
+{
+  "version": "3.0.0",
+  "sizes": {
+    "a0": [
+      841,
+      1189
+    ],
+    "a1": [
+      594,
+      841
+    ],
+    "a2": [
+      420,
+      594
+    ],
+    "90x120": [
+      900,
+      1200
+    ],
+    "36x48": [
+      914.4,
+      1219.2
+    ],
+    "e16x9": [
+      190.5,
+      338.6666667
+    ]
+  },
+  "patterns": {
+    "classic": {
+      "label": "Classic IMRaD",
+      "slots": [
+        "background",
+        "methods",
+        "results1",
+        "results2",
+        "discussion",
+        "conclusion"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          5,
+          4,
+          7
+        ],
+        [
+          4,
+          0,
+          4,
+          6
+        ],
+        [
+          4,
+          6,
+          4,
+          6
+        ],
+        [
+          8,
+          0,
+          4,
+          7
+        ],
+        [
+          8,
+          7,
+          4,
+          5
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          6,
+          3
+        ],
+        [
+          6,
+          0,
+          6,
+          3
+        ],
+        [
+          0,
+          3,
+          6,
+          5
+        ],
+        [
+          6,
+          3,
+          6,
+          5
+        ],
+        [
+          0,
+          8,
+          6,
+          4
+        ],
+        [
+          6,
+          8,
+          6,
+          4
+        ]
+      ]
+    },
+    "better": {
+      "label": "Takeaway-first / Better Poster",
+      "slots": [
+        "takeaway",
+        "background",
+        "methods",
+        "evidence",
+        "limitations",
+        "conclusion"
+      ],
+      "landscape": [
+        [
+          3,
+          0,
+          6,
+          4
+        ],
+        [
+          0,
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          5,
+          3,
+          7
+        ],
+        [
+          3,
+          4,
+          6,
+          8
+        ],
+        [
+          9,
+          0,
+          3,
+          7
+        ],
+        [
+          9,
+          7,
+          3,
+          5
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          12,
+          2
+        ],
+        [
+          0,
+          2,
+          6,
+          3
+        ],
+        [
+          6,
+          2,
+          6,
+          3
+        ],
+        [
+          0,
+          5,
+          12,
+          4
+        ],
+        [
+          0,
+          9,
+          6,
+          3
+        ],
+        [
+          6,
+          9,
+          6,
+          3
+        ]
+      ]
+    },
+    "clinical": {
+      "label": "Clinical visual case",
+      "slots": [
+        "context",
+        "workup",
+        "image",
+        "management",
+        "outcome",
+        "learning"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          5,
+          3,
+          7
+        ],
+        [
+          3,
+          0,
+          6,
+          8
+        ],
+        [
+          9,
+          0,
+          3,
+          6
+        ],
+        [
+          9,
+          6,
+          3,
+          6
+        ],
+        [
+          3,
+          8,
+          6,
+          4
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          6,
+          3
+        ],
+        [
+          6,
+          0,
+          6,
+          3
+        ],
+        [
+          0,
+          3,
+          12,
+          4
+        ],
+        [
+          0,
+          7,
+          6,
+          3
+        ],
+        [
+          6,
+          7,
+          6,
+          3
+        ],
+        [
+          0,
+          10,
+          12,
+          2
+        ]
+      ]
+    },
+    "evidence": {
+      "label": "Evidence synthesis / forest-first",
+      "slots": [
+        "question",
+        "search",
+        "flow",
+        "main",
+        "quality",
+        "interpretation"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          3,
+          4
+        ],
+        [
+          0,
+          8,
+          3,
+          4
+        ],
+        [
+          3,
+          0,
+          6,
+          8
+        ],
+        [
+          9,
+          0,
+          3,
+          8
+        ],
+        [
+          3,
+          8,
+          9,
+          4
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          6,
+          2
+        ],
+        [
+          6,
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          2,
+          12,
+          3
+        ],
+        [
+          0,
+          5,
+          12,
+          4
+        ],
+        [
+          0,
+          9,
+          6,
+          3
+        ],
+        [
+          6,
+          9,
+          6,
+          3
+        ]
+      ]
+    },
+    "data": {
+      "label": "Data-first / multi-panel plots",
+      "slots": [
+        "question",
+        "pipeline",
+        "plot1",
+        "plot2",
+        "plot3",
+        "interpretation"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          3,
+          8
+        ],
+        [
+          3,
+          0,
+          5,
+          6
+        ],
+        [
+          8,
+          0,
+          4,
+          6
+        ],
+        [
+          3,
+          6,
+          5,
+          6
+        ],
+        [
+          8,
+          6,
+          4,
+          6
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          5,
+          3
+        ],
+        [
+          5,
+          0,
+          7,
+          3
+        ],
+        [
+          0,
+          3,
+          6,
+          4
+        ],
+        [
+          6,
+          3,
+          6,
+          4
+        ],
+        [
+          0,
+          7,
+          7,
+          5
+        ],
+        [
+          7,
+          7,
+          5,
+          5
+        ]
+      ]
+    },
+    "figures": {
+      "label": "Figure-first / original assay panels",
+      "slots": [
+        "question",
+        "design",
+        "figure1",
+        "figure2",
+        "quant",
+        "conclusion"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          3,
+          8
+        ],
+        [
+          3,
+          0,
+          5,
+          7
+        ],
+        [
+          8,
+          0,
+          4,
+          7
+        ],
+        [
+          3,
+          7,
+          5,
+          5
+        ],
+        [
+          8,
+          7,
+          4,
+          5
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          5,
+          3
+        ],
+        [
+          5,
+          0,
+          7,
+          3
+        ],
+        [
+          0,
+          3,
+          6,
+          4
+        ],
+        [
+          6,
+          3,
+          6,
+          4
+        ],
+        [
+          0,
+          7,
+          8,
+          5
+        ],
+        [
+          8,
+          7,
+          4,
+          5
+        ]
+      ]
+    },
+    "bridge": {
+      "label": "Discovery to validation / translational",
+      "slots": [
+        "question",
+        "discovery",
+        "candidate",
+        "validation",
+        "mechanism",
+        "conclusion"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          12,
+          3
+        ],
+        [
+          0,
+          3,
+          4,
+          6
+        ],
+        [
+          0,
+          9,
+          4,
+          3
+        ],
+        [
+          4,
+          3,
+          4,
+          6
+        ],
+        [
+          8,
+          3,
+          4,
+          6
+        ],
+        [
+          4,
+          9,
+          8,
+          3
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          12,
+          2
+        ],
+        [
+          0,
+          2,
+          6,
+          4
+        ],
+        [
+          6,
+          2,
+          6,
+          4
+        ],
+        [
+          0,
+          6,
+          6,
+          4
+        ],
+        [
+          6,
+          6,
+          6,
+          4
+        ],
+        [
+          0,
+          10,
+          12,
+          2
+        ]
+      ]
+    },
+    "proposal": {
+      "label": "Research proposal / aims and feasibility",
+      "slots": [
+        "gap",
+        "hypothesis",
+        "aim1",
+        "aim2",
+        "aim3",
+        "timeline"
+      ],
+      "landscape": [
+        [
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          4,
+          8
+        ],
+        [
+          4,
+          0,
+          4,
+          6
+        ],
+        [
+          8,
+          0,
+          4,
+          6
+        ],
+        [
+          4,
+          6,
+          4,
+          6
+        ],
+        [
+          8,
+          6,
+          4,
+          6
+        ]
+      ],
+      "portrait": [
+        [
+          0,
+          0,
+          6,
+          3
+        ],
+        [
+          6,
+          0,
+          6,
+          3
+        ],
+        [
+          0,
+          3,
+          12,
+          2
+        ],
+        [
+          0,
+          5,
+          12,
+          2
+        ],
+        [
+          0,
+          7,
+          12,
+          2
+        ],
+        [
+          0,
+          9,
+          12,
+          3
+        ]
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "P001",
+      "pattern": "classic",
+      "group": "Lâm sàng / Clinical",
+      "vi": "Thử nghiệm ngẫu nhiên",
+      "en": "Randomized controlled trial",
+      "theme": "academic",
+      "labels": {
+        "background": "Background & PICO",
+        "methods": "Trial design & population",
+        "results1": "Primary endpoint",
+        "results2": "Safety / secondary endpoints",
+        "discussion": "Limitations & applicability",
+        "conclusion": "Conclusion"
+      },
+      "guidance": "Retain trial denominators, effect estimates, uncertainty and harms."
+    },
+    {
+      "id": "P002",
+      "pattern": "classic",
+      "group": "Lâm sàng / Clinical",
+      "vi": "Nghiên cứu cohort",
+      "en": "Cohort study",
+      "theme": "academic",
+      "labels": {
+        "background": "Background & question",
+        "methods": "Cohort & adjustment",
+        "results1": "Primary association",
+        "results2": "Sensitivity analyses",
+        "discussion": "Confounding & limitations",
+        "conclusion": "Implications"
+      },
+      "guidance": "Separate association from causation and retain adjusted covariates."
+    },
+    {
+      "id": "P003",
+      "pattern": "classic",
+      "group": "Lâm sàng / Clinical",
+      "vi": "Nghiên cứu cắt ngang hoặc bệnh-chứng",
+      "en": "Cross-sectional / case-control",
+      "theme": "academic",
+      "labels": {
+        "background": "Question",
+        "methods": "Sampling & definitions",
+        "results1": "Main association",
+        "results2": "Subgroups / distribution",
+        "discussion": "Bias & generalizability",
+        "conclusion": "Conclusion"
+      },
+      "guidance": "Show sampling, denominators, effect measure and uncertainty."
+    },
+    {
+      "id": "P004",
+      "pattern": "better",
+      "group": "Thông điệp chính / Takeaway-first",
+      "vi": "Poster kết quả nổi bật",
+      "en": "Results-first research poster",
+      "theme": "academic",
+      "labels": {
+        "takeaway": "Main supported finding",
+        "background": "Context",
+        "methods": "Study design",
+        "evidence": "Primary source figure",
+        "limitations": "Uncertainty & limitations",
+        "conclusion": "Implication"
+      },
+      "guidance": "Use one precise supported takeaway, with effect and uncertainty nearby."
+    },
+    {
+      "id": "P005",
+      "pattern": "better",
+      "group": "Thông điệp chính / Takeaway-first",
+      "vi": "Better Poster cho hội nghị",
+      "en": "Better Poster for conference",
+      "theme": "defense",
+      "labels": {
+        "takeaway": "Plain-language takeaway",
+        "background": "Why it matters",
+        "methods": "Methods",
+        "evidence": "Key evidence",
+        "limitations": "Caveats",
+        "conclusion": "Next step"
+      },
+      "guidance": "Lead with supported plain-language claim; keep evidence accessible."
+    },
+    {
+      "id": "P006",
+      "pattern": "better",
+      "group": "Thông điệp chính / Takeaway-first",
+      "vi": "Poster cải tiến chất lượng",
+      "en": "Quality improvement / audit",
+      "theme": "academic",
+      "labels": {
+        "takeaway": "Main finding",
+        "background": "Problem & aim",
+        "methods": "Intervention / audit design",
+        "evidence": "Run chart / evidence",
+        "limitations": "Context & limitations",
+        "conclusion": "Action"
+      },
+      "guidance": "Keep measurement periods and baseline comparisons explicit."
+    },
+    {
+      "id": "P007",
+      "pattern": "clinical",
+      "group": "Lâm sàng / Clinical",
+      "vi": "Ca bệnh Tai Mũi Họng",
+      "en": "ENT case report",
+      "theme": "academic",
+      "labels": {
+        "context": "Presentation",
+        "workup": "Diagnostic work-up",
+        "image": "Endoscopy / imaging / pathology",
+        "management": "Management",
+        "outcome": "Follow-up / outcome",
+        "learning": "Learning points"
+      },
+      "guidance": "Use authorized de-identified source images; preserve laterality and timeline."
+    },
+    {
+      "id": "P008",
+      "pattern": "clinical",
+      "group": "Lâm sàng / Clinical",
+      "vi": "Chuỗi ca bệnh",
+      "en": "Case series",
+      "theme": "academic",
+      "labels": {
+        "context": "Clinical context",
+        "workup": "Case selection & characteristics",
+        "image": "Representative source images",
+        "management": "Management",
+        "outcome": "Observed outcomes",
+        "learning": "Lessons & limitations"
+      },
+      "guidance": "Report case selection, denominator and heterogeneity."
+    },
+    {
+      "id": "P009",
+      "pattern": "clinical",
+      "group": "Lâm sàng / Clinical",
+      "vi": "Poster chẩn đoán hình ảnh",
+      "en": "Diagnostic imaging poster",
+      "theme": "academic",
+      "labels": {
+        "context": "Clinical question",
+        "workup": "Imaging protocol / context",
+        "image": "Original CT / MRI / US panels",
+        "management": "Interpretation / reference standard",
+        "outcome": "Outcome or correlation",
+        "learning": "Teaching point"
+      },
+      "guidance": "Do not infer or synthesize clinical images; preserve orientation and labels."
+    },
+    {
+      "id": "P010",
+      "pattern": "evidence",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Systematic review và meta-analysis",
+      "en": "Systematic review & meta-analysis",
+      "theme": "academic",
+      "labels": {
+        "question": "PICO / PECO",
+        "search": "Search & eligibility",
+        "flow": "PRISMA flow",
+        "main": "Forest plot / pooled effects",
+        "quality": "Risk of bias / certainty",
+        "interpretation": "Conclusion & heterogeneity"
+      },
+      "guidance": "Preserve actual pooled estimates, CI, model, heterogeneity and risk of bias."
+    },
+    {
+      "id": "P011",
+      "pattern": "evidence",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Scoping review",
+      "en": "Scoping review",
+      "theme": "academic",
+      "labels": {
+        "question": "Review question",
+        "search": "Search & selection",
+        "flow": "Study flow",
+        "main": "Evidence map / themes",
+        "quality": "Gaps & limitations",
+        "interpretation": "Implications"
+      },
+      "guidance": "Do not imply pooled efficacy when the review maps evidence only."
+    },
+    {
+      "id": "P012",
+      "pattern": "evidence",
+      "group": "Tổng hợp bằng chứng / Evidence synthesis",
+      "vi": "Meta-analysis chẩn đoán",
+      "en": "Diagnostic accuracy meta-analysis",
+      "theme": "academic",
+      "labels": {
+        "question": "Clinical question",
+        "search": "Eligibility & reference standard",
+        "flow": "Study flow",
+        "main": "Sensitivity / specificity / SROC",
+        "quality": "QUADAS assessment",
+        "interpretation": "Applicability"
+      },
+      "guidance": "Retain thresholds, reference standards, paired uncertainty and heterogeneity."
+    },
+    {
+      "id": "P013",
+      "pattern": "data",
+      "group": "Dry Lab / Bioinformatics",
+      "vi": "Bulk RNA-seq và DEG",
+      "en": "Bulk RNA-seq & DEG",
+      "theme": "drylab",
+      "labels": {
+        "question": "Question & samples",
+        "pipeline": "QC / normalization / model",
+        "plot1": "PCA or sample QC",
+        "plot2": "Volcano / DEG",
+        "plot3": "Pathway enrichment",
+        "interpretation": "Interpretation & limitations"
+      },
+      "guidance": "Keep thresholds, log2FC, FDR, biological replication and source plots."
+    },
+    {
+      "id": "P014",
+      "pattern": "data",
+      "group": "Dry Lab / Bioinformatics",
+      "vi": "Single-cell RNA-seq",
+      "en": "Single-cell RNA-seq",
+      "theme": "omics",
+      "labels": {
+        "question": "Question & donors",
+        "pipeline": "QC / integration / annotation",
+        "plot1": "UMAP / clusters",
+        "plot2": "Marker dot plot",
+        "plot3": "Cell-type / pathway analysis",
+        "interpretation": "Biological interpretation"
+      },
+      "guidance": "Separate cells from independent donors; preserve original color scales."
+    },
+    {
+      "id": "P015",
+      "pattern": "data",
+      "group": "Dry Lab / Bioinformatics",
+      "vi": "GWAS, multi-omics hoặc AI",
+      "en": "GWAS / multi-omics / predictive AI",
+      "theme": "omics",
+      "labels": {
+        "question": "Question & cohort",
+        "pipeline": "Processing / validation",
+        "plot1": "Primary source analysis",
+        "plot2": "Secondary source analysis",
+        "plot3": "Replication / performance",
+        "interpretation": "Limitations & interpretation"
+      },
+      "guidance": "Distinguish training, validation, independent replication and uncertainty."
+    },
+    {
+      "id": "P016",
+      "pattern": "figures",
+      "group": "Wet Lab / Experimental",
+      "vi": "Nuôi cấy tế bào ALI và hàng rào biểu mô",
+      "en": "ALI culture & epithelial barrier",
+      "theme": "wetlab",
+      "labels": {
+        "question": "Question & model",
+        "design": "Experimental design / groups",
+        "figure1": "Original microscopy / model",
+        "figure2": "TEER / permeability",
+        "quant": "Tight junction or cytokine results",
+        "conclusion": "Conclusion & biological n"
+      },
+      "guidance": "Distinguish donors and technical replicates; preserve original images and scale bars."
+    },
+    {
+      "id": "P017",
+      "pattern": "figures",
+      "group": "Wet Lab / Experimental",
+      "vi": "Western blot, qPCR, ELISA",
+      "en": "Western blot, qPCR, ELISA",
+      "theme": "wetlab",
+      "labels": {
+        "question": "Question & samples",
+        "design": "Groups / controls",
+        "figure1": "Original blot / assay image",
+        "figure2": "qPCR / ELISA source plot",
+        "quant": "Quantification & uncertainty",
+        "conclusion": "Conclusion & limitations"
+      },
+      "guidance": "Preserve source lanes, loading controls, normalization and biological n."
+    },
+    {
+      "id": "P018",
+      "pattern": "figures",
+      "group": "Wet Lab / Experimental",
+      "vi": "Mô hình động vật và mô bệnh học",
+      "en": "Animal model & histology",
+      "theme": "wetlab",
+      "labels": {
+        "question": "Question & model",
+        "design": "Groups / timeline",
+        "figure1": "Original histology",
+        "figure2": "Phenotype / outcome",
+        "quant": "Quantification & uncertainty",
+        "conclusion": "Conclusion & translation limits"
+      },
+      "guidance": "Retain experimental unit, randomization, blinding and actual image provenance."
+    },
+    {
+      "id": "P019",
+      "pattern": "bridge",
+      "group": "Hybrid Lab / Translational",
+      "vi": "Phát hiện biomarker và xác thực",
+      "en": "Biomarker discovery & validation",
+      "theme": "translational",
+      "labels": {
+        "question": "Question / evidence boundary",
+        "discovery": "Dry-lab discovery",
+        "candidate": "Candidate selection",
+        "validation": "Independent validation",
+        "mechanism": "Mechanistic / clinical evidence",
+        "conclusion": "Supported conclusion & gaps"
+      },
+      "guidance": "Distinguish discovery, independent validation and untested mechanisms."
+    },
+    {
+      "id": "P020",
+      "pattern": "bridge",
+      "group": "Hybrid Lab / Translational",
+      "vi": "Single-cell kết hợp IHC",
+      "en": "Single-cell & IHC validation",
+      "theme": "translational",
+      "labels": {
+        "question": "Question / tissue context",
+        "discovery": "Cell-type discovery",
+        "candidate": "Marker selection",
+        "validation": "Original IHC / IF panels",
+        "mechanism": "Independent quantification",
+        "conclusion": "Conclusion & limitations"
+      },
+      "guidance": "Do not treat an illustrative marker or correlated expression as causal validation."
+    },
+    {
+      "id": "P021",
+      "pattern": "bridge",
+      "group": "Hybrid Lab / Translational",
+      "vi": "In vitro kết hợp in vivo",
+      "en": "In vitro to in vivo translation",
+      "theme": "translational",
+      "labels": {
+        "question": "Question / hypothesis",
+        "discovery": "In vitro evidence",
+        "candidate": "Mechanistic candidate",
+        "validation": "In vivo evidence",
+        "mechanism": "Comparison across models",
+        "conclusion": "Convergence & limitations"
+      },
+      "guidance": "Show which outcomes actually converge and which remain untested."
+    },
+    {
+      "id": "P022",
+      "pattern": "proposal",
+      "group": "Đề cương / Research proposal",
+      "vi": "Đề cương PhD đa phương pháp",
+      "en": "Multi-method PhD proposal",
+      "theme": "defense",
+      "labels": {
+        "gap": "Research gap & rationale",
+        "hypothesis": "Hypothesis / objectives",
+        "aim1": "Aim 1: review / discovery",
+        "aim2": "Aim 2: experimental study",
+        "aim3": "Aim 3: validation",
+        "timeline": "Timeline / feasibility / ethics"
+      },
+      "guidance": "Label planned work, anticipated outcomes and contingencies; never invent results."
+    },
+    {
+      "id": "P023",
+      "pattern": "proposal",
+      "group": "Đề cương / Research proposal",
+      "vi": "Đề cương nghiên cứu thực nghiệm",
+      "en": "Experimental research protocol",
+      "theme": "wetlab",
+      "labels": {
+        "gap": "Rationale & gap",
+        "hypothesis": "Hypothesis / model",
+        "aim1": "Aim / design",
+        "aim2": "Measurements & controls",
+        "aim3": "Analysis / validation",
+        "timeline": "Timeline & feasibility"
+      },
+      "guidance": "Clearly label all experiments as planned, not completed."
+    },
+    {
+      "id": "P024",
+      "pattern": "proposal",
+      "group": "Đề cương / Research proposal",
+      "vi": "Poster báo cáo tiến độ",
+      "en": "Research progress poster",
+      "theme": "defense",
+      "labels": {
+        "gap": "Research gap",
+        "hypothesis": "Objectives & status",
+        "aim1": "Aim 1: completed / pending",
+        "aim2": "Aim 2: completed / pending",
+        "aim3": "Aim 3: completed / pending",
+        "timeline": "Milestones & next steps"
+      },
+      "guidance": "Separate completed, ongoing and planned work; report only observed results."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Local integration test. Uses a clearly simulated CLI, not Claude or AI output."""
+import base64, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+MOCK=r'''#!/usr/bin/env python3
+import json, os, subprocess, sys
+from pathlib import Path
+args=sys.argv[1:]
+def opt(name):return args[args.index(name)+1] if name in args else None
+sid=opt('--resume') or opt('--session-id')
+prompt=sys.stdin.read()
+def emit(x):print(json.dumps(x),flush=True)
+emit({'type':'system','subtype':'init','session_id':sid})
+if 'FAIL_TEST' in prompt:
+ emit({'type':'result','is_error':True,'subtype':'error','result':'[TEST] intentional failure','session_id':sid});sys.exit(1)
+if 'RESUME_TEST' in prompt:
+ emit({'type':'assistant','message':{'content':[{'type':'text','text':'[TEST] resumed: '+sid}]}})
+ emit({'type':'result','subtype':'success','result':'[TEST] resumed: '+sid,'session_id':sid});sys.exit(0)
+config=json.loads(opt('--mcp-config'))['mcpServers']['panda_permission']
+p=subprocess.Popen([config['command'],*config['args']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env={**os.environ,**config['env']})
+def rpc(i,method,params):
+ p.stdin.write(json.dumps({'jsonrpc':'2.0','id':i,'method':method,'params':params})+'\n');p.stdin.flush();return json.loads(p.stdout.readline())
+rpc(1,'initialize',{'protocolVersion':'2024-11-05'}); assert rpc(2,'tools/list',{})['result']['tools'][0]['name']=='approve'
+emit({'type':'assistant','message':{'content':[{'type':'text','text':'[TEST] Asking for permission.'},{'type':'tool_use','name':'Write'}]}})
+d=rpc(3,'tools/call',{'name':'approve','arguments':{'tool_name':'Write','input':{'file_path':'outputs/test.txt','content':'[TEST] synthetic output, not research'}}})
+a=json.loads(d['result']['content'][0]['text'])['behavior'];p.terminate();p.wait()
+if a=='allow':Path('outputs/test.txt').write_text('[TEST] synthetic output, not research')
+emit({'type':'result','subtype':'success','result':'[TEST] decision: '+a,'session_id':sid})
+'''
+
+def main():
+    with tempfile.TemporaryDirectory() as td:
+        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK);mock.chmod(0o755)
+        env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CLAUDE_BIN':str(mock)}
+        server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env)
+        try:
+            assert 'Studio' in server.stdout.readline();origin=server.stdout.readline().strip();assert origin.startswith('http://127.0.0.1:')
+            with urllib.request.urlopen(origin) as r:html=r.read().decode()
+            token=re.search(r'name="panda-token" content="([^"]+)"',html)[1]
+            def call(path,body=None,auth=True):
+                req=urllib.request.Request(origin+path,data=None if body is None else json.dumps(body).encode(),headers={'Content-Type':'application/json',**({'X-Panda-Token':token} if auth else {})})
+                with urllib.request.urlopen(req,timeout=10) as r:return json.load(r)
+            def wait(run,fn):
+                for i in range(160):
+                    d=call('/api/run/'+run)
+                    if fn(d):return d
+                    time.sleep(.1)
+                raise AssertionError('Timed out: '+str(d))
+            try:call('/api/catalog',auth=False);raise AssertionError('Unauthorized request passed')
+            except urllib.error.HTTPError as e:assert e.code==403
+            cat=call('/api/catalog');assert len(cat['skills'])==len(list((ROOT/'skills').glob('*/SKILL.md'))) and len(cat['bamboo']['scenarios'])==188 and len(cat['posters']['scenarios'])==24
+            proj=call('/api/projects',{'name':'[TEST] project'});pid=proj['id']
+            call('/api/upload',{'pid':pid,'name':'sample.txt','data':base64.b64encode(b'example source').decode()})
+            assert call('/api/project/'+pid)['files'][0]['source']
+            def run(prompt):return call('/api/run',{'pid':pid,'prompt':prompt,'skill':'medical-deck','language':'English','format':'PPTX','scenario':'S002','theme':'academic','consent':True})['id']
+            rid=run('TEST first run');pending=wait(rid,lambda d:d['pending'])['pending'][0]
+            call('/api/decision',{'run':rid,'id':pending['id'],'decision':'allow'});r=wait(rid,lambda d:d['status']!='running');assert r['status']=='completed',r
+            time.sleep(.2);d=call('/api/project/'+pid);assert d['session'] and any(f['path']=='outputs/test.txt' for f in d['files']);session=d['session']
+            req=urllib.request.Request(origin+'/api/file?pid='+pid+'&path=outputs%2Ftest.txt',headers={'X-Panda-Token':token})
+            with urllib.request.urlopen(req) as r:assert r.read().startswith(b'[TEST]')
+            try:
+                urllib.request.urlopen(urllib.request.Request(origin+'/api/file?pid='+pid+'&path=..%2Ftest.txt',headers={'X-Panda-Token':token}));raise AssertionError('Traversal passed')
+            except urllib.error.HTTPError as e:assert e.code==400
+            rid=run('RESUME_TEST');r=wait(rid,lambda d:d['status']!='running');assert r['status']=='completed' and r['session']==session
+            rid=run('TEST deny');p=wait(rid,lambda d:d['pending'])['pending'][0];call('/api/decision',{'run':rid,'id':p['id'],'decision':'deny'});assert wait(rid,lambda d:d['status']!='running')['status']=='completed'
+            rid=run('FAIL_TEST');assert wait(rid,lambda d:d['status']!='running')['status']=='error'
+            rid=run('TEST cancel');wait(rid,lambda d:d['pending']);call('/api/stop',{'run':rid});assert wait(rid,lambda d:d['status']!='running')['status']=='stopped'
+            print('PASS: all skills, 188+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, session resume, errors, stop (mock CLI only).')
+        finally:server.terminate();server.wait(timeout=10)
+if __name__=='__main__':main()
