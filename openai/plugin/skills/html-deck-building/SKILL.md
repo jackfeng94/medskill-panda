@@ -91,6 +91,9 @@ checker. You write slides and theme. You do not rewrite the engine.
 | Footer / source credit | 16 px |
 | Margins | 80 px left/right |
 
+Write slide text to `slop-audit` → `wording.md` (16 words a line, 3 bullets, no stock phrases).
+Put each figure's `.credit` inside its `<figure>`, under the image, naming the source only.
+
 ## Common mistakes
 
 | Mistake | Fix |

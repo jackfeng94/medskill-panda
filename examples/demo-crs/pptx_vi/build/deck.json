@@ -212,7 +212,7 @@
       "title": "Tách biệt sớm: 28,6% so với 40,5% tái phát sau 24 tháng",
       "image": "1-kaplan-meier.png",
       "alt": "Kaplan–Meier curve",
-      "credit": "Nguồn: dữ liệu mô phỏng DEMO-CRS (seed 7); ước lượng Kaplan–Meier",
+      "credit": "Nguồn: thử nghiệm mô phỏng DEMO-CRS, seed 7",
       "bullets": [
         "Chênh 11,9 điểm phần trăm",
         "84 so với 115 ca tái phát"
@@ -226,7 +226,7 @@
       "title": "Hiệu quả cùng chiều theo tuổi, giới và hen phế quản",
       "image": "2-forest.png",
       "alt": "Forest plot",
-      "credit": "Nguồn: dữ liệu mô phỏng DEMO-CRS (seed 7); tỷ số tỷ suất Poisson",
+      "credit": "Nguồn: thử nghiệm mô phỏng DEMO-CRS, seed 7",
       "bullets": [
         "Tỷ số tỷ suất chung 0,68 (KTC 95% 0,52–0,91)",
         "KTC vượt 1 ở nhóm dưới 50 tuổi, nữ, không hen"
@@ -271,7 +271,7 @@
         }
       ],
       "number_format": "0",
-      "credit": "Nguồn: dữ liệu mô phỏng DEMO-CRS (seed 11); điểm SNOT-22 trung bình (0–110, thấp là tốt)",
+      "credit": "Nguồn: thử nghiệm mô phỏng DEMO-CRS, seed 11 · SNOT-22, 0–110, thấp là tốt",
       "notes": "SNOT-22 ranges from 0 to 110; lower is better."
     },
     {

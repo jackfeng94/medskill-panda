@@ -162,9 +162,45 @@ class CheckSpecTest(unittest.TestCase):
         self.assertIn(("missing-field", "figure needs `alt`"), kinds)
         self.assertIn(("no-notes", "no speaker notes"), kinds)
         self.assertIn(("no-source", "chart slide shows data but has no `cite` or `credit`"), kinds)
+        self.assertNotIn("long-credit", {k for k, _ in kinds})
         missing = {m for k, m in kinds if k == "missing-component"}
         self.assertEqual(missing, {f"journal-club-report: no {c} slide" for c in
                                    ("question", "design", "appraisal", "bottom-line", "references")})
+
+    def test_credit_advice_does_not_fail_the_check(self):
+        base = {"type": "figure", "title": "F", "image": "x.png", "alt": "a", "notes": "n"}
+        spec = {"slides": [dict(base, credit="Source: " + "Long GV, " * 15 + "NEJM 2017"),
+                           dict(base, credit="This curve shows recurrence (Doe 2026)")]}
+        found = check_spec.check(spec, None)
+        self.assertEqual(sorted(f["kind"] for f in found), ["credit-describes", "long-credit"])
+        self.assertFalse(any(f["serious"] for f in found))
+
+
+@unittest.skipUnless(importlib.util.find_spec("pptx"), "needs python-pptx")
+class FigureCreditTest(unittest.TestCase):
+    def test_credit_sits_under_its_picture_and_wraps_when_long(self):
+        from pptx import Presentation  # type: ignore
+        long = "Source: Long GV, Hauschild A, Santinami M, et al. N Engl J Med 2017;377:1813-23, Fig. 2A and 2B"
+        spec = {"slides": [
+            {"type": "figure-text", "title": "Curves separated early", "image": "fig.png", "alt": "KM",
+             "credit": "Source: Doe J et al. Example J 2026, Fig. 1", "bullets": ["6.7 points"], "notes": "n"},
+            {"type": "figure-text", "title": "Curves separated early", "image": "fig.png", "alt": "KM", "credit": long,
+             "bullets": ["6.7 points"], "notes": "n"},
+            {"type": "figure", "title": "Curves separated early", "image": "fig.png", "alt": "KM", "credit": long,
+             "notes": "n"}]}
+        with tempfile.TemporaryDirectory() as d:
+            prs = Presentation(str(build(spec, d)))
+        heights = []
+        for slide in prs.slides:
+            pic = next(s for s in slide.shapes if s.shape_type == 13)
+            credit = next(s for s in slide.shapes if s.name == "Credit")
+            self.assertEqual(credit.left, pic.left)
+            self.assertGreaterEqual(credit.top, pic.top + pic.height)
+            self.assertLess(credit.top - (pic.top + pic.height), 100000)  # directly under, not at the slide foot
+            self.assertLessEqual(credit.top + credit.height, prs.slide_height)
+            heights.append(credit.height)
+        self.assertGreater(heights[1], heights[0])  # same width, longer text: a second line
+        self.assertLess(heights[2], heights[1])  # full-width figure: the long credit fits one line
 
 
 if __name__ == "__main__":

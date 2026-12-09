@@ -113,7 +113,9 @@ a deck (from simulated data) and CI runs every check on it.
 
 Body text 18 pt or larger (20–24 preferred); figure labels and tables 14 pt; footer and
 source credit 10–12 pt. 0.5 in margins. If a slide needs smaller text to fit, the slide
-holds too much: split it.
+holds too much: split it. Write slide text to `slop-audit` → `wording.md` (16 words a line,
+3 bullets, no stock phrases). A figure `credit` names the source in under 90 characters; the
+builder puts it directly under the image.
 
 ## Common mistakes
 

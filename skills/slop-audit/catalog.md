@@ -30,13 +30,15 @@
 | ID | Pattern | Examples | Fix |
 |----|---------|----------|-----|
 | S14 ⚙ | **Em-dash cascades** and the "not X — it's Y" construction | `Not just a vaccine — a personalised therapy` | One clause per line, or a full sentence. |
-| S15 ⚙ | **Stock phrases** | `Key takeaways`, `Let's dive in`, `game-changer`, `unlock`, `revolutionize`, `paradigm shift`, `in today's fast-paced world`, `Điểm nhấn`, `bước ngoặt`, `cuộc cách mạng` | Say the specific thing. |
+| S15 ⚙ | **Stock phrases** | `Key takeaways`, `Let's dive in`, `game-changer`, `unlock`, `revolutionize`, `paradigm shift`, `in today's fast-paced world`, `it is important to note`, `plays a key role`, `pivotal`, `holistic`, `leverage`, `furthermore`, `Điểm nhấn`, `bước ngoặt`, `cuộc cách mạng`, `đóng vai trò quan trọng`, `mở ra hướng`, `một cách hiệu quả`, `không chỉ… mà còn`, `tóm lại` | Say the specific thing, or cut the phrase: the sentence usually stands without it. |
 | S16 ⚙ | **Emoji and decorative symbols** in clinical slides | `🚀`, `✨`, `✅` used as bullets | Delete. |
 | S17 | **Topic titles** where an assertion belongs | `Results`, `Kết quả hiệu quả` | Write the conclusion as the title. |
-| S18 ⚙ | **Wall of text**: more than ~40 words of body text on a content slide (title, footer and figure labels excluded) | | Split the slide or move detail to notes. |
+| S18 ⚙ | **Wall of text**: more than 40 words (Vietnamese: 60 syllables) of body text on a content slide (title, footer and figure labels excluded) | | Split the slide or move detail to notes. |
 | S19 ⚙ | **Tiny type**: body text under 18 px at 1920 × 1080 (HTML) or under 14 pt (PPTX); footers under 12 px or 10 pt | | Cut words; do not shrink. |
-| S20 | **Explaining the obvious** | `This chart shows…`, `As we can see…`, `Như hình trên cho thấy` | Delete; the title says what the chart shows. |
+| S20 ⚙ | **Explaining the obvious** | `This chart shows…`, `As we can see…`, `Như hình trên cho thấy`, `Có thể thấy rằng` | Delete; the title says what the chart shows. |
 | S21 | **Hedge-free hype** in medical claims | `dramatically improves survival` for HR 0.77, P = 0.33 | Use the evidence's own strength. Also an evidence finding (E-CLAIM). |
+| S22 ⚙ | **Sentence bullets**: one bullet or line over 16 words (Vietnamese: 22 syllables); numbered reference entries are exempt | `Structured postoperative care was associated with a lower rate of recurrence across all subgroups examined` | Keep the fact, drop the frame: `Fewer recurrences in every subgroup`. See `wording.md`. |
+| S23 ⚙ | **Long figure credit**: a source line over 90 characters, or one that describes the picture | `Source: adapted and recoloured from Long et al., this figure shows the Kaplan–Meier…` | `Source: Long GV et al. NEJM 2026, Fig. 1A`, placed directly under the image it credits. |
 
 ## Not slop
 

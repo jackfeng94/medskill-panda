@@ -58,14 +58,16 @@ def process(run,body,root,cwd,session,lock):
             try:m=json.loads(line)
             except ValueError:continue
             if not isinstance(m,dict):continue
-            typ=m.get('type');item=m.get('item') or {}
+            typ=m.get('type');item=m.get('item') or {};run.track.activity()
             if typ=='thread.started':
                 try:run.session=str(uuid.UUID(m.get('thread_id','')));run.event('status','Codex session connected.')
                 except (ValueError,TypeError,AttributeError):pass
             elif typ=='item.completed' and item.get('type')=='agent_message':
                 text=str(item.get('text',''))[:150000]
                 if text:run.fragments.append(text);run.event('assistant',text)
-            elif typ=='item.started' and item.get('type') not in ('agent_message','reasoning',None):run.event('tool',str(item.get('type'))[:100])
+            elif typ=='item.started' and item.get('type') not in ('agent_message','reasoning',None):
+                kind=str(item.get('type'))[:100];inp={'command':item.get('command')} if item.get('command') else {}
+                d=run.track.tool('Bash' if kind=='command_execution' else kind,inp);run.event('tool',kind+(': '+d['target'] if d['target'] else ''))
             elif typ=='turn.completed':run.result_seen=True
             elif typ in ('turn.failed','error'):
                 run.error='Codex reported an error; review the native CLI configuration or permissions.';run.event('diagnostic',run.error)

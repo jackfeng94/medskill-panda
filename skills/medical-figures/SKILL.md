@@ -27,9 +27,16 @@ that keeps it exact:
 - **Reused figures keep their content.** You may recolour, crop to one panel, and add
   overlays (a marker at 24 months, a shaded interval). You may not delete censor ticks,
   numbers at risk or axis labels. Overlays use values from claims.
-- **Credit every figure** with a short source line in the deck (`Source: Long GV et al.
-  N Engl J Med 2026; Fig. 1A`). Do not describe what you did to it on the slide
-  ("recoloured", "redrawn"): that goes in the manifest.
+- **Credit every figure** with one short source line directly under that image (`Source:
+  Long GV et al. NEJM 2026, Fig. 1A`; Vietnamese `Nguồn: Long GV và cs. NEJM 2026, Hình 1A`),
+  90 characters at most. Cite where this picture comes from: the paper and panel for a reused
+  figure, the trial for a chart you drew from its numbers, the atlas or licence for an
+  illustration. Do not describe the picture ("this curve shows…") or what you did to it
+  ("recoloured", "redrawn"): the title carries the message, the manifest records the edits.
+  See `slop-audit` → `wording.md`.
+- **The figure proves the title.** Pick the panel that shows the slide's claim (the 24-month
+  recurrence curve for a recurrence title), crop away panels that do not, and put the number
+  the title quotes where the eye lands on the figure.
 - **Colours follow the entity.** Intervention and control keep one colour each throughout
   the deck. Take colours from `theme/theme.json`.
 - **Format.** HTML decks inline SVG (animate with transforms; see `motion.md`). PPTX decks

@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 99](https://img.shields.io/badge/unit%20tests-99-11607a)](tests/)
+[![unit tests 108](https://img.shields.io/badge/unit%20tests-108-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -337,6 +337,10 @@ only on `127.0.0.1` with a per-launch token, stores no API keys and publishes no
 expose it to a network. With Codex there are no hooks and no browser permission bridge: Codex
 runs in its own sandbox with network off, and the gates are instructions only. Details and
 troubleshooting: [`studio/README.md`](studio/README.md).
+
+While Panda works, Studio shows live progress: the current stage and a percentage (from the talk's
+`STATUS.md`, or the agent's to-do list), the elapsed time and what it is doing right now, for
+example which file it is writing and how far it has got.
 
 ## The ChatGPT and Codex package
 

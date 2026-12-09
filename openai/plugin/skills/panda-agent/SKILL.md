@@ -20,7 +20,8 @@ Where to start:
 - **Slides** (any medical talk, new or rebuilt, HTML, PowerPoint or Beamer): `medical-deck`. Its
   stages are not optional: `deck-grilling` interview, confirmed brief, approved `plan.md`, evidence
   in `evidence/claims.json`, figures, build, then `slop-audit` and `evidence-audit`. To check a
-  finished deck only, use `audit-deck`. Choose the Bamboo layouts (S001–S188) and one style
+  finished deck only, use `audit-deck`. Slide text follows `slop-audit` → `wording.md`: short
+  lines, numbers, no stock phrases. Choose the Bamboo layouts (S001–S188) and one style
   during planning, with `presentation-bamboo`, and record them in `plan.md`.
 - **Layouts only** (browse Bamboo, or an empty labelled wireframe): `presentation-bamboo`. No
   interview is needed and no research file is written. A wireframe is never a finished deck.

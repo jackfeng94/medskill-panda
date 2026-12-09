@@ -29,7 +29,9 @@ it on the slide. Move what the presenter needs into the speaker notes; delete th
    python scripts/lint_slop.py <deck.html|deck.pptx|deck.pdf> [--lang vi] [--json]
    ```
 
-   It catches the mechanical patterns (catalog IDs marked ⚙ in `catalog.md`).
+   It catches the mechanical patterns (catalog IDs marked ⚙ in `catalog.md`). To fix wordy
+   slides and long credits, follow `wording.md`: limits, before/after rewrites in English and
+   Vietnamese, and where a figure credit goes.
 
 2. Look at every slide **as rendered** (the builder's screenshots, or render them). Read
    `catalog.md` and check each slide for the patterns a script cannot judge. Elements that

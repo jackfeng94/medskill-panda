@@ -84,6 +84,16 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
 - Agent uses a small stdio MCP tool configured just for the active run (`--permission-prompt-tool`) to show unresolved tool requests in the browser. It only returns an explicit one-time user decision; errors/timeouts/stop deny. Existing Claude settings, hooks and organization policies remain authoritative; pre-authorized tool calls may not prompt. No permission bypass flags are used. User questions should be ordinary chat messages, not `AskUserQuestion`, which is disabled in print mode. Some tools/connectors require Claude's native interaction and cannot be approved through the bridge. Use "Tiếp tục trong Terminal" to copy a command for resuming the current session; do not run the same session in both clients simultaneously. Close the terminal session before resuming in Studio; messages from Terminal are not mirrored into the Studio transcript, but Claude can retain its own session context.
 - Claude Code's CLI/permission-tool contracts can change. Update Claude Code if a supported flag is rejected; refer to https://code.claude.com/docs/en/cli-reference and https://code.claude.com/docs/en/headless . If the local permission bridge is blocked or unsupported, use native interactive Claude Code. No browser tool can override managed policies. The Studio does not install skill dependencies automatically; the original skill requirements still apply (Node/PptxGenJS, uv/Python packages, LaTeX, etc.).
 
+- **Live progress.** While a run is going, the bar above the chat shows the current step and a
+  percentage, the elapsed time, what the agent is doing now ("Writing crs-talk/build/deck.json ·
+  6.9 KB", "Running: Build the deck") and the stage list with ✓ done, ● in progress, ! waiting for
+  you. The percentage comes from the talk folder's `STATUS.md` (one row per stage); without one,
+  from the agent's own to-do list; without either, only the steps and the clock are shown. Claude
+  Code runs with `--include-partial-messages`, so a long file shows up while it is still being
+  written. After 45 s without news the bar says the model is still working. Each log line carries
+  its time. `studio/progress.py` does the bookkeeping; it shows file names and command
+  descriptions, never file contents.
+
 ## Files and privacy
 
 The server binds only to `127.0.0.1`, chooses a random free port, validates Host, uses per-launch UI and per-run bridge tokens, and provides no public endpoints or shell-command API. Do not expose it through a reverse proxy, tunnel or public network. Local tokens are not a sandbox against other same-user processes; Claude Code still has its configured file and tool permissions. Review the source, trust only your own plugin and project files, and do not allow unsafe commands. The server does not install packages or run arbitrary command strings supplied by the browser. It launches the installed CLI with argument arrays. `PANDA_CLAUDE_BIN` is an optional executable override set in the local environment (not exposed in the UI); use only a trusted CLI executable.
