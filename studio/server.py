@@ -55,7 +55,7 @@ def update_project(pid,fn):
 def find_cli():
     v=os.environ.get('PANDA_CLAUDE_BIN')
     if v and Path(v).is_file():return v
-    return shutil.which('claude') or next((str(p) for p in [Path.home()/'.local/bin/claude',Path('/opt/homebrew/bin/claude'),Path('/usr/local/bin/claude')] if p.is_file() and os.access(p,os.X_OK)),None)
+    return shutil.which('claude') or connect.first_program(connect.cli_places('claude'))
 
 def catalog():
     groups={
@@ -321,6 +321,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if target=='codex':return self.respond(200,connect.check_codex(codex_provider.find_cli()))
                 if target=='local':return self.respond(200,local_llm.list_models(str(d.get('server','ollama')),str(d.get('url',''))))
                 raise ValueError('Unknown check')
+            if path=='/api/fix-path':
+                # Windows: put the folder of the detected CLI on the user PATH so terminals find it.
+                target=d.get('target')
+                if target not in ('claude','codex'):raise ValueError('Unknown target')
+                return self.respond(200,connect.add_to_user_path(codex_provider.find_cli() if target=='codex' else find_cli()))
             if path=='/api/login':
                 target=d.get('target')
                 return self.respond(200,connect.start_login(target,codex_provider.find_cli() if target=='codex' else find_cli()))

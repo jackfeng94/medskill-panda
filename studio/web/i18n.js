@@ -5,6 +5,7 @@
 'use strict';
 const EN={
 // one-click connection, model choice, layout picker
+'Thêm vào PATH':'Add to PATH','Terminal chưa tìm thấy lệnh này (chưa có trong PATH).':'Terminals cannot find this command yet (not on PATH).','Đã thêm vào PATH:':'Added to PATH:','Mở cửa sổ Terminal mới để dùng.':'Open a new terminal window to use it.',
 'Fable · mới nhất':'Fable · latest',
 'Opus · mới nhất':'Opus · latest',
 'Sonnet · mới nhất':'Sonnet · latest',

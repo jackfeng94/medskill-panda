@@ -5,7 +5,8 @@ import json, os, re, shutil, subprocess, threading, uuid
 def find_cli():
     v=os.environ.get('PANDA_CODEX_BIN')
     if v and Path(v).is_file():return v
-    return shutil.which('codex') or next((str(p) for p in [Path.home()/'.local/bin/codex',Path('/opt/homebrew/bin/codex'),Path('/usr/local/bin/codex')] if p.is_file() and os.access(p,os.X_OK)),None)
+    import connect
+    return shutil.which('codex') or connect.first_program(connect.cli_places('codex'))
 
 MODEL_RE=re.compile(r'[A-Za-z0-9][A-Za-z0-9._:-]{0,79}')
 

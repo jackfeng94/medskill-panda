@@ -48,6 +48,17 @@ class PlanGateTest(unittest.TestCase):
         out = run_hook("plan_gate.py", self.write_event(), {"PYTHONIOENCODING": "cp1252"})
         self.assertIn("chưa duyệt", json.dumps(out, ensure_ascii=False))
 
+    def test_gate_works_in_every_shell_form(self):
+        # bash (Git Bash on Windows) and the PowerShell branch (run_hook.py) must give the same verdict.
+        self.talk.set_plan_row("| 3 | Plan | chưa duyệt |")
+        for shell in ("bash", "python"):
+            with self.subTest(shell=shell):
+                out = run_hook("plan_gate.py", self.write_event(), shell=shell)
+                self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "deny")
+                self.assertIn("chưa duyệt", json.dumps(out, ensure_ascii=False))
+        self.talk.set_plan_row("| 3 | Plan | done, approved |")
+        self.assertIsNone(run_hook("plan_gate.py", self.write_event(), shell="python"))
+
     def test_missing_plan_or_row_shuts_the_gate(self):
         self.talk.set_plan_row(None)
         self.assertTrue(self.denied(self.write_event()))

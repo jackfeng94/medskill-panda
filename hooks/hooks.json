@@ -1,12 +1,12 @@
 {
-  "description": "Medskill Panda: route slide, poster and Bamboo requests to the right skill, hold deck builds until plan.md is approved, and check saved slides for AI slop and for numbers without a claim. Silent outside slide work.",
+  "description": "Medskill Panda: route slide, poster and Bamboo requests to the right skill, hold deck builds until plan.md is approved, and check saved slides for AI slop and for numbers without a claim. Silent outside slide work. Runs under sh, Git Bash or PowerShell; without Python the hooks do nothing.",
   "hooks": {
     "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" route_prompt.py",
+            "command": "type `# <#`; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" route_prompt.py; exit $? #>; $env:PYTHONUTF8='1'; $env:PYTHONDONTWRITEBYTECODE='1'; $env:PANDA_HOOK_ASCII='1'; foreach ($p in 'py','python') { if (Get-Command $p -ErrorAction SilentlyContinue) { & $p \"${CLAUDE_PLUGIN_ROOT}/hooks/run_hook.py\" route_prompt.py; break } }; exit 0",
             "timeout": 10
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" plan_gate.py",
+            "command": "type `# <#`; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" plan_gate.py; exit $? #>; $env:PYTHONUTF8='1'; $env:PYTHONDONTWRITEBYTECODE='1'; $env:PANDA_HOOK_ASCII='1'; foreach ($p in 'py','python') { if (Get-Command $p -ErrorAction SilentlyContinue) { & $p \"${CLAUDE_PLUGIN_ROOT}/hooks/run_hook.py\" plan_gate.py; break } }; exit 0",
             "timeout": 15
           }
         ]
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" slop_on_save.py",
+            "command": "type `# <#`; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" slop_on_save.py; exit $? #>; $env:PYTHONUTF8='1'; $env:PYTHONDONTWRITEBYTECODE='1'; $env:PANDA_HOOK_ASCII='1'; foreach ($p in 'py','python') { if (Get-Command $p -ErrorAction SilentlyContinue) { & $p \"${CLAUDE_PLUGIN_ROOT}/hooks/run_hook.py\" slop_on_save.py; break } }; exit 0",
             "timeout": 30
           }
         ]

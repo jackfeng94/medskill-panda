@@ -460,7 +460,9 @@ instructions (the old file is kept as `CLAUDE.md.bak`).
 
 | Problem | Fix |
 |---------|-----|
-| `claude is not recognized` / `command not found` after installing | Close **all** terminal windows and open a new one. On Windows, restart the computer if it persists |
+| `claude is not recognized` / `command not found` after installing | Close **all** terminal windows and open a new one. On Windows the installer may leave `%USERPROFILE%\.local\bin` off PATH: add it (or click **Add to PATH** in Studio's Setup page), then open a new window |
+| Windows: Claude says a hook blocks writing files, or that `sh` is missing | Update the plugin (hooks now also run in PowerShell). Installing Git for Windows is still recommended |
+| Windows: `python is not recognized` when starting Studio | Use the updated `Start Medskill Panda.bat`: it finds Python or offers to install it. Or install Python from python.org and tick *Add python.exe to PATH* |
 | `irm is not recognized` | You are in CMD; open **PowerShell** or use the CMD install command |
 | Parameter error when pasting `curl … \| bash` on Windows | That command is for macOS/Linux; use the PowerShell one |
 | Cannot sign in | Make sure your Claude plan is a paid one; run `claude` again and sign in in the browser |

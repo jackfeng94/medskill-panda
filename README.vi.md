@@ -17,7 +17,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 97](https://img.shields.io/badge/unit%20tests-97-11607a)](tests/)
+[![unit tests 99](https://img.shields.io/badge/unit%20tests-99-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -80,6 +80,13 @@ Cần một gói Claude trả phí. Có Python 3.8+ thì hook mới chạy; khô
    irm https://claude.ai/install.ps1 | iex
    ```
 
+   Trên Windows, nếu sau đó gõ `claude` bị báo "not recognized", là do bộ cài đặt chương trình vào
+   `%USERPROFILE%\.local\bin` nhưng chưa thêm thư mục đó vào PATH. Thêm theo hướng dẫn trong thông
+   báo của bộ cài (System Properties → Environment Variables → Path của user → New), hoặc bấm
+   **Thêm vào PATH** trong trang Cài đặt của Studio, rồi mở cửa sổ terminal mới. Nên cài thêm
+   [Git for Windows](https://git-scm.com/downloads/win): Claude Code chạy công cụ Bash qua Git Bash,
+   và nhiều script của skill cần nó.
+
 2. Tạo một thư mục cho bài nói, mở terminal trong thư mục đó rồi chạy Claude Code. Lần đầu sẽ có
    bước đăng nhập.
 
@@ -120,7 +127,9 @@ cài Codex CLI và đăng nhập bằng `codex login`.
 1. Tải repo này: trên GitHub bấm **Code → Download ZIP**, rồi giải nén. Đừng chạy ngay bên trong
    file ZIP.
 2. Mở Studio từ thư mục vừa giải nén: bấm đúp `Start Medskill Panda.command` (macOS) hoặc
-   `Start Medskill Panda.bat` (Windows). Trên Linux, hoặc khi máy chặn bấm đúp, chạy lệnh này trong
+   `Start Medskill Panda.bat` (Windows). Trên Windows, launcher tự tìm Python kể cả khi chưa có
+   trong PATH, đề nghị cài Python và Git for Windows bằng winget nếu thiếu, và tìm được Claude Code
+   trong `.local\bin`. Trên Linux, hoặc khi máy chặn bấm đúp, chạy lệnh này trong
    thư mục đó:
 
    ```bash

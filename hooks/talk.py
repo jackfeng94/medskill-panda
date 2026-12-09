@@ -6,6 +6,7 @@ creates them in stages 1). Paths outside a talk folder are none of the hooks' bu
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -62,7 +63,9 @@ def plan_state(talk: Path) -> tuple[bool, str]:
 def emit(obj: dict) -> None:
     # Claude Code reads hook output as UTF-8; the Windows console code page would turn
     # Vietnamese text into an encoding error, so write the bytes ourselves.
-    data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    # PANDA_HOOK_ASCII: set by the PowerShell form in hooks.json, where PowerShell may
+    # re-encode a child's output; plain ASCII JSON survives any code page.
+    data = json.dumps(obj, ensure_ascii=bool(os.environ.get("PANDA_HOOK_ASCII"))).encode("utf-8")
     out = getattr(sys.stdout, "buffer", None)
     if out is None:
         sys.stdout.write(json.dumps(obj))
