@@ -50,6 +50,9 @@ claims into `evidence/`, so the slides reuse its numbers.
 Stage 4 still runs when the user supplies the paper: their PDF becomes the source, and
 claims are extracted from it with page/table/figure locators. Search only fills gaps.
 
+Slide text in stage 6 follows `slop-audit` → `wording.md`: one assertion per title, at most
+three short bullets, numbers instead of adjectives, and a one-line source under each figure.
+
 ## Dispatching stages
 
 Give stages 4, 5, 6 and 7 each to a **fresh subagent** when your harness can dispatch one,

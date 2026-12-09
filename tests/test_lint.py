@@ -80,6 +80,33 @@ class LintHtmlTest(unittest.TestCase):
         self.assertIn("S15", ids(found, "advisory"))
         self.assertIn("S16", ids(found, "advisory"))
 
+    def test_stock_phrases_and_obvious_remarks_in_both_languages(self):
+        for text, rule in (("It is important to note that recurrence fell", "S15"),
+                           ("Chăm sóc đóng vai trò quan trọng sau mổ", "S15"),
+                           ("Không chỉ giảm tái phát mà còn cải thiện triệu chứng", "S15"),
+                           ("As we can see, the curves separate early", "S20"),
+                           ("Như hình trên, hai nhóm tách nhau sớm", "S20")):
+            found = lint(f'<section class="slide"><h2>Title</h2></section><section class="slide"><h2>Recurrence fell</h2><p>{text}</p></section>')
+            self.assertIn(rule, ids(found, "advisory"), text)
+
+    def test_long_bullet_but_not_a_reference_entry(self):
+        long = "Structured postoperative care was associated with a lower rate of recurrence across every subgroup that we examined"
+        ref = "2. Fokkens WJ, Lund VJ, Hopkins C, et al. European Position Paper on Rhinosinusitis and Nasal Polyps. Rhinology 2020"
+        found = lint(f'<section class="slide"><h2>Title</h2></section><section class="slide"><h2>Fewer recurrences</h2>'
+                     f'<ul><li>{long}</li><li>{ref}</li><li>18% vs 31% at 24 months</li></ul></section>')
+        s22 = [f["text"] for f in found if f["id"] == "S22"]
+        self.assertEqual(len(s22), 1)
+        self.assertTrue(s22[0].startswith("Structured"))
+
+    def test_figure_credit_is_short_and_names_a_source(self):
+        def credit(text):
+            return lint(f'<section class="slide"><h2>Title</h2></section><section class="slide"><h2>Curves separate</h2>'
+                        f'<figure><img alt="KM"><div class="credit">{text}</div></figure></section>')
+        self.assertNotIn("S23", ids(credit("Source: Long GV et al. NEJM 2026, Fig. 1A")))
+        self.assertIn("S23", ids(credit("Source: Long GV, Hauschild A, Santinami M, et al. Adjuvant dabrafenib plus "
+                                        "trametinib in stage III BRAF-mutated melanoma. NEJM 2017")))
+        self.assertIn("S23", ids(credit("This figure shows the Kaplan–Meier estimate (Long 2026)")))
+
 
 @unittest.skipUnless(HAS_PYPDF and importlib.util.find_spec("reportlab"), "needs pypdf and reportlab")
 class LintPdfTest(unittest.TestCase):

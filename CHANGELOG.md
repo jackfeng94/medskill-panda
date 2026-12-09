@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- **Studio: theo dõi tiến độ trực tiếp.** Thanh trạng thái không còn chỉ ghi "Agent đang chạy":
+  giờ hiện bước hiện tại (ví dụ "Bước 6/8: Build"), phần trăm, đồng hồ thời gian đã chạy, việc đang
+  làm ngay lúc đó ("Đang soạn crs-talk/build/deck.json · 6.9 KB", "Đang chạy lệnh: …", "Đang tra
+  cứu: …") và danh sách các bước với dấu ✓ xong, ● đang làm, ! chờ bạn. Phần trăm lấy từ
+  `STATUS.md` của bài nói, nếu không có thì từ danh sách việc của agent. Claude Code chạy với
+  `--include-partial-messages` nên file dài hiện ra ngay khi đang viết, không phải chờ viết xong.
+  Sau 45 giây không có tin mới, thanh báo mô hình vẫn đang xử lý. Mỗi dòng nhật ký có giờ. Codex
+  cũng hiện lệnh đang chạy. Chỉ hiện tên file và mô tả lệnh, không hiện nội dung file.
+- **Chữ trên slide gọn hơn, bớt giọng AI.** `lint_slop` bắt thêm cụm từ sáo rỗng tiếng Anh và tiếng
+  Việt (`it is important to note`, `plays a key role`, `đóng vai trò quan trọng`, `mở ra hướng`,
+  `một cách hiệu quả`, `không chỉ… mà còn`, `tóm lại`…), câu giải thích điều hiển nhiên ("biểu đồ
+  này cho thấy", "như hình trên", "có thể thấy rằng"; S20 giờ chạy tự động), và luật mới S22: một
+  gạch đầu dòng quá 16 từ (tiếng Việt 22 âm tiết); mục tài liệu tham khảo được miễn. Thêm
+  `skills/slop-audit/wording.md`: giới hạn chữ, ví dụ sửa trước/sau bằng hai thứ tiếng; các skill
+  dựng slide và Panda dẫn tới file này.
+- **Trích dẫn hình phù hợp với slide.** Dòng nguồn giờ nằm ngay dưới hình, thẳng mép trái của hình
+  (trước đây nằm ở đáy khung, có khi cách xa hình), chiều cao theo độ dài chữ nên không tràn, và
+  không còn chữ nghiêng giả. Luật S23 và `check_spec` cảnh báo dòng nguồn dài quá 90 ký tự hoặc mô
+  tả hình thay vì ghi nguồn. `medical-figures`: ghi đúng nguồn của chính hình đó (bài báo và panel,
+  thử nghiệm, atlas), và chọn panel chứng minh cho tiêu đề. Dòng nguồn trong ví dụ DEMO-CRS rút
+  gọn còn tên nguồn.
 - **Sửa lỗi hook chặn ghi file trên Windows không có Git Bash.** Claude Code khi đó chạy hook bằng
   PowerShell; lệnh `sh …` không có nên hook thất bại, và trên Windows hook thất bại thì chặn luôn
   thao tác. Lệnh hook trong `hooks/hooks.json` giờ viết được cho cả sh lẫn PowerShell: sh (macOS,

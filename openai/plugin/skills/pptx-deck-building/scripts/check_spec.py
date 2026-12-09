@@ -12,11 +12,14 @@ Recipes (deck-planning/recipes.md):
   lecture              title, agenda, bottom line, references
 
 Exit code 1 when a required component or field is missing, or a slide has no speaker notes.
+Credit lines are advisory: a credit longer than 90 characters, or one that describes the figure
+instead of naming where it comes from, is reported without failing the check.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -34,6 +37,11 @@ REQUIRED = {
 }
 DATA = {"figure", "figure-text", "big-number", "table", "chart"}
 RESULT = {"figure", "figure-text", "chart", "big-number", "table"}
+CREDIT_CHARS = 90
+# A credit names the source; describing the picture is the title's job.
+CREDIT_DESCRIBES = re.compile(
+    r"\b(?:shows|showing|illustrates|demonstrates|depicts|highlights)\b|"
+    r"(?:cho\s+thấy|thể\s+hiện|minh\s+h[oọ]a\s+cho|mô\s+tả)", re.I)
 # component -> (slide types that satisfy it, what to add when missing)
 COMPONENTS = {
     "title": ({"title"}, "a `title` slide: paper, journal, presenter, date"),
@@ -73,6 +81,13 @@ def check(spec: dict, recipe: str | None) -> list[dict]:
             add("no-notes", i, "no speaker notes")
         if t in DATA and not (s.get("cite") or deck_cite or s.get("credit")):
             add("no-source", i, f"{t} slide shows data but has no `cite` or `credit`")
+        credit = s.get("credit") or ""
+        if len(credit) > CREDIT_CHARS:
+            add("long-credit", i, f"credit is {len(credit)} characters; keep it to author, journal, year and "
+                "panel (e.g. `Source: Long GV et al. NEJM 2026, Fig. 1A`)", serious=False)
+        if CREDIT_DESCRIBES.search(credit):
+            add("credit-describes", i, "the credit describes the figure; name its source and move the "
+                "message to the title", serious=False)
     if recipe:
         types = [s.get("type") for s in slides]
         for comp in RECIPES[recipe]:

@@ -9,6 +9,7 @@ from pathlib import Path
 import codex_provider
 import connect
 import local_llm
+import progress
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
@@ -76,11 +77,11 @@ CATALOG=catalog(); SKILLS={s['id'] for s in CATALOG['skills']}; SCENARIOS={s['id
 
 class Run:
     def __init__(self,pid,prompt):
-        self.id=uuid.uuid4().hex;self.pid=pid;self.prompt=prompt;self.secret=secrets.token_urlsafe(32);self.status='running';self.events=[];self.pending={};self.proc=None;self.stop=False;self.session=None;self.final='';self.fragments=[];self.error='';self.started=time.time();self.exit_code=None;self.result_seen=False
+        self.id=uuid.uuid4().hex;self.track=progress.Tracker(project_dir(pid));self.pid=pid;self.prompt=prompt;self.secret=secrets.token_urlsafe(32);self.status='running';self.events=[];self.pending={};self.proc=None;self.stop=False;self.session=None;self.final='';self.fragments=[];self.error='';self.started=time.time();self.exit_code=None;self.result_seen=False
     def event(self,kind,text):
         with LOCK:self.events.append({'kind':kind,'text':str(text)[:50000],'at':time.time()})
     def snapshot(self,since=0):
-        with LOCK:return {'id':self.id,'pid':self.pid,'status':self.status,'events':self.events[since:],'next':len(self.events),'pending':[{'id':k,'tool':v['tool'],'input':v['input']} for k,v in self.pending.items() if v['answer'] is None],'error':self.error,'exit_code':self.exit_code,'session':self.session,'started':self.started}
+        with LOCK:return {'id':self.id,'pid':self.pid,'status':self.status,'events':self.events[since:],'next':len(self.events),'pending':[{'id':k,'tool':v['tool'],'input':v['input']} for k,v in self.pending.items() if v['answer'] is None],'error':self.error,'exit_code':self.exit_code,'progress':self.track.snapshot(project_dir(self.pid)),'session':self.session,'started':self.started}
     def cancel(self):
         with LOCK:
             self.stop=True
@@ -118,7 +119,7 @@ def run_worker(run,body):
         sid=session or str(uuid.uuid4())
         config={'mcpServers':{'panda_permission':{'command':sys.executable,'args':[str(ROOT/'studio/permission_mcp.py')],'env':{'PANDA_PERMISSION_URL':HTTP_ORIGIN+'/api/bridge/'+run.id,'PANDA_PERMISSION_SECRET':run.secret}}}}
         agent=(ROOT/'agents/panda.md').read_text(encoding='utf-8').split('---',2)[2].strip()
-        args=[cli,'--print','--output-format','stream-json','--verbose','--plugin-dir',str(ROOT),'--permission-mode','default','--permission-prompt-tool','mcp__panda_permission__approve','--mcp-config',json.dumps(config),'--append-system-prompt',agent,'--max-turns','50','--disallowedTools','AskUserQuestion']
+        args=[cli,'--print','--output-format','stream-json','--verbose','--include-partial-messages','--plugin-dir',str(ROOT),'--permission-mode','default','--permission-prompt-tool','mcp__panda_permission__approve','--mcp-config',json.dumps(config),'--append-system-prompt',agent,'--max-turns','50','--disallowedTools','AskUserQuestion']
         args+=['--resume',session] if session else ['--session-id',sid]
         env=os.environ.copy();env.pop('CLAUDECODE',None)
         if d.get('provider')=='local':
@@ -157,7 +158,12 @@ def run_worker(run,body):
                 for block in (m.get('message') or {}).get('content',[]):
                     if block.get('type')=='text':
                         t=str(block.get('text','')).replace(run.secret,'[redacted]');run.fragments.append(t);run.event('assistant',t)
-                    elif block.get('type')=='tool_use':run.event('tool',block.get('name','Tool'))
+                    elif block.get('type')=='tool_use':
+                        d=run.track.tool(block.get('name','Tool'),block.get('input'))
+                        run.event('tool',block.get('name','Tool')+(': '+d['target'] if d['target'] else ''))
+                run.track.activity()
+            elif typ=='user':run.track.activity()
+            elif typ=='stream_event':run.track.stream(m.get('event'))
             elif typ=='system' and sub=='permission_denied':run.event('status','Tool permission denied by Claude Code or policy.')
             elif typ=='result':
                 run.result_seen=True;run.final=str(m.get('result','') or '').replace(run.secret,'[redacted]');run.session=m.get('session_id') or run.session

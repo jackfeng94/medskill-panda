@@ -290,14 +290,32 @@ class Builder:
         self.cur = self.prs.slides.add_slide(self.layout("content", s.get("layout")))
         x, y, w, h = self.content_box(self.title(s))
         self._clear_body_placeholders()
-        credit_h = Inches(0.35) if s.get("credit") else 0
+        credit_h = self.credit_height(s.get("credit"), w)
         if s.get("labels"):
-            self.labelled_image(s, x, y, w, h - credit_h)
+            pic = self.labelled_image(s, x, y, w, h - credit_h)
         else:
-            self.image(s["image"], x, y, w, h - credit_h, s.get("alt", ""))
-        if s.get("credit"):
-            self.textbox(x, y + h - credit_h, w, credit_h, s["credit"], self.theme["type_pt"]["small"], "muted",
-                         italic=True, name="Credit")
+            pic = self.image(s["image"], x, y, w, h - credit_h, s.get("alt", ""))
+        self.credit(s.get("credit"), pic, x + w, credit_h)
+
+    def credit_height(self, text, w):
+        """Room for a source line under a figure: one line for a short credit, up to three for a long one."""
+        if not text:
+            return 0
+        size = self.theme["type_pt"]["small"]
+        per_line = max(20, int(w / Pt(size * 0.5)))  # average glyph is about half the point size wide
+        lines = min(3, -(-len(text) // per_line))
+        return Pt(size * 1.3 * lines + 6)
+
+    def credit(self, text, pic, right, h):
+        """The source line sits right under the picture and starts at its left edge, so it reads as
+        the caption of that image, not as a footer of the slide."""
+        if not text:
+            return
+        w = min(max(pic.width, Inches(3.5)), right - pic.left)
+        tb = self.textbox(pic.left, pic.top + pic.height + Pt(4), w, h, text, self.theme["type_pt"]["small"],
+                          "muted", name="Credit")
+        tb.text_frame.margin_top = tb.text_frame.margin_bottom = Emu(0)
+        return tb
 
     def labelled_image(self, s, x, y, w, h):
         """Picture in the middle, editable labels in columns either side, leader lines and dots.
@@ -350,17 +368,16 @@ class Builder:
                 d.line.color.rgb = rgb("#FFFFFF")
                 d.line.width = Pt(1)
                 d.name = f"Dot {lab['text']}"
+        return pic
 
     def s_figure_text(self, s, idx):
         self.cur = self.prs.slides.add_slide(self.layout("content", s.get("layout")))
         x, y, w, h = self.content_box(self.title(s))
         self._clear_body_placeholders()
         left = int(w * s.get("split", 0.58))
-        credit_h = Inches(0.35) if s.get("credit") else 0
-        self.image(s["image"], x, y, left - Inches(0.3), h - credit_h, s.get("alt", ""))
-        if s.get("credit"):
-            self.textbox(x, y + h - credit_h, left, credit_h, s["credit"], self.theme["type_pt"]["small"], "muted",
-                         italic=True, name="Credit")
+        credit_h = self.credit_height(s.get("credit"), left - Inches(0.3))
+        pic = self.image(s["image"], x, y, left - Inches(0.3), h - credit_h, s.get("alt", ""))
+        self.credit(s.get("credit"), pic, x + left - Inches(0.3), credit_h)
         tx, tw = x + left, w - left
         take_h = Inches(1.35) if s.get("takeaway") else 0
         self.bullets(s.get("bullets", []), tx, y, tw, h - take_h)
@@ -639,7 +656,8 @@ class Builder:
             cd.add_series(ser["name"], ser["values"])
         kind = {"bar": XL_CHART_TYPE.BAR_CLUSTERED, "column": XL_CHART_TYPE.COLUMN_CLUSTERED,
                 "line": XL_CHART_TYPE.LINE_MARKERS}[s.get("chart", "bar")]
-        gf = self.cur.shapes.add_chart(kind, x, y, w, h - (Inches(0.35) if s.get("credit") else 0), cd)
+        credit_h = self.credit_height(s.get("credit"), w)
+        gf = self.cur.shapes.add_chart(kind, x, y, w, h - credit_h, cd)
         ch = gf.chart
         if kind == XL_CHART_TYPE.BAR_CLUSTERED:
             ch.category_axis.reverse_order = True  # first category at the top, as listed
@@ -661,9 +679,7 @@ class Builder:
             else:
                 fmt.fill.solid()
                 fmt.fill.fore_color.rgb = self.color(spec_ser.get("color", "primary"))
-        if s.get("credit"):
-            self.textbox(x, y + h - Inches(0.35), w, Inches(0.35), s["credit"], self.theme["type_pt"]["small"], "muted",
-                         italic=True, name="Credit")
+        self.credit(s.get("credit"), gf, x + w, credit_h)
 
     def s_references(self, s, idx):
         """Numbered list with hanging indent. Items are strings or {"authors", "title", "journal", "year", "doi"}."""

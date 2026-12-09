@@ -5,6 +5,7 @@
 'use strict';
 const EN={
 // one-click connection, model choice, layout picker
+'Đang ghi':'Writing','Đang đọc':'Reading','Đang chạy lệnh':'Running','Đang tìm trong file':'Searching files','Đang dùng skill':'Using skill','Đang tra cứu':'Looking up','Subagent đang làm':'Subagent working on','Cập nhật danh sách việc':'Updating the to-do list','Đang dùng công cụ':'Using tool','Đang soạn':'Writing','Đang sửa':'Editing','Đang chuẩn bị lệnh':'Preparing command','Đang viết trả lời':'Writing a reply','Đang suy nghĩ':'Thinking','Đang chuẩn bị':'Preparing','ký tự':'characters','Bước':'Step','đang chờ bạn':'waiting for you','bước':'steps','mô hình đang xử lý, chưa có phản hồi mới':'model working, no new output for',
 'Thêm vào PATH':'Add to PATH','Terminal chưa tìm thấy lệnh này (chưa có trong PATH).':'Terminals cannot find this command yet (not on PATH).','Đã thêm vào PATH:':'Added to PATH:','Mở cửa sổ Terminal mới để dùng.':'Open a new terminal window to use it.',
 'Fable · mới nhất':'Fable · latest',
 'Opus · mới nhất':'Opus · latest',

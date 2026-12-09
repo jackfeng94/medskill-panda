@@ -213,7 +213,7 @@
       "title": "Recurrence diverged early and reached 28.6% vs 40.5% by month 24",
       "image": "1-kaplan-meier.png",
       "alt": "Kaplan–Meier curve",
-      "credit": "Source: simulated DEMO-CRS data (seed 7); Kaplan–Meier estimate",
+      "credit": "Source: DEMO-CRS simulated trial, seed 7",
       "bullets": [
         "Difference 11.9 percentage points",
         "84 vs 115 recurrences"
@@ -227,7 +227,7 @@
       "title": "The effect pointed the same way across age, sex and asthma subgroups",
       "image": "2-forest.png",
       "alt": "Forest plot",
-      "credit": "Source: simulated DEMO-CRS data (seed 7); Poisson rate ratios",
+      "credit": "Source: DEMO-CRS simulated trial, seed 7",
       "bullets": [
         "Overall rate ratio 0.68 (95% CI 0.52–0.91)",
         "Intervals cross 1 for age < 50, women, no asthma"
@@ -272,7 +272,7 @@
         }
       ],
       "number_format": "0",
-      "credit": "Source: simulated DEMO-CRS data (seed 11); mean SNOT-22 score (0–110, lower is better)",
+      "credit": "Source: DEMO-CRS simulated trial, seed 11 · SNOT-22, 0–110, lower is better",
       "notes": "SNOT-22 ranges from 0 to 110; lower is better."
     },
     {

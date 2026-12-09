@@ -17,7 +17,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 99](https://img.shields.io/badge/unit%20tests-99-11607a)](tests/)
+[![unit tests 108](https://img.shields.io/badge/unit%20tests-108-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -330,6 +330,10 @@ Dự án lưu ở `~/Medskill Panda Projects/` (đổi bằng `PANDA_STUDIO_HOME
 mở nó ra mạng ngoài. Với Codex không có hook và không có cầu nối cho phép trên trình duyệt: Codex
 chạy trong sandbox riêng, tắt mạng, và các bước duyệt chỉ là hướng dẫn. Chi tiết và xử lý sự cố:
 [`studio/README.md`](studio/README.md).
+
+Trong lúc Panda làm việc, Studio hiện tiến độ trực tiếp: đang ở bước nào và bao nhiêu phần trăm
+(lấy từ `STATUS.md` của bài nói, hoặc danh sách việc của agent), thời gian đã chạy và việc đang làm
+ngay lúc đó, ví dụ đang ghi file nào và đã viết được bao nhiêu.
 
 ## Gói ChatGPT và Codex
 
