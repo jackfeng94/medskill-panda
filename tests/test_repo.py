@@ -173,9 +173,18 @@ class ManifestTest(unittest.TestCase):
         for event in hooks["hooks"].values():
             for entry in event:
                 for h in entry["hooks"]:
-                    script = h["command"].split()[-1]
-                    with self.subTest(script=script):
-                        self.assertTrue((ROOT / "hooks" / script).is_file())
+                    cmd = h["command"]
+                    scripts = [s for s in re.findall(r"\b(\w+\.py)\b", cmd) if s != "run_hook.py"]
+                    with self.subTest(command=cmd[:60]):
+                        # Both branches (sh and PowerShell) name the same hook script, and it exists.
+                        self.assertEqual(len(set(scripts)), 1, scripts)
+                        self.assertTrue((ROOT / "hooks" / scripts[0]).is_file())
+                        self.assertIn("run-hook.sh", cmd)
+                        self.assertIn("run_hook.py", cmd)
+                        # The PowerShell branch must end in exit 0: on Windows without Git Bash any
+                        # other exit code from a PreToolUse hook blocks the tool call.
+                        self.assertTrue(cmd.rstrip().endswith("exit 0"), cmd[-40:])
+                        self.assertNotIn("'${CLAUDE_PLUGIN_ROOT}", cmd)
 
     def test_commands_have_descriptions(self):
         for cmd in (ROOT / "commands").glob("*.md"):

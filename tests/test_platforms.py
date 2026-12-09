@@ -239,6 +239,23 @@ class ConnectTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.c.start_login("shell", "/bin/sh")
 
+    def test_cli_found_when_installed_but_not_on_path(self):
+        # The Windows Claude Code installer leaves ~/.local/bin off PATH; Studio must still find it.
+        with tempfile.TemporaryDirectory() as d:
+            cli = self.fake(d, "exit 0\n")
+            self.assertEqual(self.c.first_program([Path(d) / "missing", Path(cli)]), cli)
+            old = os.environ.get("PATH", "")
+            try:
+                os.environ["PATH"] = "/usr/bin"
+                self.assertFalse(self.c.on_path(cli))
+                os.environ["PATH"] = d + os.pathsep + "/usr/bin"
+                self.assertTrue(self.c.on_path(cli))
+            finally:
+                os.environ["PATH"] = old
+        self.assertIn(Path.home() / ".local/bin" / "claude", self.c.cli_places("claude"))
+        with self.assertRaises(ValueError):
+            self.c.add_to_user_path("/x/claude")  # Windows only
+
     def test_codex_models_come_from_the_users_config(self):
         with tempfile.TemporaryDirectory() as d:
             Path(d, "config.toml").write_text('model = "gpt-a"\n[profiles.fast]\nmodel = "gpt-b"\n', encoding="utf-8")

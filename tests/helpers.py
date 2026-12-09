@@ -18,12 +18,31 @@ for d in (HOOKS, LINT_DIR, DECK_TEXT_DIR):
         sys.path.insert(0, str(d))
 
 
-def run_hook(script: str, event: dict, extra_env: dict | None = None) -> dict | None:
-    """Run a hook through run-hook.sh exactly as Claude Code does; return its JSON or None."""
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **(extra_env or {}))
+def hook_command(script: str) -> str:
+    """The command string hooks.json gives Claude Code for this hook script."""
+    config = json.loads((HOOKS / "hooks.json").read_text(encoding="utf-8"))
+    for handlers in config["hooks"].values():
+        for group in handlers:
+            for h in group["hooks"]:
+                if script in h["command"]:
+                    return h["command"]
+    raise KeyError(script)
+
+
+def run_hook(script: str, event: dict, extra_env: dict | None = None, shell: str = "sh") -> dict | None:
+    """Run a hook from its hooks.json command string through sh, as Claude Code does on macOS,
+    Linux and Windows with Git Bash; return its JSON or None.
+
+    shell="python" runs the branch hooks.json uses under PowerShell (run_hook.py, ASCII output).
+    """
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", CLAUDE_PLUGIN_ROOT=str(ROOT), **(extra_env or {}))
     env.pop("MEDSKILL_PANDA_NO_GATE", None)
-    res = subprocess.run(["sh", str(HOOKS / "run-hook.sh"), script], input=json.dumps(event).encode(),
-                         capture_output=True, env=env, timeout=60)
+    if shell == "python":
+        env["PANDA_HOOK_ASCII"] = "1"
+        args = [sys.executable, str(HOOKS / "run_hook.py"), script]
+    else:
+        args = [shell, "-c", hook_command(script).replace("${CLAUDE_PLUGIN_ROOT}", str(ROOT))]
+    res = subprocess.run(args, input=json.dumps(event).encode(), capture_output=True, env=env, timeout=60)
     assert res.returncode == 0, res.stderr.decode()
     out = res.stdout.decode().strip()
     return json.loads(out) if out else None

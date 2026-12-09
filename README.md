@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 97](https://img.shields.io/badge/unit%20tests-97-11607a)](tests/)
+[![unit tests 99](https://img.shields.io/badge/unit%20tests-99-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -82,6 +82,13 @@ You need a paid Claude plan. Python 3.8+ makes the hooks work; without it they s
    irm https://claude.ai/install.ps1 | iex
    ```
 
+   On Windows, if `claude` is then "not recognized", the installer has put it in
+   `%USERPROFILE%\.local\bin` without adding that folder to PATH. Add it as the installer
+   message says (System Properties → Environment Variables → user Path → New), or click **Add to
+   PATH** in Studio's Setup page, then open a new terminal. Installing
+   [Git for Windows](https://git-scm.com/downloads/win) is also recommended: Claude Code runs its
+   Bash tool through Git Bash, and many skill scripts expect it.
+
 2. Make a folder for your talk, open a terminal in it and start Claude Code. It asks you to sign
    in the first time.
 
@@ -123,7 +130,9 @@ Codex instead: the Codex CLI, signed in with `codex login`.
 1. Download this repository: **Code → Download ZIP** on GitHub, then unzip it. Do not run it from
    inside the ZIP.
 2. Start Studio from the unzipped folder: double-click `Start Medskill Panda.command` (macOS) or
-   `Start Medskill Panda.bat` (Windows). On Linux, or if the double-click is blocked, run this in
+   `Start Medskill Panda.bat` (Windows). On Windows the launcher finds Python even when it is not
+   on PATH, offers to install Python and Git for Windows with winget when they are missing, and
+   finds Claude Code in `.local\bin`. On Linux, or if the double-click is blocked, run this in
    that folder:
 
    ```bash

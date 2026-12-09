@@ -6,12 +6,69 @@ the sign-in link it prints; Studio never sees a password or token.
 """
 from __future__ import annotations
 import json, os, re, subprocess, threading, time
+from pathlib import Path
 
 CLAUDE_ALIASES = ('fable', 'opus', 'sonnet', 'haiku')
 CLAUDE_MODEL_RE = re.compile(r'claude-[a-z0-9][a-z0-9.-]{2,60}(\[1m\])?')
 URL_RE = re.compile(r'https://[^\s"\'<>]+')
 LOGINS = {}
 LOGIN_LOCK = threading.Lock()
+
+
+def cli_places(name):
+    """Where the official installers put a CLI, for when it is installed but not on PATH.
+
+    On Windows the Claude Code installer writes %USERPROFILE%\\.local\\bin\\claude.exe and asks the
+    user to add that folder to PATH by hand; many people skip it, so look there directly.
+    """
+    home = Path.home()
+    if os.name == 'nt':
+        appdata = Path(os.environ.get('APPDATA') or home / 'AppData/Roaming')
+        local = Path(os.environ.get('LOCALAPPDATA') or home / 'AppData/Local')
+        return [home / '.local/bin' / (name + '.exe'), appdata / 'npm' / (name + '.cmd'),
+                local / 'Programs' / name / (name + '.exe'), home / '.local/bin' / (name + '.cmd')]
+    return [home / '.local/bin' / name, Path('/opt/homebrew/bin') / name, Path('/usr/local/bin') / name,
+            home / '.npm-global/bin' / name]
+
+
+def first_program(paths):
+    for p in paths:
+        if p.is_file() and (os.name == 'nt' or os.access(p, os.X_OK)):
+            return str(p)
+    return None
+
+
+def on_path(cli):
+    """True when the folder holding the CLI is on PATH, so a terminal can find it by name."""
+    if not cli:
+        return False
+    folder = os.path.normcase(os.path.dirname(os.path.abspath(cli)))
+    return any(os.path.normcase(os.path.abspath(d)) == folder
+               for d in os.environ.get('PATH', '').split(os.pathsep) if d)
+
+
+def add_to_user_path(cli):
+    """Windows only: add the CLI's folder to the user PATH (HKCU\\Environment), as the installer asks."""
+    if os.name != 'nt':
+        raise ValueError('Only needed on Windows')
+    if not cli:
+        raise ValueError('CLI not found')
+    import ctypes
+    import winreg
+    folder = os.path.dirname(os.path.abspath(cli))
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment', 0,
+                        winreg.KEY_READ | winreg.KEY_SET_VALUE) as key:
+        try:
+            value, kind = winreg.QueryValueEx(key, 'Path')
+        except FileNotFoundError:
+            value, kind = '', winreg.REG_EXPAND_SZ
+        parts = [p for p in value.split(';') if p]
+        if not any(os.path.normcase(os.path.expandvars(p)) == os.path.normcase(folder) for p in parts):
+            winreg.SetValueEx(key, 'Path', 0, kind, ';'.join(parts + [folder]))
+    # Tell open programs (Explorer, new terminals) that the environment changed.
+    ctypes.windll.user32.SendMessageTimeoutW(0xFFFF, 0x001A, 0, 'Environment', 0x0002, 5000, None)
+    os.environ['PATH'] = os.environ.get('PATH', '') + os.pathsep + folder
+    return {'added': folder}
 
 
 def claude_model(value):
@@ -44,7 +101,8 @@ def _first_line(s):
 
 
 def check_claude(cli):
-    out = {'target': 'claude', 'installed': bool(cli), 'version': None, 'signed_in': False, 'method': None}
+    out = {'target': 'claude', 'installed': bool(cli), 'version': None, 'signed_in': False, 'method': None,
+           'on_path': on_path(cli), 'windows': os.name == 'nt'}
     if not cli:
         return out
     rc, so, se = _run([cli, '--version'])
@@ -62,7 +120,8 @@ def check_claude(cli):
 
 
 def check_codex(cli):
-    out = {'target': 'codex', 'installed': bool(cli), 'version': None, 'signed_in': False, 'method': None}
+    out = {'target': 'codex', 'installed': bool(cli), 'version': None, 'signed_in': False, 'method': None,
+           'on_path': on_path(cli), 'windows': os.name == 'nt'}
     if not cli:
         return out
     rc, so, se = _run([cli, '--version'])

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Sửa lỗi hook chặn ghi file trên Windows không có Git Bash.** Claude Code khi đó chạy hook bằng
+  PowerShell; lệnh `sh …` không có nên hook thất bại, và trên Windows hook thất bại thì chặn luôn
+  thao tác. Lệnh hook trong `hooks/hooks.json` giờ viết được cho cả sh lẫn PowerShell: sh (macOS,
+  Linux, Git Bash) chạy `run-hook.sh` như cũ; PowerShell gọi `py` hoặc `python` với
+  `hooks/run_hook.py`, in JSON thuần ASCII, và luôn thoát 0 nếu không có Python. Bộ test giờ chạy
+  đúng chuỗi lệnh trong `hooks.json` (sh và bash) và cả nhánh PowerShell.
+- **Launcher Windows (`Start Medskill Panda.bat`) viết lại:** tìm Python qua `py`, `python`,
+  `python3` và các thư mục cài thường gặp (bỏ qua bản giả của Microsoft Store); nếu không có, đề
+  nghị cài Python 3.12 bằng winget, hoặc chỉ cách cài. Đề nghị cài Git for Windows nếu thiếu.
+  Thêm `.local\bin` và `%APPDATA%\npm` vào PATH của cửa sổ đó, nên tìm được Claude Code và
+  Codex vừa cài. File giữ xuống dòng CRLF (`.gitattributes`).
+- **Studio tìm Claude Code và Codex khi chưa có trong PATH** (`claude.exe` trong `.local\bin`,
+  bản npm `.cmd`), và trên Windows hiện nút **Thêm vào PATH** để thêm thư mục đó vào PATH của
+  người dùng, đúng như bộ cài yêu cầu. README, hướng dẫn: thêm mục xử lý ba lỗi này.
 - **Sửa lỗi Studio không mở được trên Windows** (`UnicodeDecodeError: 'charmap' codec can't
   decode byte 0x8d`). Python trên Windows đọc file bằng bảng mã cp1252, còn file của plugin là
   UTF-8 có chữ tiếng Việt. Mọi chỗ đọc/ghi file và đọc kết quả lệnh con (Studio, gói OpenAI, script

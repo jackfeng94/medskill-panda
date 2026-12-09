@@ -455,7 +455,9 @@ Thoát và mở lại `claude`. Với dự án viết đã thiết lập từ tr
 
 | Hiện tượng | Cách xử lý |
 |------------|------------|
-| `claude is not recognized` / `command not found` sau khi cài | Đóng **tất cả** cửa sổ terminal rồi mở lại. Trên Windows, nếu vẫn lỗi, khởi động lại máy |
+| `claude is not recognized` / `command not found` sau khi cài | Đóng **tất cả** cửa sổ terminal rồi mở lại. Trên Windows, bộ cài có thể chưa thêm `%USERPROFILE%\.local\bin` vào PATH: thêm thư mục đó (hoặc bấm **Thêm vào PATH** trong trang Cài đặt của Studio), rồi mở cửa sổ mới |
+| Windows: Claude báo hook chặn ghi file, hoặc thiếu `sh` | Cập nhật plugin (hook giờ chạy được cả trong PowerShell). Vẫn nên cài Git for Windows |
+| Windows: `python is not recognized` khi mở Studio | Dùng `Start Medskill Panda.bat` bản mới: tự tìm Python hoặc đề nghị cài. Hoặc cài Python từ python.org và tích *Add python.exe to PATH* |
 | Lỗi `irm is not recognized` | Bạn đang ở CMD; mở **PowerShell** hoặc dùng lệnh cài cho CMD |
 | Lỗi tham số khi dán lệnh `curl … \| bash` trên Windows | Đó là lệnh cho macOS/Linux; dùng lệnh PowerShell |
 | Không đăng nhập được | Kiểm tra tài khoản là gói trả phí; thử lại `claude` và đăng nhập trong trình duyệt |
