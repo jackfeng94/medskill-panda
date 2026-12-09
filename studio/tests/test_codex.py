@@ -20,8 +20,8 @@ emit({'type':'item.completed','item':{'type':'agent_message','text':'[TEST] Code
 emit({'type':'turn.completed'})
 '''
 with tempfile.TemporaryDirectory() as td:
- tmp=Path(td);mock=tmp/'mock-codex';mock.write_text(MOCK);mock.chmod(0o755)
- server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CODEX_BIN':str(mock)})
+ tmp=Path(td);mock=tmp/'mock-codex';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755)
+ server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CODEX_BIN':str(mock)}, encoding="utf-8", errors="replace")
  try:
   assert 'Studio' in server.stdout.readline();origin=server.stdout.readline().strip();token=re.search(r'name="panda-token" content="([^"]+)"',urllib.request.urlopen(origin).read().decode())[1]
   def call(path,body=None):

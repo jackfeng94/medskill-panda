@@ -36,7 +36,7 @@ def customize_template(template_path, output_path, **kwargs):
     """Customize a template with provided information."""
     
     # Read template
-    with open(template_path, 'r') as f:
+    with open(template_path, 'r', encoding="utf-8") as f:
         content = f.read()
     
     # Replace placeholders
@@ -73,7 +73,7 @@ def customize_template(template_path, output_path, **kwargs):
                     print(f"✓ Replaced {key}")
     
     # Write output
-    with open(output_path, 'w') as f:
+    with open(output_path, 'w', encoding="utf-8") as f:
         f.write(content)
     
     if modified:

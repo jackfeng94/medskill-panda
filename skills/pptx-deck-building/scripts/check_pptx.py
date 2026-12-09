@@ -50,7 +50,7 @@ def render(path: Path, rdir: Path) -> str:
     if sys.platform == "win32":
         ps = (f"$a=New-Object -ComObject PowerPoint.Application;$p=$a.Presentations.Open('{path.resolve()}',$true,$false,$false);"
               f"foreach($s in $p.Slides){{$s.Export('{rdir.resolve()}\\slide-'+$s.SlideIndex.ToString('00')+'.png','PNG',1920,1080)}};$p.Close();$a.Quit()")
-        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode == 0 and any(rdir.glob("*.png")):
             return f"rendered with PowerPoint to {rdir}"
     soffice = shutil.which("soffice") or shutil.which("libreoffice")

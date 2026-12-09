@@ -276,6 +276,8 @@ class ResearchLookup:
                 capture_output=True,
                 text=True,
                 timeout=timeout or self.cli_timeout,
+                encoding="utf-8",
+                errors="replace",
             )
         except FileNotFoundError as exc:
             raise RuntimeError("parallel-cli was not found on PATH.") from exc

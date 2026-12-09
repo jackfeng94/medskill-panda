@@ -60,4 +60,12 @@ def plan_state(talk: Path) -> tuple[bool, str]:
 
 
 def emit(obj: dict) -> None:
-    sys.stdout.write(json.dumps(obj, ensure_ascii=False))
+    # Claude Code reads hook output as UTF-8; the Windows console code page would turn
+    # Vietnamese text into an encoding error, so write the bytes ourselves.
+    data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    out = getattr(sys.stdout, "buffer", None)
+    if out is None:
+        sys.stdout.write(json.dumps(obj))
+    else:
+        out.write(data)
+        out.flush()
