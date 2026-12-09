@@ -1,0 +1,4 @@
+interface:
+  display_name: Treatment Plans
+  short_description: Format and structurally validate local treatment-plan documentation
+    after clinical decisio

@@ -86,6 +86,19 @@ class RoutePromptTest(unittest.TestCase):
             with self.subTest(p=p):
                 self.assertIn("medical-deck", self.context(p) or "")
 
+    def test_poster_requests_go_to_bamboo_and_the_poster_builders(self):
+        for p in ("Thiết kế poster A0 cho nghiên cứu cohort", "Make an e-poster for ERS 2026 in PowerPoint"):
+            with self.subTest(p=p):
+                msg = self.context(p) or ""
+                self.assertIn("presentation-bamboo", msg)
+                self.assertIn("pptx-posters", msg)
+        self.assertIn("medical-deck", self.context("prepare my poster talk slides") or "")
+
+    def test_bamboo_browsing_gets_its_own_reminder(self):
+        for p in ("browse Bamboo layouts for a wet lab talk", "cho tôi xem khung trống S085"):
+            with self.subTest(p=p):
+                self.assertIn("wireframe", self.context(p) or "")
+
     def test_other_prompts_are_silent(self):
         for p in ("fix the slider component css", "viết tổng quan tài liệu về SGLT2", "/grill-deck", ""):
             with self.subTest(p=p):

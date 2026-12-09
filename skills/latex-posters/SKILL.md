@@ -17,6 +17,8 @@ metadata:
 
 ## Overview
 
+For Medskill Panda Bamboo integration, choose scenario P001–P024, size/orientation and style via `medskill-panda:presentation-bamboo`, then map the semantic grid into the LaTeX template. Preserve actual research images, plots and source citations; the AI-visual workflow below applies only to optional conceptual illustrations when explicitly authorized, not experimental data, results or private patient/research assets. Respect venue and author approval and final page-size/overflow checks. If the user requests editable PowerPoint, use `pptx-posters`, not LaTeX.
+
 Research posters are a critical medium for scientific communication at conferences, symposia, and academic events. This skill provides comprehensive guidance for creating professional, visually appealing research posters using LaTeX packages. Generate publication-quality posters with proper layout, typography, color schemes, and visual hierarchy.
 
 ## When to Use This Skill

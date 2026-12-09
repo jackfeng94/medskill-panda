@@ -1,0 +1,4 @@
+interface:
+  display_name: Markitdown
+  short_description: Convert heterogeneous documents and selected URIs to Markdown
+    with Microsoft MarkItDown fo

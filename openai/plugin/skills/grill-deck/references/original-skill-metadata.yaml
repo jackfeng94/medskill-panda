@@ -1,0 +1,4 @@
+name: grill-deck
+description: Interview me about a medical talk until the brief is clear, before any
+  slides are made.
+disable-model-invocation: true

@@ -2,6 +2,43 @@
 
 ## Unreleased
 
+## 2.0.0
+
+Bản đa nền tảng: cùng một bộ skill dùng được trong Claude Code, trên trang web chạy tại máy
+(Studio), và trong ChatGPT/Codex.
+
+- **Bamboo (`presentation-bamboo`, skill thứ 37):** 188 bố cục slide (S001–S188) và 24 bố cục
+  poster (P001–P024), 7 style. Chọn bố cục ngay ở bước lập kế hoạch và ghi vào `plan.md`; script
+  vẽ khung `.pptx` có nhãn. `medical-deck`, `deck-planning`, `deck-grilling`, `html-deck-building`,
+  `pptx-deck-building`, `pptx-posters`, `latex-posters` có thêm đoạn hướng dẫn dùng Bamboo. Danh
+  mục HTML offline: tìm kiếm theo đầu từ (gõ "rct" không còn khớp nhầm giữa từ), bỏ nhãn phiên bản cũ.
+- **Medskill Panda Studio (`studio/`):** trang web chạy ở `127.0.0.1`, tạo dự án, thêm tài liệu,
+  chọn Bamboo, trò chuyện với Panda qua Claude Code hoặc Codex; yêu cầu dùng công cụ hiện trên
+  trình duyệt để cho phép một lần hoặc từ chối. Câu trả lời của Panda hiển thị dạng Markdown (bảng,
+  tiêu đề, danh sách) thay vì chữ thô. Bỏ tên các skill đã gỡ, thêm `beamer-deck-building`.
+  Launcher cho macOS, Windows, Linux.
+- **Gói ChatGPT/Codex (`openai/plugin/`, 39 skill):** dựng từ `skills/` bằng
+  `openai/tools/build_plugin.py`; phiên bản đọc từ `plugin.json`; test kiểm tra gói luôn khớp bản
+  dựng mới. `.agents/plugins/marketplace.json` trỏ tới gói này.
+- **Ứng dụng Bamboo trong chat (`openai/mcp/`):** MCP server chỉ đọc với widget duyệt bố cục.
+  Tìm kiếm theo đầu từ, hiểu "RCT" là thử nghiệm ngẫu nhiên.
+- **Agent Panda:** biết Bamboo (chọn bố cục khi lập kế hoạch, poster bắt đầu từ Bamboo), không dùng emoji.
+- **Hook `route_prompt`:** yêu cầu làm poster được nhắc bắt đầu từ `presentation-bamboo` rồi skill
+  dựng poster; yêu cầu xem bố cục Bamboo có lời nhắc riêng.
+- **README và hướng dẫn viết lại:** mục "Dùng ở đâu", Bamboo, Studio, ChatGPT/Codex, bảng những gì
+  đã và chưa kiểm tra. Hướng dẫn có mục 7.9 (chọn bố cục) và mục 12 mới (không dùng terminal);
+  sửa liên kết "Xử lý sự cố" bị lệch số mục.
+- **Hình minh hoạ mới:** sơ đồ "Dùng Medskill Panda ở đâu" (`assets/src/platforms.py`), ảnh chụp
+  Studio và Bamboo (từ một lần chạy thật, ảnh gốc trong `assets/src/screens/`), sơ đồ quy trình
+  cập nhật bước Bamboo.
+- **Test:** 86 test (thêm catalogue Bamboo, MCP, Studio, gói OpenAI, định tuyến poster).
+
+- **Agent Panda (`agents/panda.md`):** agent điều phối, tự chọn và nối các skill (slide, bài báo,
+  poster, tài liệu lâm sàng), giữ nguyên các bước duyệt và nguồn bằng chứng. Chạy trên mô hình
+  Opus mới nhất. Dùng bằng `claude --agent medskill-panda:panda`, `@medskill-panda:panda` hoặc
+  `.claude/settings.json`. README và hướng dẫn (mục 11 mới) có phần cách dùng; thêm 2 test kiểm
+  tra agent chỉ gọi skill có thật.
+
 - **`CLAUDE.md` cho người phát triển repo:** cấu trúc, lệnh test, các quy tắc mà test kiểm tra,
   quy ước mã, phong cách hình ảnh, cách dựng lại ảnh README, quy trình git/PR. Giúp các phiên Claude
   Code sau làm đúng ngay từ đầu.

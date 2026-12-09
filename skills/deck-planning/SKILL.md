@@ -14,6 +14,8 @@ starts.
 
 ## Method
 
+Before choosing the visual recipe, load `medskill-panda:presentation-bamboo` and consult `presentation-bamboo/references/integration.md` from that skill. Select relevant scenarios S001–S188 and one coherent style, or preserve the user's institutional template. Add a **Bamboo design** block to the plan with scenario ID, variant, theme ID and the pattern/region for each slide. Adapt visual grammar to actual data, not vice versa. For dry lab and wet lab, choose plots or original experimental figures and include replication, controls and uncertainty; never infer results from a placeholder. The user's approval covers both the narrative and design.
+
 1. Write the **core message** from the brief as one sentence. Every slide must serve it or
    be cut.
 2. Pick the recipe for the deck type in `recipes.md` (longer guides per talk type, timing and

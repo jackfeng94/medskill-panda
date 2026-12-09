@@ -6,16 +6,18 @@
 
 # Medskill Panda
 
-**Slide y khoa có kiểm chứng và viết khoa học, do chính agent lập trình của bạn thực hiện.**<br>
-Một plugin cho Claude Code: phỏng vấn bạn, lập kế hoạch bài nói, đối chiếu mọi con số với nguồn,
-bắt các dấu hiệu "slide do máy làm", và hỗ trợ viết bài báo, tổng quan, đề cương, poster.
+**Slide y khoa, poster và bài viết khoa học có kiểm chứng, do chính agent AI của bạn thực hiện.**<br>
+Phỏng vấn bạn, cùng bạn lập kế hoạch bài nói, đối chiếu mọi con số với nguồn, bắt các dấu hiệu
+"slide do máy làm", và hỗ trợ viết bài báo, tổng quan, đề cương, poster bằng tiếng Việt, tiếng Anh
+hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay trên máy, hoặc trong ChatGPT và Codex.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#cài-đặt)
-[![version 1.3.0](https://img.shields.io/badge/version-1.3.0-4a5a6a)](CHANGELOG.md)
-[![skills-36-](https://img.shields.io/badge/skills-36-11607a)](#các-skill)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#cài-trong-claude-code)
+[![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-skills-4a5a6a)](#chatgpt-và-codex)
+[![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
+[![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 75](https://img.shields.io/badge/unit%20tests-75-11607a)](tests/)
+[![unit tests 86](https://img.shields.io/badge/unit%20tests-86-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -32,48 +34,35 @@ bắt các dấu hiệu "slide do máy làm", và hỗ trợ viết bài báo, t
 
 - **Không con số nào từ trí nhớ.** Mọi HR, %, khoảng tin cậy trên slide đều có nguồn, vị trí
   trong bài (trang, bảng, hình) và câu trích nguyên văn. PMID, DOI, NCT chỉ lấy từ tra cứu thật.
-- **Không dựng slide trước khi bạn duyệt kế hoạch.** Hook khoá thư mục `build/` và `out/`
-  cho đến khi `plan.md` được bạn đồng ý.
+- **Không dựng slide trước khi bạn duyệt kế hoạch.** Trong Claude Code, hook khoá thư mục
+  `build/` và `out/` cho đến khi `plan.md` được bạn đồng ý.
+- **Bố cục được chọn, không ứng biến.** 188 bố cục slide và 24 bố cục poster, 7 style (Bamboo),
+  chọn ngay lúc lập dàn ý; nội dung vẫn chỉ lấy từ tài liệu của bạn.
 - **Không "slide AI".** Nhãn eyebrow, gợi ý "bấm tiếp" trên slide, ghi chú "đã đổi màu",
   placeholder… bị phát hiện ngay lúc lưu.
 - **Hợp với Việt Nam.** Phỏng vấn và slide bằng tiếng Việt, định dạng số `0,58`, tra cứu
   phác đồ Bộ Y tế và Dược thư Quốc gia, dùng template bệnh viện của bạn.
 
-## Cách hoạt động
+## Dùng ở đâu
 
 <div align="center">
-<img src="assets/pipeline.vi.44dd65cc.png" alt="Medskill Panda làm việc thế nào: mỗi bước lưu một file (brief.md, plan.md, claims.json, figures/, out/, audit/, STATUS.md) qua ba phần: chuẩn bị, tìm bằng chứng, làm và kiểm tra. Bạn đặt yêu cầu, duyệt dàn ý và nhận kết quả; phát hiện lỗi thì quay lại sửa đúng bước gây lỗi" width="100%">
+<img src="assets/platforms.vi.610a6ee9.png" alt="Dùng Medskill Panda ở đâu: bốn lối vào (Claude Code, Medskill Panda Studio, ChatGPT và Codex, ứng dụng Bamboo trong chat) cùng dẫn đến agent Panda; Panda chuyển slide cho medical-deck, poster cho presentation-bamboo, bài báo cho scientific-writing; cùng các bước kiểm tra, cuối cùng nhận file HTML, PPTX, PDF hoặc DOCX" width="100%">
 </div>
 
-Slide và bản thảo dùng chung một trục bằng chứng: cùng brief, cùng kế hoạch đã duyệt, cùng sổ
-bằng chứng, rồi tách thành tuyến slide và tuyến viết bài, nhập lại ở bước kiểm tra. Với bài
-thuyết trình, chỉ cần nói *"làm slide journal club về SINUS-52"*; `medical-deck` chạy các bước:
+| Lối vào | Bạn có gì | Bước duyệt |
+|---------|-----------|------------|
+| [Claude Code](#cài-trong-claude-code) (terminal, ứng dụng máy tính, claude.ai/code) | Plugin đầy đủ: 37 skill, agent Panda, lệnh tắt và hook | Hook cưỡng chế |
+| [Medskill Panda Studio](#medskill-panda-studio) | Trang web chạy trên máy: dự án, tài liệu nguồn, Bamboo, trò chuyện với Panda; tự gọi Claude Code hoặc Codex | Có hook khi dùng Claude Code |
+| [ChatGPT và Codex](#chatgpt-và-codex) | Gói 39 skill mang đi được (`openai/plugin/`), có cả Panda | Chỉ bằng hướng dẫn |
+| [Ứng dụng Bamboo](#bố-cục-bamboo) | Trình duyệt bố cục ngay trong chat (widget MCP), chỉ đọc | Không ghi file |
 
-| # | Bước | Skill | Bạn cần làm |
-|---|------|-------|-------------|
-| 1 | Phỏng vấn | `deck-grilling` | Trả lời một lượt câu hỏi, xác nhận `brief.md` |
-| 2 | Template | `template-matching` | Đưa file .pptx/.potx của bệnh viện (nếu có) |
-| 3 | Kế hoạch | `deck-planning` | **Duyệt `plan.md`** |
-| 4 | Bằng chứng | `evidence-research` | — |
-| 5 | Hình | `medical-figures` | — |
-| 6 | Dựng slide | `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` | — |
-| 7 | Kiểm tra | `slop-audit` + `evidence-audit` | — |
-| 8 | Bàn giao | — | Nhận file và báo cáo những gì đã/chưa kiểm chứng |
+Skill ở mọi nơi là một. Khác nhau ở mức cưỡng chế: chỉ Claude Code chạy hook để thật sự chặn
+việc dựng slide khi kế hoạch chưa được duyệt.
 
-**Ba định dạng xuất:** HTML (một file offline, có chuyển động, bút laser), PowerPoint
-(trong template của bạn, biểu đồ gốc sửa được), LaTeX Beamer (PDF, hợp với bảo vệ luận án
-và bài có công thức).
-
-<div align="center">
-<img src="assets/example-pptx.vi.56f66d78.png" alt="Cùng bài nói dưới dạng PowerPoint sửa được trong một template có nhận diện riêng: slide tiêu đề, sơ đồ thử nghiệm gốc, Kaplan–Meier, forest plot, biểu đồ đường gốc, các con số chính" width="100%">
-</div>
-
-## Cài đặt
+## Cài trong Claude Code
 
 Lần đầu dùng? [Hướng dẫn từng bước](docs/HUONG-DAN.md) đi từ cài Claude Code, đăng nhập đến
 bài thuyết trình đầu tiên.
-
-Trong Claude Code:
 
 ```bash
 claude plugin marketplace add jackfeng94/medskill-panda
@@ -107,6 +96,8 @@ claude --plugin-dir ./medskill-panda
 | Bạn muốn | Gõ |
 |----------|----|
 | Làm bài thuyết trình | *"Làm slide grand rounds 20 phút về viêm mũi xoang mạn có polyp mũi"* |
+| Chọn bố cục trước | *"Cho xem bố cục Bamboo cho journal club 5 slide"* |
+| Làm poster | *"Làm poster A0 từ bai-bao.pdf"* |
 | Chỉ chốt ý tưởng bài nói | `/medskill-panda:grill-deck` |
 | Kiểm tra slide có sẵn | `/medskill-panda:audit-deck` |
 | Xem tiến độ các bài nói | `/medskill-panda:status` |
@@ -115,6 +106,131 @@ claude --plugin-dir ./medskill-panda
 | Viết tổng quan tài liệu | *"Viết tổng quan hệ thống về SGLT2i trong suy thận mạn"* |
 | Kiểm tra bản thảo Word/LaTeX/Markdown | `/medskill-panda:audit-manuscript bai-bao.docx` |
 | Từ bài báo ra slide hoặc poster, cùng số liệu | `/medskill-panda:paper-to-deck` |
+
+## Panda agent
+
+Plugin có sẵn một agent tên **Panda** (`agents/panda.md`). Panda đọc yêu cầu, tự chọn và nối các
+skill: `medical-deck` cho slide, `presentation-bamboo` và các skill dựng poster cho poster,
+`scientific-writing` cho bài báo, và cả hai khi việc cần cả hai, ví dụ từ bài báo ra slide. Panda
+giữ nguyên các bước duyệt (brief, kế hoạch, bản cuối) và không bao giờ duyệt thay bạn. Agent chạy
+trên mô hình Opus mới nhất (`model: opus`); muốn dùng mô hình khác, chép file vào `.claude/agents/`
+của dự án, sửa dòng đó rồi chạy `claude --agent panda`.
+
+Mở cả phiên làm việc dưới vai Panda:
+
+```bash
+claude --agent medskill-panda:panda
+```
+
+Hoặc trong phiên bình thường, giao một việc cho Panda: gõ `@` rồi chọn `medskill-panda:panda`,
+hoặc viết *"Dùng agent panda làm slide journal club từ bai-bao.pdf"*. Lệnh `/agents` liệt kê
+agent này. Muốn Panda là mặc định cho một thư mục dự án, thêm
+`{"agent": "medskill-panda:panda"}` vào `.claude/settings.json`.
+
+Cách dùng giống hệt trong ứng dụng Claude trên máy tính và trên claude.ai/code. Studio mặc định
+trò chuyện với Panda, còn gói ChatGPT mang Panda dưới dạng một skill.
+
+## Cách hoạt động
+
+<div align="center">
+<img src="assets/pipeline.vi.e8ded3ad.png" alt="Medskill Panda làm việc thế nào: mỗi bước lưu một file (brief.md, plan.md, claims.json, figures/, out/, audit/, STATUS.md) qua ba phần: chuẩn bị, tìm bằng chứng, làm và kiểm tra. Bạn đặt yêu cầu, duyệt dàn ý và nhận kết quả; phát hiện lỗi thì quay lại sửa đúng bước gây lỗi" width="100%">
+</div>
+
+Slide và bản thảo dùng chung một trục bằng chứng: cùng brief, cùng kế hoạch đã duyệt, cùng sổ
+bằng chứng, rồi tách thành tuyến slide và tuyến viết bài, nhập lại ở bước kiểm tra. Với bài
+thuyết trình, chỉ cần nói *"làm slide journal club về SINUS-52"*; `medical-deck` chạy các bước:
+
+| # | Bước | Skill | Bạn cần làm |
+|---|------|-------|-------------|
+| 1 | Phỏng vấn | `deck-grilling` | Trả lời một lượt câu hỏi, xác nhận `brief.md` |
+| 2 | Template | `template-matching` | Đưa file .pptx/.potx của bệnh viện (nếu có) |
+| 3 | Kế hoạch | `deck-planning` + `presentation-bamboo` | **Duyệt `plan.md`**, mỗi slide hoặc mỗi mục có một bố cục Bamboo |
+| 4 | Bằng chứng | `evidence-research` | — |
+| 5 | Hình | `medical-figures` | — |
+| 6 | Dựng slide | `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` | — |
+| 7 | Kiểm tra | `slop-audit` + `evidence-audit` | — |
+| 8 | Bàn giao | — | Nhận file và báo cáo những gì đã/chưa kiểm chứng |
+
+**Ba định dạng xuất:** HTML (một file offline, có chuyển động, bút laser), PowerPoint
+(trong template của bạn, biểu đồ gốc sửa được), LaTeX Beamer (PDF, hợp với bảo vệ luận án
+và bài có công thức).
+
+<div align="center">
+<img src="assets/example-pptx.vi.56f66d78.png" alt="Cùng bài nói dưới dạng PowerPoint sửa được trong một template có nhận diện riêng: slide tiêu đề, sơ đồ thử nghiệm gốc, Kaplan–Meier, forest plot, biểu đồ đường gốc, các con số chính" width="100%">
+</div>
+
+## Bố cục Bamboo
+
+`presentation-bamboo` là bộ **188 bố cục slide** (S001–S188, 60 mẫu) và **24 bố cục poster**
+(P001–P024, 8 mẫu) với **7 style**: academic, drylab, wetlab, omics, translational, defense và
+dark. Panda chọn bố cục lúc lập dàn ý và ghi vào `plan.md`; sau đó một script vẽ khung `.pptx`
+có nhãn, chỉnh sửa được. Khung không bao giờ là bản cuối: nội dung đến sau, từ tài liệu của bạn,
+qua đủ các bước duyệt.
+
+<div align="center">
+<img src="assets/bamboo.vi.d0be1d8d.png" alt="Bố cục Bamboo: tình huống S085 journal club 5 slide mở trong danh mục offline, có khung từng slide và prompt dùng sẵn; bên dưới là cùng một slide ở style Academic, Wet Lab và Dark, khung poster P001, và ứng dụng Bamboo trong chat" width="100%">
+</div>
+
+Ba cách xem danh mục:
+
+- **Trong bất kỳ cuộc chat nào:** *"Cho xem bố cục Bamboo cho journal club 5 slide"*.
+- **Offline:** mở `skills/presentation-bamboo/assets/medskill-panda-bamboo.html` bằng trình duyệt.
+  Tìm kiếm, lọc theo nhóm hoặc style, sao chép prompt.
+- **Như một ứng dụng trong chat:** `openai/mcp/server.py` là một MCP server nhỏ
+  (`http://127.0.0.1:8766/mcp`) có hai công cụ `browse_bamboo`, `get_bamboo_layout` và một widget.
+  Server không giữ dữ liệu người dùng, không ghi file, không gọi ra ngoài. Đây là bản thử chạy trên
+  máy, chưa triển khai ở đâu; nút *Use in conversation* của widget chỉ hoạt động khi ứng dụng chat
+  trả lời lời chào của widget, nếu không thì dùng *Copy selection*. Xem
+  [`openai/mcp/README.md`](openai/mcp/README.md).
+
+Script vẽ khung cần Node.js và `pptxgenjs`.
+
+## Medskill Panda Studio
+
+Một trang web chạy ngay trên máy của bạn, cho người không muốn dùng terminal. Studio dùng plugin
+trong thư mục này và điều khiển Claude Code (hoặc Codex) thay bạn.
+
+<div align="center">
+<img src="assets/studio.vi.2d4d1b82.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần cấu hình công việc và tài liệu nguồn; bên dưới là trang tổng quan, một yêu cầu cho phép dùng công cụ, câu hỏi brief và trang Bamboo" width="100%">
+</div>
+
+1. Cài Python 3.9+ và Claude Code, đăng nhập một lần trong terminal (`claude auth login`).
+   Nếu dùng Codex: cài Codex CLI và chạy `codex login`.
+2. Mở Studio từ thư mục plugin: bấm đúp `Start Medskill Panda.command` (macOS) hoặc
+   `Start Medskill Panda.bat` (Windows), hoặc chạy:
+
+   ```bash
+   python3 -B studio/server.py
+   ```
+
+   Trên Linux, `sh start-studio.sh` làm việc tương tự. Studio in ra địa chỉ `127.0.0.1` và tự mở.
+3. Tạo dự án, thêm tài liệu nguồn được phép dùng và đã khử định danh, chọn workflow, ngôn ngữ,
+   định dạng, đánh dấu ô đồng ý xử lý dữ liệu rồi gửi yêu cầu.
+4. Trả lời câu hỏi của Panda. Khi Claude cần dùng công cụ (ghi file, chạy script), Studio hiện
+   đúng yêu cầu đó để bạn cho phép một lần hoặc từ chối. **Cho phép công cụ không phải là duyệt
+   nội dung**: brief, kế hoạch và bản cuối vẫn duyệt trong cuộc trò chuyện.
+
+Dự án lưu ở `~/Medskill Panda Projects/` (đổi bằng `PANDA_STUDIO_HOME`). Studio chỉ nghe ở
+`127.0.0.1` với mã truy cập riêng cho mỗi lần mở, không lưu khoá API, không đăng gì lên mạng; đừng
+mở nó ra mạng ngoài. Với Codex không có hook và không có cầu nối cho phép trên trình duyệt: Codex
+chạy trong sandbox riêng, tắt mạng, và các bước duyệt chỉ là hướng dẫn. Chi tiết và xử lý sự cố:
+[`studio/README.md`](studio/README.md).
+
+## ChatGPT và Codex
+
+`openai/plugin/` là bản mang đi được, dựng từ cùng bộ skill: 37 workflow cộng Panda và
+`scientific-writer-init` dưới dạng skill, tổng 39. Gói này không có hook, lệnh tắt hay Studio, nên
+các bước duyệt là hướng dẫn viết sẵn để mô hình làm theo, không bị cưỡng chế.
+`.agents/plugins/marketplace.json` trỏ đến gói này.
+
+- **Codex hoặc ứng dụng ChatGPT trên máy tính:** từ bản clone của repo, thêm nó làm marketplace
+  plugin (`codex plugin marketplace add .` nếu phiên bản Codex của bạn hỗ trợ), rồi cài
+  *Medskill Panda* trong mục Plugins.
+- **Sau đó hỏi bằng lời thường:** *"Dùng Medskill Panda lập kế hoạch poster khoa học từ bài báo
+  đính kèm."*
+
+Gói này chưa phải bản đã phát hành trên ChatGPT và chưa được cài thử vào một tài khoản ChatGPT đã
+đăng nhập. Một số skill gọi script cục bộ, cần Python, Node.js hoặc LaTeX trên máy chạy chúng.
 
 ## Viết khoa học
 
@@ -151,13 +267,14 @@ nhãn theo ngôn ngữ của bài (`0,75` cho tiếng Việt, `0.75` cho tiếng
 ## Các skill
 
 <details open>
-<summary><b>Thuyết trình (13)</b> — một điểm vào duy nhất: <code>medical-deck</code></summary>
+<summary><b>Thuyết trình (14)</b> — một điểm vào duy nhất: <code>medical-deck</code></summary>
 
 | Skill | Vai trò |
 |-------|---------|
 | `medical-deck` | Điều phối 8 bước; điểm bắt đầu cho mọi yêu cầu làm slide |
 | `deck-grilling` | Phỏng vấn để chốt brief: đối tượng, thời lượng, định dạng, template, nguồn |
 | `deck-planning` | Dàn ý tiêu đề-khẳng định, hình cho từng slide, ngân sách thời gian |
+| `presentation-bamboo` | 188 bố cục slide và 24 bố cục poster, 7 style; khung `.pptx` có nhãn |
 | `evidence-research` | PubMed, Europe PMC, ClinicalTrials.gov, phác đồ Bộ Y tế; trích số nguyên văn |
 | `medical-figures` | Kaplan–Meier, forest plot, CONSORT/PRISMA, hình cơ chế, hình động |
 | `template-matching` | Đo màu, font, bố cục từ template bệnh viện/hội nghị |
@@ -205,11 +322,11 @@ Mọi đầu ra cần người có chuyên môn duyệt; không dùng để ra q
 
 ## Hook
 
-Chỉ hoạt động khi làm slide, im lặng ở mọi việc khác:
+Chỉ có trong Claude Code. Hoạt động khi làm slide và poster, im lặng ở mọi việc khác:
 
 | Hook | Làm gì |
 |------|--------|
-| `route_prompt.py` | Yêu cầu có chữ "slide", "thuyết trình", "journal club"… → nhắc bắt đầu từ `medical-deck` |
+| `route_prompt.py` | Yêu cầu làm slide, poster hay xem bố cục Bamboo → nhắc chỗ bắt đầu: `medical-deck`, `presentation-bamboo` rồi skill dựng poster, hoặc danh mục Bamboo |
 | `plan_gate.py` | Chặn ghi vào `build/`, `out/` và lệnh dựng slide cho đến khi `plan.md` được duyệt |
 | `slop_on_save.py` | Kiểm tra mỗi slide HTML vừa lưu: dấu hiệu do máy làm, và từng con số so với `evidence/claims.json` |
 
@@ -223,7 +340,18 @@ của chính nó. Tắt cổng duyệt: `MEDSKILL_PANDA_NO_GATE=1`.
 | `OPENROUTER_API_KEY` | `generate-image`, `scientific-schematics`, `infographics` |
 | `PARALLEL_API_KEY` | `parallel-web`, `research-lookup` |
 
-Các skill còn lại, kể cả toàn bộ quy trình làm slide và tra cứu PubMed, không cần khoá.
+Các skill còn lại, kể cả toàn bộ quy trình làm slide, Bamboo và tra cứu PubMed, không cần khoá.
+Studio không lưu khoá nào; nó dùng tài khoản Claude Code hoặc Codex bạn đã đăng nhập.
+
+## Đã kiểm tra những gì
+
+| Phần | Đã kiểm tra | Chưa kiểm tra |
+|------|-------------|---------------|
+| Plugin Claude Code | `claude plugin validate`; một phiên Panda thật; bộ unit test; ví dụ mẫu | — |
+| Studio với Claude Code | Chạy thật với tài khoản đã đăng nhập: dự án, gợi ý Bamboo, cho phép công cụ trên trình duyệt | Launcher trên Windows và macOS |
+| Studio với Codex | Đầu ra Codex mô phỏng (`studio/tests/test_codex.py`) | Chạy Codex đã đăng nhập |
+| Gói ChatGPT và Codex | Dựng lại từ `skills/` và so từng file trong test | Cài vào tài khoản ChatGPT |
+| Ứng dụng Bamboo | MCP JSON-RPC qua HTTP, tìm kiếm, widget trên trình duyệt | Chạy trong ChatGPT thật |
 
 ## Phát triển
 
@@ -231,8 +359,15 @@ Các skill còn lại, kể cả toàn bộ quy trình làm slide và tra cứu 
 python -m unittest discover -s tests -v
 ```
 
-Test dùng thư viện chuẩn; cài thêm `pypdf python-pptx python-docx reportlab requests` để chạy cả
-test PDF/PPTX/DOCX và các script tra cứu.
+Test dùng thư viện chuẩn; cài thêm `pypdf python-pptx python-docx reportlab requests pyyaml` để
+chạy cả test PDF/PPTX/DOCX, kiểm tra gói ChatGPT và các script tra cứu. Sau khi sửa một skill, dựng
+lại gói mang đi được vào một thư mục mới rồi thay `openai/plugin/` bằng nó:
+
+```bash
+python3 -B openai/tools/build_plugin.py --output /tmp/openai-plugin
+```
+
+`skills/` là bản gốc; `openai/plugin/` được sinh ra từ đó và test sẽ báo lỗi nếu hai bên lệch nhau.
 CI chạy trên mỗi lần push. Thay đổi giữa các phiên bản ở [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Giấy phép

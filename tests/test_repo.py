@@ -97,6 +97,31 @@ class SkillsTest(unittest.TestCase):
                     self.assertTrue((ROOT / img).is_file(), img)
 
 
+class AgentTest(unittest.TestCase):
+    """The Panda agent in agents/ has valid frontmatter and routes only to skills and commands that exist."""
+    AGENTS = sorted((ROOT / "agents").glob("*.md"))
+
+    def test_agents_have_valid_frontmatter(self):
+        self.assertTrue(self.AGENTS, "no agent in agents/")
+        for md in self.AGENTS:
+            with self.subTest(agent=md.name):
+                fm = frontmatter(md)
+                self.assertIsNotNone(fm, "missing frontmatter")
+                self.assertEqual(field(fm, "name"), md.stem)
+                self.assertTrue(field(fm, "description"), "missing description")
+                self.assertIn(field(fm, "model"), ("inherit", "opus", "sonnet", "haiku"))
+
+    def test_agents_name_only_existing_skills(self):
+        known = {p.name for p in SKILLS} | {p.stem for p in (ROOT / "commands").glob("*.md")}
+        for md in self.AGENTS:
+            text = md.read_text(encoding="utf-8")
+            names = set(re.findall(r"medskill-panda:([a-z-]+)", text))
+            names |= set(re.findall(r"`([a-z]+(?:-[a-z]+)+)`", text))
+            for name in names:
+                with self.subTest(agent=md.name, name=name):
+                    self.assertIn(name, known)
+
+
 class GuideTest(unittest.TestCase):
     GUIDES = ("docs/GUIDE.md", "docs/HUONG-DAN.md")
 

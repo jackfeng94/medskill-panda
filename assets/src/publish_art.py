@@ -14,8 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "assets"
-SECTIONS = {"pipeline": "pipeline", "slides": "example-slides", "pptx": "example-pptx",
-            "manuscript": "example-manuscript", "charts": "chart-gallery"}
+SECTIONS = {"platforms": "platforms", "pipeline": "pipeline", "slides": "example-slides", "pptx": "example-pptx",
+            "manuscript": "example-manuscript", "charts": "chart-gallery",
+            "studio": "studio", "bamboo": "bamboo"}
 DOCS = [ROOT / "README.md", ROOT / "README.vi.md", *sorted((ROOT / "docs").glob("*.md"))]
 
 

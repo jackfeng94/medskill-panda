@@ -1,0 +1,4 @@
+interface:
+  display_name: Latex Posters
+  short_description: Create professional research posters in LaTeX using beamerposter,
+    tikzposter, or baposter.

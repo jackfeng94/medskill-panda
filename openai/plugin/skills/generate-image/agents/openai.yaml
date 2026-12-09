@@ -1,0 +1,4 @@
+interface:
+  display_name: Generate Image
+  short_description: Generate or edit requested visual assets using native image generation
+    when available; opt

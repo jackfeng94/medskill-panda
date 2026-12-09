@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Libraries the scripts and tests use (PDF, PPTX, DOCX, HTTP)
-        run: python -m pip install --quiet pypdf python-pptx python-docx reportlab requests
+        run: python -m pip install --quiet pypdf python-pptx python-docx reportlab requests pyyaml
       - name: Run tests
         env:
           PYTHONDONTWRITEBYTECODE: "1"

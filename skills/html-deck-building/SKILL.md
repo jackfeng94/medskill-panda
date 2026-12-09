@@ -15,6 +15,8 @@ one-line request too.
 
 ## Overview
 
+Apply the scenario, layout and style choices in approved `plan.md` using the sibling `presentation-bamboo/references/integration.md`. Map normalized bamboo regions to the content area beneath the title, and apply the theme as CSS variables only if no institutional template supersedes it. Do not replace the existing deck engine or bypass the original approval, evidence or render checks.
+
 Start from `assets/deck-engine.html`: a 1920 × 1080 stage that scales to any screen. It has
 fragments, speaker notes, a cross-fade between slides, presenter tools (laser, circle,
 pen, undo, erase), keyboard and clicker control, and a `window.deck` API for the render

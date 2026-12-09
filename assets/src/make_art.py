@@ -144,7 +144,7 @@ CSS = """
 .frame{background:#fff;border:1px solid #CFC9BE}.frame img{display:block;width:100%}
 .hero-row{display:grid;grid-template-columns:1fr;gap:14px}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.thumbs figure{margin:0}.thumbs figcaption{font-size:12.5px;color:#55636F;margin-top:6px}
+.thumbs{align-items:start}.thumbs figure{margin:0}.thumbs figcaption{font-size:12.5px;color:#55636F;margin-top:6px}
 .thumbs figcaption b{color:#16212B;margin-right:4px}
 .ms{display:grid;grid-template-columns:600px 1fr;gap:34px;align-items:start}
 .page{position:relative}.mk{position:absolute;left:-15px;width:30px;height:30px;background:var(--c);color:#fff;font:700 16px/30px 'Source Serif 4',Georgia,serif;text-align:center}
@@ -165,6 +165,7 @@ LOGO = LOGO[LOGO.index("<svg"):].replace("<title>Medskill Panda</title>", "")
 
 
 from swimlane import pipeline  # noqa: E402  (the 'How it works' figure)
+from platforms import platforms  # noqa: E402  (the 'Where it runs' figure)
 
 
 PL = {
@@ -183,6 +184,12 @@ PL = {
   callouts=[("Banner", "The document says the data are simulated."), ("Explicit gap", "[MISSING: authors to confirm] instead of an invented author."),
             ("English abstract", "Numbers written 0.68, 95% CI 0.52–0.91."), ("Tóm tắt (Vietnamese)", "Same numbers written 0,68; KTC 95% 0,52–0,91."),
             ("Introduction", "Background cited to EPOS 2020 and the SNOT-22 validation; full IMRaD follows.")],
+  st=("05", "Medskill Panda Studio", "A local page in your browser for the same plugin. Make a project, add source files, pick a Bamboo layout and talk to Panda. Each tool request is shown in full and runs only when you allow it once; that is not approval of the content.",
+      ["page on <code>127.0.0.1</code>", "<code>studio/server.py</code>", "Claude Code or Codex CLI", "files stay in your project folder"],
+      [("studio-home", "Overview"), ("studio-permission", "A tool request to allow or refuse"), ("studio-brief", "Brief questions with suggested answers"), ("studio-bamboo", "Bamboo inside Studio")]),
+  bb=("06", "Bamboo layouts", "188 slide and 24 poster layouts in 7 styles, chosen during planning. The scripts draw labelled, editable wireframes; the content comes later, from your sources, through the usual approval steps.",
+      ["<code>.pptx</code> wireframe, HTML catalogue", "<code>presentation-bamboo</code>", "a wireframe is never the final file", "layouts only, no research data"],
+      [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "P001 poster, Wet Lab"), ("bamboo-widget", "Bamboo app in a chat")]),
   c=("04", "Charts from data", "Eight chart types common in medical talks and papers, drawn from the same simulated data as SVG, with labels in the deck's language.",
      ["SVG, English and Vietnamese", "<code>make_charts.py</code>", "values in <code>values.json</code>", "simulated DEMO-CRS trial"]),
  ),
@@ -201,18 +208,38 @@ PL = {
   callouts=[("Dòng cảnh báo", "Bài ghi rõ dữ liệu là mô phỏng."), ("Chỗ trống rõ ràng", "[MISSING: authors to confirm] thay vì bịa tên tác giả."),
             ("Abstract tiếng Anh", "Số viết 0.68, 95% CI 0.52–0.91."), ("Tóm tắt tiếng Việt", "Cùng số liệu viết 0,68; KTC 95% 0,52–0,91."),
             ("Introduction", "Nền tảng có trích dẫn EPOS 2020 và nghiên cứu thẩm định SNOT-22; tiếp theo đủ IMRaD.")],
+  st=("05", "Medskill Panda Studio", "Trang chạy trên máy, mở bằng trình duyệt, dùng cùng plugin. Tạo dự án, thêm tài liệu nguồn, chọn bố cục Bamboo và trao đổi với Panda. Mỗi yêu cầu dùng công cụ hiện đầy đủ và chỉ chạy khi bạn cho phép một lần; cho phép không có nghĩa là duyệt nội dung.",
+      ["trang tại <code>127.0.0.1</code>", "<code>studio/server.py</code>", "Claude Code hoặc Codex CLI", "file nằm trong thư mục dự án"],
+      [("studio-home", "Tổng quan"), ("studio-permission", "Yêu cầu dùng công cụ, cho phép hoặc từ chối"), ("studio-brief", "Câu hỏi brief kèm đáp án gợi ý"), ("studio-bamboo", "Bamboo trong Studio")]),
+  bb=("06", "Bố cục Bamboo", "188 bố cục slide và 24 bố cục poster, 7 style, chọn ở bước lập dàn ý. Script vẽ khung có nhãn, chỉnh sửa được; nội dung đến sau, từ tài liệu của bạn, qua đủ các bước duyệt.",
+      ["khung <code>.pptx</code>, danh mục HTML", "<code>presentation-bamboo</code>", "khung không bao giờ là bản cuối", "chỉ bố cục, không có dữ liệu nghiên cứu"],
+      [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "Poster P001, Wet Lab"), ("bamboo-widget", "Ứng dụng Bamboo trong chat")]),
   c=("04", "Biểu đồ từ dữ liệu", "Tám loại biểu đồ hay gặp trong slide và bài báo y khoa, vẽ từ cùng bộ dữ liệu mô phỏng, xuất SVG, nhãn theo ngôn ngữ của bài.",
      ["SVG, tiếng Anh và tiếng Việt", "<code>make_charts.py</code>", "giá trị trong <code>values.json</code>", "thử nghiệm mô phỏng DEMO-CRS"]),
  ),
 }
-COLORS = {"s": "#B4362C", "p": "#0F5E7A", "m": "#7A3E7A", "c": "#2C5F9E"}
+COLORS = {"s": "#B4362C", "p": "#0F5E7A", "m": "#7A3E7A", "c": "#2C5F9E", "st": "#2E7D4F", "bb": "#A86A00"}
+SCREENS = ROOT / "assets" / "src" / "screens"  # Studio and Bamboo screenshots; see assets/src/screens/README.md
 
 
-def caption(L, key, extra=""):
+def caption(L, key, extra="", spec_heads=None, sim=True):
     q, no, title, desc, spec = PL[L], *PL[L][key][:4]
-    rows = "".join(f"<div><dt>{e(h)}</dt><dd>{v}</dd></div>" for h, v in zip(q["spec"], spec))
+    rows = "".join(f"<div><dt>{e(h)}</dt><dd>{v}</dd></div>" for h, v in zip(spec_heads or q["spec"], spec))
+    note = f'<div class="sim">{e(q["sim"])}</div>' if sim else ""
     return (f'<div class="cap"><div class="rule"></div><div class="no">{no}</div><h2>{e(title)}</h2><p>{e(desc)}</p>'
-            f'<dl>{rows}</dl>{extra}<div class="sim">{e(q["sim"])}</div></div>')
+            f'<dl>{rows}</dl>{extra}{note}</div>')
+
+
+def screen_plate(L, key, hero, pid):
+    """A plate of screenshots from assets/src/screens: one large, the rest in a row underneath."""
+    heads = {"en": ("Runs as", "Code", "Engine", "Data"), "vi": ("Chạy dưới dạng", "Mã nguồn", "Bộ máy", "Dữ liệu")}[L]
+    if key == "bb":
+        heads = {"en": ("Output", "Skill", "Rule", "Content"), "vi": ("Đầu ra", "Skill", "Quy tắc", "Nội dung")}[L]
+    thumbs = "".join(f'<figure><div class="frame"><img src="{img(SCREENS / (n + ".png"))}"></div>'
+                     f'<figcaption><b>{k}</b>{e(c)}</figcaption></figure>' for k, (n, c) in enumerate(PL[L][key][4], 1))
+    return (f'<div class="plate" id="{pid}" style="--c:{COLORS[key]}">{caption(L, key, spec_heads=heads, sim=False)}'
+            f'<div class="hero-row"><div class="frame"><img src="{img(SCREENS / (hero + ".png"))}"></div>'
+            f'<div class="thumbs">{thumbs}</div></div></div>')
 
 
 def deck_plate(L, key, files, hero, pid):
@@ -244,7 +271,7 @@ def examples(L):
                      f'<img src="data:image/svg+xml;base64,{base64.b64encode(f.read_bytes()).decode()}"></div>'
                      for k, f in enumerate(sorted((DEMO / "out" / "charts" / L).glob("*.svg"))))
     gallery = f'<div class="plate" id="charts" style="--c:{COLORS["c"]}">{caption(L, "c")}<div class="cgrid">{charts}</div></div>'
-    return slides + pptx + ms + gallery
+    return slides + pptx + ms + gallery + screen_plate(L, "st", "studio-answer", "studio") + screen_plate(L, "bb", "bamboo-detail", "bamboo")
 
 
 FONT_DIR = ROOT / "assets" / "src" / "fonts"
@@ -253,6 +280,6 @@ FONTS = re.sub(r"url\(([^)]+)\)", lambda m_: f"url({(FONT_DIR / m_.group(1)).as_
 OUT.mkdir(parents=True, exist_ok=True)
 for L in ("en", "vi"):
     page = (f'<!doctype html><html lang="{L}"><head><meta charset="utf-8"><style>{FONTS}{CSS}</style></head>'
-            f'<body>{pipeline(L)}{examples(L)}</body></html>')
+            f'<body>{platforms(L)}{pipeline(L)}{examples(L)}</body></html>')
     (OUT / f"art_{L}.html").write_text(page, encoding="utf-8")
 print("ok")
