@@ -15,7 +15,7 @@ bắt các dấu hiệu "slide do máy làm", và hỗ trợ viết bài báo, t
 [![version 1.3.0](https://img.shields.io/badge/version-1.3.0-4a5a6a)](CHANGELOG.md)
 [![skills-36-](https://img.shields.io/badge/skills-36-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 75](https://img.shields.io/badge/unit%20tests-75-11607a)](tests/)
+[![unit tests 77](https://img.shields.io/badge/unit%20tests-77-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -115,6 +115,29 @@ claude --plugin-dir ./medskill-panda
 | Viết tổng quan tài liệu | *"Viết tổng quan hệ thống về SGLT2i trong suy thận mạn"* |
 | Kiểm tra bản thảo Word/LaTeX/Markdown | `/medskill-panda:audit-manuscript bai-bao.docx` |
 | Từ bài báo ra slide hoặc poster, cùng số liệu | `/medskill-panda:paper-to-deck` |
+
+## Panda agent
+
+Plugin có sẵn một agent tên **Panda** (`agents/panda.md`). Panda biết toàn bộ skill và tự chọn
+skill phù hợp: `medical-deck` cho slide, `scientific-writing` cho bài báo, các skill poster cho
+poster, và nối nhiều skill khi việc cần cả hai, ví dụ từ bài báo ra slide. Panda giữ nguyên các
+bước duyệt (brief, kế hoạch, bản cuối) và không bao giờ duyệt thay bạn. Agent chạy trên mô hình
+Opus mới nhất (`model: opus`); muốn dùng mô hình khác, chép file vào `.claude/agents/` của dự án,
+sửa dòng đó rồi chạy `claude --agent panda`.
+
+Mở cả phiên làm việc dưới vai Panda:
+
+```bash
+claude --agent medskill-panda:panda
+```
+
+Hoặc trong phiên bình thường, giao một việc cho Panda: gõ `@` rồi chọn `medskill-panda:panda`,
+hoặc viết *"Dùng agent panda làm slide journal club từ bai-bao.pdf"*. Lệnh `/agents` liệt kê
+agent này. Muốn Panda là mặc định cho một thư mục dự án, thêm
+`{"agent": "medskill-panda:panda"}` vào `.claude/settings.json`.
+
+Cách dùng giống hệt trong ứng dụng Claude trên máy tính và trên claude.ai/code, ở các phiên
+Claude Code có cài plugin.
 
 ## Viết khoa học
 

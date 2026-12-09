@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Agent Panda (`agents/panda.md`):** agent điều phối, tự chọn và nối các skill (slide, bài báo,
+  poster, tài liệu lâm sàng), giữ nguyên các bước duyệt và nguồn bằng chứng. Chạy trên mô hình
+  Opus mới nhất. Dùng bằng `claude --agent medskill-panda:panda`, `@medskill-panda:panda` hoặc
+  `.claude/settings.json`. README và hướng dẫn (mục 11 mới) có phần cách dùng; thêm 2 test kiểm
+  tra agent chỉ gọi skill có thật.
+
 - **`CLAUDE.md` cho người phát triển repo:** cấu trúc, lệnh test, các quy tắc mà test kiểm tra,
   quy ước mã, phong cách hình ảnh, cách dựng lại ảnh README, quy trình git/PR. Giúp các phiên Claude
   Code sau làm đúng ngay từ đầu.

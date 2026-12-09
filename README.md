@@ -16,7 +16,7 @@ protocols and posters in English, Vietnamese or both.
 [![version 1.3.0](https://img.shields.io/badge/version-1.3.0-4a5a6a)](CHANGELOG.md)
 [![skills-36-](https://img.shields.io/badge/skills-36-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 75](https://img.shields.io/badge/unit%20tests-75-11607a)](tests/)
+[![unit tests 77](https://img.shields.io/badge/unit%20tests-77-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -119,6 +119,29 @@ claude --plugin-dir ./medskill-panda
 | Write in Vietnamese with a bilingual abstract | *"Viết bài báo gốc về [đề tài], tóm tắt song ngữ"* |
 | Check a Word, LaTeX or Markdown manuscript | `/medskill-panda:audit-manuscript paper.docx` |
 | Turn your paper into a talk or poster with the same numbers | `/medskill-panda:paper-to-deck` |
+
+## Panda agent
+
+The plugin ships one agent, **Panda** (`agents/panda.md`). It knows every skill and chooses
+which to run: `medical-deck` for slides, `scientific-writing` for papers, the poster skills
+for posters, and it chains them for mixed work such as turning a paper into a talk. It keeps the
+same approval steps (brief, plan, final text) and never approves anything for you. It runs on
+the latest Opus model (`model: opus`); for another model, copy the file to `.claude/agents/` in
+your project, change that line and run `claude --agent panda`.
+
+Start a whole session as Panda:
+
+```bash
+claude --agent medskill-panda:panda
+```
+
+Or, inside a normal session, hand one task to it: type `@` and pick
+`medskill-panda:panda`, or ask *"Use the panda agent to write a journal-club deck from
+paper.pdf"*. `/agents` lists it. To make Panda the default in a project folder, put
+`{"agent": "medskill-panda:panda"}` in `.claude/settings.json`.
+
+The same works in the Claude desktop app and on claude.ai/code, where plugins and agents are
+available in Claude Code sessions.
 
 ## Scientific writing
 

@@ -17,10 +17,11 @@ trên xuống; mỗi bước có cách kiểm tra đã làm đúng chưa. Lần 
 8. [Kiểm tra một bộ slide có sẵn](#8-kiểm-tra-một-bộ-slide-có-sẵn)
 9. [Viết bài báo, luận văn, đề cương](#9-viết-bài-báo-luận-văn-đề-cương)
 10. [Làm tiếp vào hôm sau](#10-làm-tiếp-vào-hôm-sau)
-11. [Cập nhật plugin](#11-cập-nhật-plugin)
-12. [Xử lý sự cố](#12-xử-lý-sự-cố)
-13. [Lưu ý về dữ liệu và trách nhiệm](#13-lưu-ý-về-dữ-liệu-và-trách-nhiệm)
-14. [Giải thích thuật ngữ](#14-giải-thích-thuật-ngữ)
+11. [Để agent Panda chọn giúp bạn](#11-để-agent-panda-chọn-giúp-bạn)
+12. [Cập nhật plugin](#12-cập-nhật-plugin)
+13. [Xử lý sự cố](#13-xử-lý-sự-cố)
+14. [Lưu ý về dữ liệu và trách nhiệm](#14-lưu-ý-về-dữ-liệu-và-trách-nhiệm)
+15. [Giải thích thuật ngữ](#15-giải-thích-thuật-ngữ)
 
 ---
 
@@ -341,7 +342,43 @@ Rồi gõ:
 Plugin đọc `STATUS.md` và cho biết mỗi bài đang ở bước nào, bước tiếp theo là gì. Gõ
 *"Làm tiếp bài sinus-52"* để tiếp tục.
 
-## 11. Cập nhật plugin
+## 11. Để agent Panda chọn giúp bạn
+
+Medskill Panda có sẵn một agent tên **Panda**. Bạn không cần nhớ dùng skill hay lệnh nào: chỉ
+cần mô tả việc, Panda tự chọn skill và làm theo đúng thứ tự. Panda vẫn dừng lại hỏi bạn ở mỗi
+bước cần duyệt (brief, kế hoạch, bản cuối) và không bao giờ duyệt thay bạn.
+
+Mở Claude Code dưới vai Panda, ngay trong thư mục làm việc:
+
+```bash
+claude --agent medskill-panda:panda
+```
+
+Rồi gõ yêu cầu bằng lời thường, ví dụ:
+
+```text
+Từ bai-bao.pdf, làm journal club 15 phút bằng PowerPoint, sau đó tóm tắt một trang bằng Word.
+```
+
+Các cách dùng khác:
+
+- Trong phiên `claude` bình thường, gõ `@`, chọn `medskill-panda:panda` rồi viết yêu cầu, hoặc
+  viết *"Dùng agent panda để …"*.
+- Gõ `/agents` để thấy Panda trong danh sách agent đã cài.
+- Muốn mọi phiên trong một thư mục đều mở dưới vai Panda: tạo file `.claude/settings.json` trong
+  thư mục đó với nội dung `{"agent": "medskill-panda:panda"}`.
+- Trong ứng dụng Claude trên máy tính hoặc trên claude.ai/code: mở phiên Claude Code đã cài plugin
+  và dùng `@` như trên.
+
+Panda chạy trên mô hình Opus mới nhất. Muốn nhanh hơn hoặc tiết kiệm hơn: chép
+[`agents/panda.md`](https://github.com/jackfeng94/medskill-panda/blob/main/agents/panda.md) vào
+`.claude/agents/panda.md` trong thư mục làm việc, đổi `model: opus` thành `sonnet` (hoặc `inherit`
+để dùng mô hình của phiên) rồi mở bằng `claude --agent panda`. Đừng sửa bản trong plugin đã cài:
+mỗi lần cập nhật sẽ bị ghi đè.
+
+**Kiểm tra:** gõ `/agents`; phải thấy `medskill-panda:panda` trong danh sách.
+
+## 12. Cập nhật plugin
 
 Trong Claude Code:
 
@@ -353,7 +390,7 @@ Thoát và mở lại `claude`. Với dự án viết đã thiết lập từ tr
 `/medskill-panda:scientific-writer-init` và chọn **Back up** để nhận hướng dẫn mới (bản cũ
 được giữ thành `CLAUDE.md.bak`).
 
-## 12. Xử lý sự cố
+## 13. Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |
 |------------|------------|
@@ -366,13 +403,14 @@ Thoát và mở lại `claude`. Với dự án viết đã thiết lập từ tr
 | Plugin chỉ hỏi mà không làm slide | Đúng thiết kế: lượt đầu luôn là phỏng vấn. Trả lời các câu hỏi là tiếp tục |
 | Các bước tự kiểm tra không thấy chạy | Chưa có Python 3.8+. Cài Python (Windows: tích *Add to PATH*), mở lại terminal |
 | File `.pptx` mở bị lệch phông | Máy thiếu phông của template; cài phông đó hoặc chọn phông có sẵn khi trả lời câu hỏi |
+| Báo không tìm thấy `--agent medskill-panda:panda` | Cập nhật Claude Code (`claude update`) và plugin (mục 12), rồi mở lại `claude` |
 | Muốn dừng giữa chừng | Nhấn `Esc` để ngắt lượt đang chạy; công việc đã ghi file không mất |
 
 Vẫn không được: mở một *issue* tại
 [github.com/jackfeng94/medskill-panda/issues](https://github.com/jackfeng94/medskill-panda/issues),
 mô tả việc bạn làm và dán thông báo lỗi.
 
-## 13. Lưu ý về dữ liệu và trách nhiệm
+## 14. Lưu ý về dữ liệu và trách nhiệm
 
 - **Không đưa thông tin định danh bệnh nhân** (họ tên, số hồ sơ, ngày sinh, ảnh khuôn mặt) vào
   thư mục làm việc. Plugin có bước quét, nhưng bước quét không thay được việc khử định danh.
@@ -383,7 +421,7 @@ mô tả việc bạn làm và dán thông báo lỗi.
 - Các skill lâm sàng (báo cáo ca, phác đồ) chỉ dùng cho tài liệu nghiên cứu hoặc đã khử định
   danh, không dùng để ra quyết định điều trị.
 
-## 14. Giải thích thuật ngữ
+## 15. Giải thích thuật ngữ
 
 | Thuật ngữ | Nghĩa |
 |-----------|-------|
@@ -391,6 +429,7 @@ mô tả việc bạn làm và dán thông báo lỗi.
 | Thư mục làm việc | Thư mục bạn đang đứng khi chạy `claude`; mọi file được tạo trong đó |
 | Claude Code | Trợ lý AI của Anthropic chạy trong terminal, đọc và ghi file trên máy bạn |
 | Plugin | Gói mở rộng cài thêm vào Claude Code; Medskill Panda là một plugin |
+| Agent | Một Claude có vai trò và hướng dẫn riêng; Panda là agent của plugin, tự chọn skill |
 | Skill | Một bộ hướng dẫn chuyên biệt trong plugin, ví dụ `medical-deck`, `scientific-writing` |
 | Lệnh `/…` | Lệnh gõ trong Claude Code, bắt đầu bằng dấu `/` |
 | Hook | Bộ phận chạy tự động, ví dụ chặn dựng slide khi kế hoạch chưa duyệt |

@@ -17,10 +17,11 @@ top to bottom; each step says how to check that it worked. The first run takes 2
 8. [Check an existing deck](#8-check-an-existing-deck)
 9. [Write a paper, thesis or protocol](#9-write-a-paper-thesis-or-protocol)
 10. [Carry on the next day](#10-carry-on-the-next-day)
-11. [Update the plugin](#11-update-the-plugin)
-12. [Troubleshooting](#12-troubleshooting)
-13. [Data and responsibility](#13-data-and-responsibility)
-14. [Glossary](#14-glossary)
+11. [Let the Panda agent choose for you](#11-let-the-panda-agent-choose-for-you)
+12. [Update the plugin](#12-update-the-plugin)
+13. [Troubleshooting](#13-troubleshooting)
+14. [Data and responsibility](#14-data-and-responsibility)
+15. [Glossary](#15-glossary)
 
 ---
 
@@ -344,7 +345,44 @@ Then type:
 The plugin reads `STATUS.md` and tells you where each talk stands and what comes next. Type
 *"Continue the sinus-52 talk"* to resume.
 
-## 11. Update the plugin
+## 11. Let the Panda agent choose for you
+
+Medskill Panda comes with an agent called **Panda**. Instead of remembering which skill or
+command to use, you describe the job and Panda picks the skills, in the right order. It still
+stops to ask you at each approval step (brief, plan, final text) and never approves anything on
+your behalf.
+
+Start Claude Code as Panda from your working folder:
+
+```bash
+claude --agent medskill-panda:panda
+```
+
+Then type what you want in plain words, for example:
+
+```text
+From article.pdf, make a 15-minute journal club in PowerPoint, then a one-page summary in Word.
+```
+
+Other ways to use it:
+
+- In a normal `claude` session, type `@`, pick `medskill-panda:panda` and add your request, or
+  write *"Use the panda agent to …"*.
+- Type `/agents` to see it among the installed agents.
+- To start every session in a folder as Panda, create `.claude/settings.json` in that folder
+  with `{"agent": "medskill-panda:panda"}`.
+- In the Claude desktop app or on claude.ai/code, open a Claude Code session with the plugin
+  installed and use `@` the same way.
+
+Panda runs on the latest Opus model. For a faster or cheaper model, copy
+[`agents/panda.md`](https://github.com/jackfeng94/medskill-panda/blob/main/agents/panda.md) into
+`.claude/agents/panda.md` in your working folder, change `model: opus` to `sonnet` (or `inherit`
+to use your session's model) and start with `claude --agent panda`. Do not edit the installed
+plugin's copy: updates replace it.
+
+**Check:** type `/agents`; `medskill-panda:panda` should be listed.
+
+## 12. Update the plugin
 
 In Claude Code:
 
@@ -356,7 +394,7 @@ Quit and restart `claude`. For writing projects set up earlier, run
 `/medskill-panda:scientific-writer-init` again and choose **Back up** to get the new
 instructions (the old file is kept as `CLAUDE.md.bak`).
 
-## 12. Troubleshooting
+## 13. Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
@@ -369,13 +407,14 @@ instructions (the old file is kept as `CLAUDE.md.bak`).
 | It only asks questions and builds nothing | By design: the first reply is always the interview. Answering continues the work |
 | The automatic checks never run | Python 3.8+ is missing. Install it (Windows: tick *Add to PATH*) and reopen the terminal |
 | Fonts look wrong in the `.pptx` | The template's font is not installed; install it, or choose an installed font when asked |
+| `--agent medskill-panda:panda` is not found | Update Claude Code (`claude update`) and the plugin (section 12), then restart `claude` |
 | You want to stop mid-way | Press `Esc` to interrupt; work already written to files is kept |
 
 Still stuck? Open an issue at
 [github.com/jackfeng94/medskill-panda/issues](https://github.com/jackfeng94/medskill-panda/issues)
 with what you did and the error message.
 
-## 13. Data and responsibility
+## 14. Data and responsibility
 
 - **Do not put patient identifiers** (names, record numbers, dates of birth, facial photos)
   in the working folder. The plugin scans for them, but a scan is not de-identification.
@@ -386,7 +425,7 @@ with what you did and the error message.
 - The clinical skills (case reports, treatment plans) are for research or de-identified
   material only, never for treatment decisions.
 
-## 14. Glossary
+## 15. Glossary
 
 | Term | Meaning |
 |------|---------|
@@ -394,6 +433,7 @@ with what you did and the error message.
 | Working folder | The folder you are in when you start `claude`; all files are created there |
 | Claude Code | Anthropic's AI assistant that runs in the terminal and reads and writes files on your computer |
 | Plugin | An add-on installed into Claude Code; Medskill Panda is one |
+| Agent | A Claude with its own role and instructions; Panda is the plugin's agent that chooses the skills |
 | Skill | A specialised set of instructions in the plugin, e.g. `medical-deck`, `scientific-writing` |
 | `/…` command | A command typed at the Claude Code prompt, starting with `/` |
 | Hook | A part that runs automatically, e.g. the guard that blocks building before the plan is approved |

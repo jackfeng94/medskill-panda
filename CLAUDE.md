@@ -22,6 +22,7 @@ The owner writes in Vietnamese. Answer in Vietnamese. Code, comments, commit mes
 |------|------|
 | `.claude-plugin/plugin.json`, `marketplace.json` | Manifest; the version lives in both |
 | `skills/<name>/SKILL.md` (+ `scripts/`, `references/`) | 36 skills |
+| `agents/panda.md` | Panda, the coordinator agent: routes a request to the right skills (`claude --agent medskill-panda:panda`) |
 | `commands/*.md` | Slash commands (`audit-manuscript`, `paper-to-deck`, `scientific-writer-init`, `status`) |
 | `hooks/hooks.json`, `run-hook.sh`, `*.py` | `route_prompt` (send slide requests to medical-deck), `plan_gate` (block build/ and out/ before the plan is approved), `slop_on_save` (lint and number check when a slide is saved), `talk.py` (shared helpers) |
 | `examples/demo-crs/` | Worked ENT example from simulated data: HTML deck, 12-slide PPTX, IMRaD manuscript, 8 charts |
