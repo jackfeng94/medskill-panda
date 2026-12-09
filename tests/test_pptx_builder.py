@@ -113,7 +113,7 @@ class SlideTypesTest(unittest.TestCase):
 
     def test_check_pptx_finds_nothing(self):
         res = subprocess.run([sys.executable, str(SCRIPTS / "check_pptx.py"), str(self.out)], capture_output=True,
-                             text=True)
+                             text=True, encoding="utf-8", errors="replace")
         self.assertEqual(res.returncode, 0, res.stdout)
         self.assertIn("0 issue(s)", res.stdout)
 

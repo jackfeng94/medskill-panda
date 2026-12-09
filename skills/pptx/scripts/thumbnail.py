@@ -208,6 +208,8 @@ def convert_to_images(pptx_path: Path, temp_dir: Path) -> list[Path]:
         ],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if result.returncode != 0:
         raise RuntimeError("Image conversion failed")

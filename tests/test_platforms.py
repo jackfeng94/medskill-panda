@@ -62,7 +62,7 @@ class StudioTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as home:
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", HOME=home, PANDA_STUDIO_HOME=home)
             res = subprocess.run([sys.executable, "-B", str(ROOT / "studio" / "tests" / name)],
-                                 capture_output=True, text=True, timeout=240, env=env, cwd=str(ROOT))
+                                 capture_output=True, text=True, timeout=240, env=env, cwd=str(ROOT), encoding="utf-8", errors="replace")
         self.assertEqual(res.returncode, 0, res.stdout[-2000:] + res.stderr[-2000:])
         self.assertIn("PASS", res.stdout)
 
@@ -246,3 +246,41 @@ class ConnectTest(unittest.TestCase):
             r = self.c.codex_models(d)
             self.assertEqual(r, {"default": "gpt-a", "models": ["gpt-a", "gpt-b", "gpt-c"]})
         self.assertEqual(self.c.codex_models("/nonexistent"), {"default": None, "models": []})
+
+
+class TextEncodingTest(unittest.TestCase):
+    """Windows reads text files as cp1252 unless told otherwise, so every text-mode file or
+    subprocess call names its encoding. Studio once failed to start on Windows for this reason."""
+
+    def test_text_io_names_its_encoding(self):
+        import ast
+        bad = []
+        for f in sorted(ROOT.rglob("*.py")):
+            rel = f.relative_to(ROOT)
+            if rel.parts[0] in (".git", "node_modules") or rel.parts[:2] == ("openai", "plugin"):
+                continue
+            try:
+                tree = ast.parse(f.read_text(encoding="utf-8"))
+            except SyntaxError:
+                continue
+            for n in ast.walk(tree):
+                if not isinstance(n, ast.Call):
+                    continue
+                kw = {k.arg for k in n.keywords}
+                if "encoding" in kw or None in kw:
+                    continue
+                fn = n.func
+                if isinstance(fn, ast.Attribute) and fn.attr in ("read_text", "write_text"):
+                    bad.append("%s:%d %s" % (rel, n.lineno, fn.attr))
+                elif isinstance(fn, ast.Name) and fn.id == "open":
+                    mode = n.args[1] if len(n.args) > 1 else next((k.value for k in n.keywords if k.arg == "mode"), None)
+                    if mode is None or (isinstance(mode, ast.Constant) and "b" not in str(mode.value)):
+                        bad.append("%s:%d open" % (rel, n.lineno))
+                elif isinstance(fn, ast.Attribute) and fn.attr in ("run", "Popen", "check_output") and \
+                        ("text" in kw or "universal_newlines" in kw):
+                    bad.append("%s:%d %s(text=True)" % (rel, n.lineno, fn.attr))
+        self.assertEqual(bad, [], "add encoding='utf-8' (and errors='replace' for subprocess output)")
+
+    def test_windows_launcher_forces_utf8(self):
+        bat = (ROOT / "Start Medskill Panda.bat").read_text(encoding="utf-8")
+        self.assertIn("PYTHONUTF8=1", bat)

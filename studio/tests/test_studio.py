@@ -31,9 +31,9 @@ emit({'type':'result','subtype':'success','result':'[TEST] decision: '+a,'sessio
 
 def main():
     with tempfile.TemporaryDirectory() as td:
-        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK);mock.chmod(0o755)
+        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755)
         env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CLAUDE_BIN':str(mock)}
-        server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env)
+        server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env, encoding="utf-8", errors="replace")
         try:
             assert 'Studio' in server.stdout.readline();origin=server.stdout.readline().strip();assert origin.startswith('http://127.0.0.1:')
             with urllib.request.urlopen(origin) as r:html=r.read().decode()

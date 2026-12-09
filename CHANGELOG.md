@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Sửa lỗi Studio không mở được trên Windows** (`UnicodeDecodeError: 'charmap' codec can't
+  decode byte 0x8d`). Python trên Windows đọc file bằng bảng mã cp1252, còn file của plugin là
+  UTF-8 có chữ tiếng Việt. Mọi chỗ đọc/ghi file và đọc kết quả lệnh con (Studio, gói OpenAI, script
+  của các skill, 55 chỗ) giờ ghi rõ UTF-8; `Start Medskill Panda.bat` đặt thêm `PYTHONUTF8=1`.
+- **Sửa lỗi cổng duyệt plan trên Windows:** hook `plan_gate` bị lỗi khi in lý do chặn có tiếng
+  Việt ra console Windows, nên không chặn được. Hook giờ ghi thẳng byte UTF-8.
+- Đã chạy toàn bộ test trong môi trường giả lập cp1252: tái hiện đúng lỗi cũ, bản sửa qua hết.
+  Thêm 3 test: quét mã tìm chỗ đọc/ghi file thiếu `encoding`, kiểm tra file `.bat`, và hook in
+  tiếng Việt dưới bảng mã cp1252.
 - **Studio: kết nối một chạm.** Trang Cài đặt & kết nối (hoặc nút Kết nối) tự chạy kiểm tra: phiên
   bản Claude Code và Codex, đã đăng nhập chưa (`claude auth status`, `codex login status`), và
   server mô hình trên máy. Nút **Đăng nhập** chạy `claude auth login` / `codex login`, mở trang đăng

@@ -18,9 +18,9 @@ for d in (HOOKS, LINT_DIR, DECK_TEXT_DIR):
         sys.path.insert(0, str(d))
 
 
-def run_hook(script: str, event: dict) -> dict | None:
+def run_hook(script: str, event: dict, extra_env: dict | None = None) -> dict | None:
     """Run a hook through run-hook.sh exactly as Claude Code does; return its JSON or None."""
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **(extra_env or {}))
     env.pop("MEDSKILL_PANDA_NO_GATE", None)
     res = subprocess.run(["sh", str(HOOKS / "run-hook.sh"), script], input=json.dumps(event).encode(),
                          capture_output=True, env=env, timeout=60)

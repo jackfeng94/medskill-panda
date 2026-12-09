@@ -103,7 +103,7 @@ def _ensure_shim() -> Path:
 
     src = shim_dir / "lo_socket_shim.c"
     so = shim_dir / "lo_socket_shim.so"
-    src.write_text(_SHIM_SOURCE)
+    src.write_text(_SHIM_SOURCE, encoding="utf-8")
     subprocess.run(
         ["gcc", "-shared", "-fPIC", "-o", str(so), str(src), "-ldl"],
         check=True,

@@ -41,6 +41,13 @@ class PlanGateTest(unittest.TestCase):
                 self.talk.set_plan_row(row)
                 self.assertTrue(self.denied(self.write_event()))
 
+    def test_vietnamese_reason_survives_a_windows_console(self):
+        # On Windows stdout defaults to the console code page; the deny message quotes the
+        # Vietnamese STATUS row and must still come out as UTF-8 JSON.
+        self.talk.set_plan_row("| 3 | Plan | chưa duyệt |")
+        out = run_hook("plan_gate.py", self.write_event(), {"PYTHONIOENCODING": "cp1252"})
+        self.assertIn("chưa duyệt", json.dumps(out, ensure_ascii=False))
+
     def test_missing_plan_or_row_shuts_the_gate(self):
         self.talk.set_plan_row(None)
         self.assertTrue(self.denied(self.write_event()))

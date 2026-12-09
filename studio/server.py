@@ -15,7 +15,7 @@ WEB=ROOT/'studio/web'
 BAMBOO=ROOT/'skills/presentation-bamboo'
 HOME=Path(os.environ.get('PANDA_STUDIO_HOME',str(Path.home()/'Medskill Panda Projects'))).expanduser().resolve()
 STATE=HOME/'_studio'; PROJECTS=HOME/'projects'
-VERSION=json.loads((ROOT/'.claude-plugin/plugin.json').read_text())['version']
+VERSION=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding="utf-8"))['version']
 TOKEN=secrets.token_urlsafe(32)
 LOCK=threading.RLock(); RUNS={}; HTTP_ORIGIN=''
 FILE_TYPES={'.pdf','.docx','.doc','.pptx','.xlsx','.xls','.csv','.tsv','.txt','.md','.json','.png','.jpg','.jpeg','.svg','.tif','.tiff','.bib','.tex','.html','.zip','.r','.py','.ipynb','.fasta','.fa','.fastq','.gz','.xml','.ris','.webp'}
