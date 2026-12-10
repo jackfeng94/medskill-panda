@@ -403,6 +403,19 @@ mỗi lần cập nhật sẽ bị ghi đè.
 **Medskill Panda Studio** là một trang web chạy ngay trên máy của bạn. Vẫn cần cài Python 3.9+ và
 Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm việc hoàn toàn trên trình duyệt.
 
+**macOS và Linux, một lệnh (nên dùng).** Mở Terminal, dán dòng này rồi nhấn Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.sh | sh
+```
+
+Lệnh này tải Studio về `~/medskill-panda`, thêm ứng dụng **Medskill Panda Studio** vào Applications
+(macOS) hoặc menu ứng dụng (Linux) rồi mở luôn. macOS không hiện cảnh báo "Apple không thể xác
+minh", vì không có gì được tải qua trình duyệt. Lần sau mở từ Launchpad hoặc Spotlight. Chạy lại
+đúng dòng đó để cập nhật; các dự án của bạn (`~/Medskill Panda Projects`) được giữ nguyên.
+
+**Làm bằng tay (Windows, hoặc không dùng Terminal):**
+
 1. Tải thư mục plugin: trên trang GitHub, bấm **Code → Download ZIP** rồi giải nén. Đừng chạy
    ngay bên trong file ZIP.
 2. Bấm đúp `Start Medskill Panda.command` (macOS) hoặc `Start Medskill Panda.bat` (Windows).

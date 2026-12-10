@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Cài Studio bằng một lệnh trên macOS và Linux.** `install.sh`:
+  `curl -fsSL https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.sh | sh`
+  tải Studio về `~/medskill-panda`, thêm ứng dụng **Medskill Panda Studio** vào Applications (macOS)
+  hoặc menu ứng dụng (Linux) rồi mở luôn. Không còn cảnh báo "Apple không thể xác minh…", vì tệp
+  không tải qua trình duyệt. Chạy lại lệnh để cập nhật; dự án trong `~/Medskill Panda Projects`
+  được giữ nguyên.
 - **Hướng dẫn mở Studio trên macOS khi bị Gatekeeper chặn.** README, GUIDE, HƯỚNG DẪN và
   `studio/README.md` thêm cách xử lý thông báo "Apple không thể xác minh…" khi bấm đúp
   `Start Medskill Panda.command`: Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Vẫn mở, hoặc
