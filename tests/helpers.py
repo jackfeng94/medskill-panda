@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,7 +42,9 @@ def run_hook(script: str, event: dict, extra_env: dict | None = None, shell: str
         env["PANDA_HOOK_ASCII"] = "1"
         args = [sys.executable, str(HOOKS / "run_hook.py"), script]
     else:
-        args = [shell, "-c", hook_command(script).replace("${CLAUDE_PLUGIN_ROOT}", str(ROOT))]
+        # On Windows a bare "bash" can start WSL's System32\\bash.exe; Claude Code uses Git Bash, the one on PATH.
+        exe = shutil.which(shell) or shell
+        args = [exe, "-c", hook_command(script).replace("${CLAUDE_PLUGIN_ROOT}", str(ROOT))]
     res = subprocess.run(args, input=json.dumps(event).encode(), capture_output=True, env=env, timeout=60)
     assert res.returncode == 0, res.stderr.decode()
     out = res.stdout.decode().strip()
