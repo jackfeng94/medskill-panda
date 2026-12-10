@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Hướng dẫn mở Studio trên macOS khi bị Gatekeeper chặn.** README, GUIDE, HƯỚNG DẪN và
+  `studio/README.md` thêm cách xử lý thông báo "Apple không thể xác minh…" khi bấm đúp
+  `Start Medskill Panda.command`: Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Vẫn mở, hoặc
+  `xattr -dr com.apple.quarantine <thư mục>`.
+
 ## 2.1.0
 
 - **PyMuPDF: hỏi trước khi cài, kiểm tra trong Studio.** Khi máy thiếu PyMuPDF (cần để cắt hình và
