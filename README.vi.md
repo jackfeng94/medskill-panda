@@ -17,7 +17,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 108](https://img.shields.io/badge/unit%20tests-108-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-110-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -139,7 +139,9 @@ cài Codex CLI và đăng nhập ([cách cài Codex](#cài-openai-codex)).
    Trình duyệt mở trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
 3. Bấm **Dự án mới**.
 4. Thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh), chọn workflow, ngôn ngữ
-   và định dạng ở cột phải, gõ yêu cầu rồi bấm **Gửi cho Agent**.
+   và định dạng ở cột phải, gõ yêu cầu rồi bấm **Gửi Panda**.
+   Với slide và poster, Studio hỏi trước ngôn ngữ trên slide, định dạng, phong cách và màu chủ đạo
+   trong một cửa sổ nhỏ, để bộ slide không bị làm theo kiểu bạn không muốn.
 5. Trả lời Panda trong khung chat. Khi cần chạy công cụ, một hộp hiện đúng yêu cầu đó: bấm **Cho
    phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là duyệt nội dung.
 6. Kết quả hiện trong mục **File dự án** và trong thư mục `~/Medskill Panda Projects/`.

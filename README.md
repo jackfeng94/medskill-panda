@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.0.0](https://img.shields.io/badge/version-2.0.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 108](https://img.shields.io/badge/unit%20tests-108-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-110-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -142,7 +142,9 @@ Codex instead: the Codex CLI, signed in ([how to install Codex](#installing-open
    A page opens at `127.0.0.1`. Keep the terminal window open while you work.
 3. The screens open in Vietnamese; click **EN** at the top right for English. Click **New project**.
 4. Add your source files (PDF, DOCX, PPTX, CSV, images; de-identified), choose the workflow,
-   language and format on the right, type your request and click **Send to Agent**.
+   language and format on the right, type your request and click **Send to Panda**.
+   For slides and posters, Studio first asks the slide language, format, style and main colour
+   in one small window, so the deck is not built in a look you did not want.
 5. Answer Panda in the chat. When a tool needs to run, a box shows the exact request: **Allow once**
    or **Deny**. Allowing a tool does not approve the content.
 6. The results appear under **Project files** and in `~/Medskill Panda Projects/`.

@@ -44,7 +44,11 @@ depends on another question still open belongs to a later round.
 
 The first round almost always contains these, unless the user already stated them:
 deck type and purpose, audience, duration, language, **output format**, **template**,
-sources, presenter and event. The full tree is in `question-tree.md`.
+sources, presenter and event. When there is no template, the same round asks for the **style
+and main colour** (one question: a Bamboo style, with its accent colour, or a colour the user
+names), so nothing is built in a look the user did not want. The full tree is in
+`question-tree.md`. When the request says these were already chosen (Medskill Panda Studio asks
+language, format, style and colour before the first turn), do not ask them again.
 
 **Facts are yours:** paper metadata, trial registration, guideline version, what a
 template file contains. Look these up (tools, files, a subagent) and do not ask the user.
