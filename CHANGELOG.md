@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Studio: Panda hỏi bằng cửa sổ, không bắt gõ trả lời.** Khi cần bạn quyết định (chốt brief, duyệt
+  plan, chọn giữa các phương án), Panda kèm các câu hỏi dạng có cấu trúc và Studio mở một cửa sổ khi
+  lượt chạy xong: mỗi câu có lựa chọn sẵn (đánh dấu "Đề xuất"), ô "Khác…" để ghi ý riêng, nút "Đồng ý
+  tất cả đề xuất" và "Gửi câu trả lời". Câu trả lời được gửi lại thành một tin nhắn `Q1 (…): …`. Vẫn
+  có thể đóng cửa sổ để trả lời trong khung chat, và mở lại bằng nút "Trả lời các câu hỏi" dưới tin
+  nhắn. Câu hỏi dạng "Q1 … / Đề xuất: …" viết theo kiểu cũ cũng được nhận ra. Áp dụng cho cả Claude
+  Code và Codex.
+
 ## 2.0.1
 
 - **Ảnh Studio trong README chụp lại** theo giao diện mới: nút "Gửi Panda", hình tre ở trang Tổng

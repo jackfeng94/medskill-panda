@@ -93,6 +93,13 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
   written. After 45 s without news the bar says the model is still working. Each log line carries
   its time. `studio/progress.py` does the bookkeeping; it shows file names and command
   descriptions, never file contents.
+- **Questions in a pop-up.** When Panda needs a decision (brief questions, plan approval, a choice
+  between options) it ends its message with a fenced `panda-questions` JSON block (the format is in
+  `studio/asking.py`, added to the agent's instructions for Claude Code and Codex). When the run ends,
+  Studio opens a form: options with the recommended one marked, an "Other…" field, "Accept all
+  recommendations", and "Send answers", which sends one message (`Q1 (label): answer`). The block is
+  hidden from the chat; "Answer the questions" under the message reopens the form. Numbered
+  "Q1 … / Recommended: …" questions without a block are picked up too.
 
 ## Files and privacy
 

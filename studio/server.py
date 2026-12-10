@@ -10,6 +10,7 @@ import codex_provider
 import connect
 import local_llm
 import progress
+import asking
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
@@ -124,7 +125,7 @@ def run_worker(run,body):
         if not cli:raise RuntimeError('Claude Code was not found. Install it and sign in, then retry.')
         sid=session or str(uuid.uuid4())
         config={'mcpServers':{'panda_permission':{'command':sys.executable,'args':[str(ROOT/'studio/permission_mcp.py')],'env':{'PANDA_PERMISSION_URL':HTTP_ORIGIN+'/api/bridge/'+run.id,'PANDA_PERMISSION_SECRET':run.secret}}}}
-        agent=(ROOT/'agents/panda.md').read_text(encoding='utf-8').split('---',2)[2].strip()
+        agent=(ROOT/'agents/panda.md').read_text(encoding='utf-8').split('---',2)[2].strip()+'\n\n'+asking.STUDIO_ASK
         args=[cli,'--print','--output-format','stream-json','--verbose','--include-partial-messages','--plugin-dir',str(ROOT),'--permission-mode','default','--permission-prompt-tool','mcp__panda_permission__approve','--mcp-config',json.dumps(config),'--append-system-prompt',agent,'--max-turns','50','--disallowedTools','AskUserQuestion']
         args+=['--resume',session] if session else ['--session-id',sid]
         env=os.environ.copy();env.pop('CLAUDECODE',None)
