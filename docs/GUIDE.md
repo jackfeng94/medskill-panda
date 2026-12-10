@@ -416,6 +416,18 @@ you work in the browser.
    python3 -B studio/server.py
    ```
 
+   If macOS says "Apple could not verify 'Start Medskill Panda.command' is free of malware": files
+   downloaded from the internet are blocked until you allow them once. Click **Done** (not Move to
+   Trash), open **System Settings → Privacy & Security**, scroll to **Security**, click **Open
+   Anyway** next to the file name, then double-click it again. Or clear the download flag for the
+   whole folder once (adjust the path):
+
+   ```bash
+   xattr -dr com.apple.quarantine ~/Downloads/medskill-panda-main
+   ```
+
+   A folder fetched with `git clone` is not flagged.
+
    Your browser opens a page at `127.0.0.1`. Keep the terminal window open while you work.
 3. The screens open in Vietnamese; click **EN** at the top right for English. Click **New
    project**, add your source files (PDF, DOCX, PPTX, CSV, images; de-identified), choose the

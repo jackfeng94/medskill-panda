@@ -412,6 +412,18 @@ Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm vi�
    python3 -B studio/server.py
    ```
 
+   Nếu macOS báo "Apple không thể xác minh 'Start Medskill Panda.command' không chứa phần mềm độc hại":
+   tệp tải từ Internet bị chặn cho tới khi bạn cho phép một lần. Bấm **Xong** (đừng bấm Chuyển vào
+   Thùng rác), mở **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**, kéo xuống phần **Bảo mật**, bấm
+   **Vẫn mở** cạnh tên tệp, rồi bấm đúp lại. Hoặc gỡ cờ "tải từ Internet" cho cả thư mục một lần
+   (sửa đường dẫn cho đúng):
+
+   ```bash
+   xattr -dr com.apple.quarantine ~/Downloads/medskill-panda-main
+   ```
+
+   Thư mục lấy bằng `git clone` không bị gắn cờ này.
+
    Trình duyệt mở một trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
 3. Bấm **Dự án mới**, thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh),
    chọn workflow, ngôn ngữ và định dạng ở cột phải, gõ yêu cầu
