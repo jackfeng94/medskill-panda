@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.2.0
+
+- **Studio là cách dùng chính, cài đủ bằng một lệnh:** lệnh cài (`install.sh`, `install.ps1`) giờ cài
+  thêm Claude Code bằng trình cài chính thức của Anthropic khi máy chưa có Claude Code hay Codex
+  (`studio/install_cli.py`; `MEDSKILL_PANDA_NO_CLAUDE=1` để bỏ qua). README đưa Studio lên đầu.
+- **Trang chào mừng trong Studio:** mở Studio sẽ thấy giới thiệu tác giả, 5 bước sử dụng và kiểm tra
+  kết nối Claude Code / Codex. Chưa cài thì có nút **Cài** (chạy trình cài chính thức), chưa đăng nhập
+  thì có nút **Đăng nhập**; Studio tự kiểm tra lại và chuyển về trang tổng quan khi đã kết nối. Lần sau
+  mở Studio, nếu đã kết nối thì vào thẳng trang tổng quan.
+- **Câu hỏi của Panda hiện đủ thông tin, trả lời một cú bấm:** cửa sổ bật lên có phần nội dung
+  (`context`) chứa đủ những gì cần để quyết định, ví dụ bảng các slide của phần dàn ý đang duyệt; mỗi
+  lựa chọn là một nút, bấm là gửi. Nếu agent quên khối `panda-questions` mà tin nhắn kết thúc bằng câu
+  hỏi, Studio vẫn mở cửa sổ với toàn bộ tin nhắn và các lựa chọn đồng ý / chỉnh sửa. Đường dẫn tới file
+  trong dự án (ví dụ `plan.md`) mở được ngay trong Studio.
+- **Sửa thanh phần trăm và thời gian còn lại không hiện:** Studio đọc được `STATUS.md` viết theo nhiều
+  kiểu (bảng có hoặc không có cột số, danh sách), khi không đọc được thì tự suy ra bước hiện tại từ các
+  file trong thư mục bài nói; với việc làm slide, thanh tiến độ hiện ngay từ lượt phỏng vấn đầu tiên.
+  Ước tính thời gian không còn bị kéo lệch bởi bước vừa thấy đã xong.
+
 ## 2.1.2
 
 - **Lệnh cài đặt cài luôn PyMuPDF:** `install.sh` và `install.ps1` gọi `studio/install_pdf.py` để cài

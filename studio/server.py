@@ -13,13 +13,16 @@ import progress
 import asking
 import install_pdf
 import updater
+import install_cli
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
 BAMBOO=ROOT/'skills/presentation-bamboo'
 HOME=Path(os.environ.get('PANDA_STUDIO_HOME',str(Path.home()/'Medskill Panda Projects'))).expanduser().resolve()
 STATE=HOME/'_studio'; PROJECTS=HOME/'projects'
-VERSION=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding="utf-8"))['version']
+MANIFEST=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding="utf-8"));VERSION=MANIFEST['version']
+# Shown on the welcome page: the author's name and profile link (never the e-mail address).
+AUTHOR={'name':str((MANIFEST.get('author') or {}).get('name',''))[:80],'url':str((MANIFEST.get('author') or {}).get('url',''))[:200]}
 # After an update Studio restarts itself on the same port with the same token, so the open page keeps working.
 TOKEN=os.environ.pop('PANDA_STUDIO_TOKEN','') or secrets.token_urlsafe(32)
 SERVER=None; RESTART=False
@@ -80,6 +83,10 @@ def catalog():
     b=read_json(BAMBOO/'references/bamboo.json'); poster=read_json(BAMBOO/'references/posters.json')
     return {'skills':skills,'bamboo':b,'posters':poster,'version':VERSION}
 CATALOG=catalog(); SKILLS={s['id'] for s in CATALOG['skills']}; SCENARIOS={s['id']:s for s in CATALOG['bamboo']['scenarios']+CATALOG['posters']['scenarios']}; THEMES=CATALOG['bamboo']['themes']
+
+# Slide and poster jobs follow the medical-deck stages; Studio shows them from the first turn.
+DECK_SKILLS={'medical-deck','presentation-bamboo','pptx-deck-building','html-deck-building','beamer-deck-building','pptx-posters','latex-posters','deck-planning','deck-grilling','template-matching','paper-to-deck'}
+DECK_WORDS=re.compile(r'slide|deck|presentation|journal club|poster|pptx|powerpoint|beamer|thuyết trình|trình chiếu|bài nói|bài giảng',re.I)
 
 class Run:
     def __init__(self,pid,prompt):
@@ -254,8 +261,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not self.auth():return self.fail(403,'Unauthorized local request')
             if path=='/api/catalog':return self.respond(200,CATALOG)
             if path=='/api/update':return self.respond(200,updater.check(ROOT,VERSION))
+            if path=='/api/install-cli':return self.respond(200,install_cli.status(str(params.get('target',[''])[0])))
             if path=='/api/status':
-                return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools()})
+                return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools(),'author':AUTHOR})
             if path=='/api/codex-models':return self.respond(200,connect.codex_models())
             if path=='/api/local-models':
                 return self.respond(200,local_llm.list_models(params.get('server',['ollama'])[0],params.get('url',[''])[0]))
@@ -326,6 +334,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 with LOCK:
                     if any(r.status=='running' for r in RUNS.values()):raise ValueError('Another run is active. Finish or stop it first.')
                     prompt=build_prompt(project,d,bool(project.get('session')));run=Run(pid,prompt);RUNS[run.id]=run
+                    run.track.deck=d.get('skill') in DECK_SKILLS or (d.get('skill') in (None,'','auto') and bool(DECK_WORDS.search(str(d.get('prompt','')))))
                     def record(p):
                         p['provider']=provider
                         if local:p['local']=local
@@ -356,6 +365,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 target=d.get('target')
                 if target not in ('claude','codex'):raise ValueError('Unknown target')
                 return self.respond(200,connect.add_to_user_path(codex_provider.find_cli() if target=='codex' else find_cli()))
+            if path=='/api/install-cli':
+                # The vendor's official installer for Claude Code or Codex; the target picks one of two fixed commands.
+                target=d.get('target')
+                if target not in ('claude','codex'):raise ValueError('Unknown program')
+                return self.respond(200,install_cli.start(target))
             if path=='/api/login':
                 target=d.get('target')
                 return self.respond(200,connect.start_login(target,codex_provider.find_cli() if target=='codex' else find_cli()))

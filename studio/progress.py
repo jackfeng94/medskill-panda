@@ -18,7 +18,6 @@ import re
 import time
 from pathlib import Path
 
-ROW = re.compile(r"^\s*\|\s*(\d{1,2})\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|")
 DONE = re.compile(r"\bdone\b|xong|hoàn\s+thành|đã\s+(?:được\s+)?duyệt", re.I)
 DOING = re.compile(r"\bdoing\b|in\s+progress|đang", re.I)
 BLOCKED = re.compile(r"\bblocked\b|bị\s+chặn|chờ\s+(?:duyệt|bạn|người)", re.I)
@@ -102,6 +101,7 @@ class Tracker:
         self.stage_start = {}  # stage name -> when this run first saw it in progress
         self.stage_took = {}   # stage name -> seconds it took in this run
         self.first_percent = None
+        self.deck = False  # set for slide and poster jobs: before a talk folder exists the interview is running
 
     def tool(self, name, inp):
         d = describe_tool(name, inp, self.root)
@@ -171,6 +171,8 @@ class Tracker:
             doing = sum(t["status"] == "in_progress" for t in todos)
             todo_frac = (done + 0.5 * doing) / len(todos)
         stages = talk_stages(project_dir)
+        if not stages and self.deck:
+            stages = [{"n": i + 1, "name": name, "state": "doing" if i == 0 else "todo"} for i, (name, _) in enumerate(ARTIFACTS)]
         if stages:
             out["stages"] = stages
             self._stage_clock(stages, now)
@@ -219,7 +221,9 @@ class Tracker:
             left = max(base * (1 - frac) - spent, 0.2 * base)
         # Later stages at their typical length, scaled by this run's pace on finished stages.
         pace = 1.0
-        took = [(sec, typical(n)) for n, sec in self.stage_took.items()]
+        # Only stages watched for a fair share of their length count: one that flipped to done seconds
+        # after Studio first saw it says nothing about this run's pace.
+        took = [(sec, typical(n)) for n, sec in self.stage_took.items() if sec >= 0.25 * typical(n)]
         if took:
             pace = min(3.0, max(0.5, sum(a for a, _ in took) / sum(b for _, b in took)))
         later = sum(typical(s["name"]) for s in stages if s["state"] == "todo" and s is not cur)
@@ -234,8 +238,107 @@ class Tracker:
         return None
 
 
+STATE_WORD = re.compile(r"\b(?:todo|to\s*do|pending|not\s+started|doing|done|blocked|in\s+progress|skipped|n/?a)\b|"
+                        r"chưa|đang|xong|hoàn\s+thành|đã\s+duyệt|bỏ\s+qua|bị\s+chặn|chờ", re.I)
+LIST_ROW = re.compile(r"^\s*(?:[-*+]|\d{1,2}[.)])\s+(?:\[([ xX~/-])\]\s*)?(.+?)\s*$")
+SKIPPED = re.compile(r"\bskipped\b|\bn/?a\b|bỏ\s+qua|không\s+cần", re.I)
+
+
+def _state(text):
+    if DONE.search(text) and not DOING.search(text):
+        return "done"
+    if SKIPPED.search(text):
+        return "done"
+    if BLOCKED.search(text):
+        return "blocked"
+    if DOING.search(text):
+        return "doing"
+    return "todo"
+
+
+def _row(n, name, state_text):
+    name = re.sub(r"[*_`]+", "", name).strip(" -:—–")
+    if not name:
+        return None
+    st = _state(state_text)
+    row = {"n": n, "name": _short(name, 40), "state": st}
+    c = COUNT.search(state_text)
+    if c and st in ("doing", "blocked") and 0 < int(c.group(2)) and int(c.group(1)) <= int(c.group(2)):
+        row["count"], row["total"] = int(c.group(1)), int(c.group(2))
+    return row
+
+
+def parse_status(text):
+    """Stage rows from STATUS.md. Accepts the table `| 3 | Plan | doing 2/5 |` with or without the
+    number column and in any column order, and lists such as `- Plan: doing 2/5` or `- [x] Brief`."""
+    stages = []
+    for line in text.splitlines():
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not cells or all(re.fullmatch(r":?-{2,}:?", c) or not c for c in cells):
+                continue
+            num = next((c for c in cells if re.fullmatch(r"\d{1,2}\.?", c)), None)
+            rest = [c for c in cells if c is not num]
+            state_i = next((i for i, c in enumerate(rest) if i > 0 and STATE_WORD.search(c)), None)
+            if state_i is None:
+                continue
+            row = _row(int(num.rstrip(".")) if num else len(stages) + 1, rest[0], rest[state_i])
+        else:
+            m = LIST_ROW.match(line)
+            if not m:
+                continue
+            box, body = m.group(1), m.group(2)
+            parts = re.split(r"\s*(?:[:—–|]|\s-\s)\s*", body, maxsplit=1)
+            name, tail = parts[0], parts[1] if len(parts) > 1 else ""
+            if box is not None:
+                tail = ("done " if box in "xX" else "doing " if box in "~/-" else "todo ") + tail
+            elif not STATE_WORD.search(tail):
+                continue
+            row = _row(len(stages) + 1, name, tail)
+        if row:
+            stages.append(row)
+    return stages[:12]
+
+
+# When STATUS.md is missing or unreadable, the files of the talk folder still say how far it is.
+ARTIFACTS = [
+    ("Interview", ["brief.md"]),
+    ("Plan", ["plan.md"]),
+    ("Evidence", ["evidence"]),
+    ("Figures", ["figures/manifest.json"]),
+    ("Build", ["build", "deck.json"]),
+    ("Audit", ["audit"]),
+    ("Deliver", ["out"]),
+]
+
+
+def _has(folder, rel):
+    p = folder / rel
+    try:
+        return p.is_file() or (p.is_dir() and any(p.iterdir()))
+    except OSError:
+        return False
+
+
+def infer_stages(folder):
+    folder = Path(folder)
+    reached = [any(_has(folder, r) for r in rels) for _, rels in ARTIFACTS]
+    if not any(reached):
+        return []
+    last = max(i for i, r in enumerate(reached) if r)
+    stages = []
+    for i, (name, _) in enumerate(ARTIFACTS):
+        # The newest artifact is the stage in progress; after the brief, the next stage (the plan) is.
+        state = "done" if i < last or (i == last == 0) else "doing" if i == last else "todo"
+        if last == 0 and i == 1:
+            state = "doing"
+        stages.append({"n": i + 1, "name": name, "state": state})
+    return stages
+
+
 def talk_stages(project_dir, max_depth=3):
-    """Stages from the most recently changed STATUS.md that sits next to a brief.md in the project."""
+    """Stages of the most recently changed talk folder in the project (a folder with STATUS.md,
+    brief.md or plan.md): from STATUS.md when it can be read, otherwise from the folder's files."""
     best, best_t = None, 0
     root = Path(project_dir)
     if not root.is_dir():
@@ -245,31 +348,25 @@ def talk_stages(project_dir, max_depth=3):
         if len(Path(folder).parts) - base >= max_depth:
             dirs[:] = []
         dirs[:] = [d for d in dirs if not d.startswith((".", "_")) and d not in ("node_modules", "sources")]
-        if "STATUS.md" in files and "brief.md" in files:
-            p = Path(folder) / "STATUS.md"
-            try:
-                t = p.stat().st_mtime
-            except OSError:
-                continue
+        names = {f.lower() for f in files}
+        if names & {"status.md", "brief.md", "plan.md"}:
+            t = 0
+            for f in files:
+                if f.lower() in ("status.md", "brief.md", "plan.md"):
+                    try:
+                        t = max(t, (Path(folder) / f).stat().st_mtime)
+                    except OSError:
+                        pass
             if t > best_t:
-                best, best_t = p, t
+                best, best_t = Path(folder), t
     if not best:
         return []
-    stages = []
-    try:
-        lines = best.read_text(encoding="utf-8", errors="replace").splitlines()
-    except OSError:
-        return []
-    for line in lines:
-        m = ROW.match(line)
-        if not m:
-            continue
-        state = m.group(3)
-        st = "done" if DONE.search(state) and not DOING.search(state) else \
-            "blocked" if BLOCKED.search(state) else "doing" if DOING.search(state) else "todo"
-        row = {"n": int(m.group(1)), "name": _short(m.group(2), 40), "state": st}
-        c = COUNT.search(state)
-        if c and st in ("doing", "blocked") and 0 < int(c.group(2)) and int(c.group(1)) <= int(c.group(2)):
-            row["count"], row["total"] = int(c.group(1)), int(c.group(2))
-        stages.append(row)
-    return stages[:12]
+    status = next((best / f for f in os.listdir(best) if f.lower() == "status.md"), None)
+    if status:
+        try:
+            stages = parse_status(status.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            stages = []
+        if len(stages) >= 2:
+            return stages
+    return infer_stages(best)

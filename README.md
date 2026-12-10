@@ -14,11 +14,21 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#1-claude-code)
 [![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-skills-4a5a6a)](#3-chatgpt-and-codex)
-[![version 2.1.2](https://img.shields.io/badge/version-2.1.2-4a5a6a)](CHANGELOG.md)
+[![version 2.2.0](https://img.shields.io/badge/version-2.2.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 110](https://img.shields.io/badge/unit%20tests-132-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-137-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
+
+**Fastest start: Medskill Panda Studio, one command.** It installs Studio, PyMuPDF and (if no AI
+is on the computer) Claude Code, then opens a welcome page that checks the connection and signs
+you in with one click.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.sh | sh
+```
+
+Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.ps1 | iex"`
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
 
@@ -63,7 +73,8 @@ Claude Code runs the hooks that physically stop a build before the plan is appro
 
 ## Install and use, step by step
 
-Pick one. Not sure? Start with **Claude Code**: it is the full version. If you have never used a
+Pick one. Not sure? Start with **Medskill Panda Studio** (step 2): one command installs everything
+and the browser does the rest. Claude Code on its own is the full terminal version. If you have never used a
 terminal, the [beginner guide](docs/GUIDE.md) covers every click.
 
 ### 1. Claude Code
@@ -124,8 +135,9 @@ on claude.ai/code. To try a local copy without installing:
 
 ### 2. Medskill Panda Studio (browser, no terminal work)
 
-You need Python 3.9+ and Claude Code installed and signed in once (steps 1 and 2 above). For
-Codex instead: the Codex CLI, signed in ([how to install Codex](#installing-openai-codex)).
+You need Python 3.9+. The command below installs Claude Code too when neither it nor the Codex CLI
+is on the computer ([installing Codex](#installing-openai-codex) by hand), and Studio's welcome page
+signs you in.
 
 **macOS and Linux, one command (recommended).** Open Terminal, paste this line and press Enter:
 
@@ -420,9 +432,13 @@ expose it to a network. With Codex there are no hooks and no browser permission 
 runs in its own sandbox with network off, and the gates are instructions only. Details and
 troubleshooting: [`studio/README.md`](studio/README.md).
 
-While Panda works, Studio shows live progress: the current stage and a percentage (from the talk's
-`STATUS.md`, or the agent's to-do list), the elapsed time and what it is doing right now, for
-example which file it is writing and how far it has got.
+The first page is a welcome page: who made Studio, how to use it in five steps, and a live check
+of Claude Code and Codex with **Install** and **Sign in** buttons; once an AI is ready it goes on to
+the overview. When Panda needs a decision (the structure, each section of the plan), a pop-up
+shows everything needed to decide, such as the section's slides as a table, and each answer is
+one click. While Panda works, Studio shows the current stage, the percentage done and the time
+left (from the talk's `STATUS.md`, or from the files in the talk folder, or the agent's to-do
+list), the elapsed time and what it is doing right now.
 
 ## The ChatGPT and Codex package
 

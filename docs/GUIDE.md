@@ -403,9 +403,10 @@ plugin's copy: updates replace it.
 
 ![Where Medskill Panda runs](../assets/platforms.de62236c.png)
 
-**Medskill Panda Studio** is a page in your browser that runs on your own computer. You still
-need Python 3.9+ and Claude Code installed and signed in once (sections 4 and 5), but after that
-you work in the browser.
+**Medskill Panda Studio** is a page in your browser that runs on your own computer. You need
+Python 3.9+; the command below also installs Claude Code when the computer has no AI program yet,
+and Studio's welcome page checks the connection and signs you in with one click (sections 4 and 5
+do the same by hand). After that you work in the browser.
 
 **macOS and Linux, one command (recommended).** Open Terminal, paste this line and press Enter:
 

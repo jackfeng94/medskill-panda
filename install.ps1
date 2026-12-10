@@ -11,7 +11,8 @@
 #
 # Options (environment variables): MEDSKILL_PANDA_DIR, MEDSKILL_PANDA_REF (default main),
 # MEDSKILL_PANDA_NO_START=1 (install only),
-# MEDSKILL_PANDA_NO_PDF=1 (skip PyMuPDF), MEDSKILL_PANDA_ZIP_URL (another archive).
+# MEDSKILL_PANDA_NO_PDF=1 (skip PyMuPDF), MEDSKILL_PANDA_NO_CLAUDE=1 (do not install Claude Code),
+# MEDSKILL_PANDA_ZIP_URL (another archive).
 # Written for Windows PowerShell 5.1 as well as PowerShell 7. Runs inside a function so that an error
 # never closes the window it was pasted into.
 
@@ -131,6 +132,8 @@ function Install-MedskillPanda {
         try {
             $rest = @($py | Select-Object -Skip 1)
             & $py[0] @rest -B (Join-Path (Join-Path $dest 'studio') 'install_pdf.py')
+            # Claude Code with Anthropic's installer when no AI CLI is found (MEDSKILL_PANDA_NO_CLAUDE=1 skips it).
+            & $py[0] @rest -B (Join-Path (Join-Path $dest 'studio') 'install_cli.py')
         } catch { Write-Host 'Could not install PyMuPDF; Studio can install it from the Setup page.' }
         $ErrorActionPreference = $saved
     } else {

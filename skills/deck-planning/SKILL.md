@@ -84,7 +84,9 @@ reading. Instead:
    first section or two (about 2–4 slides) into `plan.md` and show only those: the assertion
    titles, visual, source figure or table, and time. Ask with the options "Approve this
    section", "Change something" and "Approve this and the remaining sections" (in Studio, a
-   `panda-questions` block; elsewhere, numbered questions with a recommended answer).
+   `panda-questions` block whose `context` holds the section's slides as a table, so the
+   pop-up alone is enough to decide; elsewhere, numbered questions with a recommended answer).
+   Show the slides themselves, not a one-line summary or a link to `plan.md`.
 2. Record each approval on the `Approved sections:` line and in `STATUS.md` (`doing 3/6` on the
    Plan row: three of six sections approved). Apply changes before moving on.
 3. Continue with the next section. "Approve this and the remaining sections" lets you write the
