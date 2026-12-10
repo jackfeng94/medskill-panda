@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.2
 
 - **Lệnh cài đặt cài luôn PyMuPDF:** `install.sh` và `install.ps1` gọi `studio/install_pdf.py` để cài
   PyMuPDF vào thư mục người dùng của Python mà Studio dùng (không đụng Python hệ thống; Python của
