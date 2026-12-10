@@ -1,4 +1,5 @@
-"""install.sh: one-command install and update of Medskill Panda Studio (macOS, Linux)."""
+"""install.sh and install.ps1: one-command install and update of Medskill Panda Studio
+(macOS and Linux; Windows, tested with PowerShell 7 wherever it is installed)."""
 from __future__ import annotations
 
 import json
@@ -13,6 +14,7 @@ from pathlib import Path
 from helpers import ROOT
 
 INSTALLER = ROOT / "install.sh"
+PS_INSTALLER = ROOT / "install.ps1"
 
 
 def archive(path: Path, version="9.9.9", extra=None):
@@ -78,6 +80,51 @@ class InstallerTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse((Path(self.tmp.name) / "evil.txt").exists())
         self.assertFalse((self.home / "medskill-panda").exists())
+
+
+@unittest.skipUnless(shutil.which("pwsh"), "needs PowerShell 7 (pwsh)")
+class PowerShellInstallerTest(unittest.TestCase):
+    """The Windows installer runs as `irm ... | iex`: errors are printed, never thrown."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = Path(self.tmp.name) / "home"
+        self.home.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_installer(self, zip_path: Path):
+        env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home), MEDSKILL_PANDA_NO_START="1",
+                   MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri())
+        script = f"Get-Content -Raw -LiteralPath '{PS_INSTALLER}' | Invoke-Expression"
+        r = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", script], env=env, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=120)
+        return r.stdout + r.stderr
+
+    def test_installs_then_updates_in_place(self):
+        z = Path(self.tmp.name) / "a.zip"
+        archive(z, "1.0.0")
+        out = self.run_installer(z)
+        self.assertIn("Installed Medskill Panda 1.0.0", out)
+        dest = self.home / "medskill-panda"
+        (dest / "stale.txt").write_text("old", encoding="utf-8")
+        archive(z, "1.1.0")
+        self.assertIn("Installed Medskill Panda 1.1.0", self.run_installer(z))
+        self.assertFalse((dest / "stale.txt").exists())
+        self.assertTrue((dest / "studio" / "server.py").is_file())
+
+    def test_refuses_foreign_folders_and_unsafe_archives(self):
+        (self.home / "medskill-panda").mkdir()
+        z = Path(self.tmp.name) / "a.zip"
+        archive(z)
+        self.assertIn("not a Medskill Panda folder", self.run_installer(z))
+        (self.home / "medskill-panda").rmdir()
+        bad = Path(self.tmp.name) / "bad.zip"
+        archive(bad, extra={"../evil.txt": "x"})
+        self.assertIn("unsafe path in archive", self.run_installer(bad))
+        self.assertFalse((self.home / "medskill-panda").exists())
+        self.assertFalse((Path(self.tmp.name) / "evil.txt").exists())
 
 
 if __name__ == "__main__":

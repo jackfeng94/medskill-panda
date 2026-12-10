@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.1.0](https://img.shields.io/badge/version-2.1.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 110](https://img.shields.io/badge/unit%20tests-124-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-126-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -138,7 +138,18 @@ It downloads Studio into `~/medskill-panda`, adds **Medskill Panda Studio** to y
 because nothing was downloaded through the browser. Next time open it from Launchpad or Spotlight.
 Run the same line again to update; your projects (`~/Medskill Panda Projects`) are kept.
 
-**By hand (Windows, or without Terminal):**
+**Windows, one command.** Open PowerShell (Start menu → type "PowerShell"), paste this line and
+press Enter:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.ps1 | iex"
+```
+
+It installs into `%USERPROFILE%\medskill-panda`, adds **Medskill Panda Studio** to the Start menu and
+the desktop and starts it; the launcher offers to install Python and Git for Windows if they are
+missing. Run it again to update.
+
+**By hand (without a terminal):**
 
 1. Download this repository: **Code → Download ZIP** on GitHub, then unzip it. Do not run it from
    inside the ZIP.

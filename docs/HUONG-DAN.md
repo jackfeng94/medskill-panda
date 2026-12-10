@@ -414,7 +414,18 @@ Lệnh này tải Studio về `~/medskill-panda`, thêm ứng dụng **Medskill 
 minh", vì không có gì được tải qua trình duyệt. Lần sau mở từ Launchpad hoặc Spotlight. Chạy lại
 đúng dòng đó để cập nhật; các dự án của bạn (`~/Medskill Panda Projects`) được giữ nguyên.
 
-**Làm bằng tay (Windows, hoặc không dùng Terminal):**
+**Windows, một lệnh.** Mở PowerShell (menu Start → gõ "PowerShell"), dán dòng này rồi nhấn
+Enter:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.ps1 | iex"
+```
+
+Lệnh này cài vào `%USERPROFILE%\medskill-panda`, thêm **Medskill Panda Studio** vào menu Start và
+màn hình nền rồi mở luôn; nếu thiếu Python hoặc Git for Windows, launcher sẽ đề nghị cài. Chạy lại
+để cập nhật.
+
+**Làm bằng tay (không dùng Terminal):**
 
 1. Tải thư mục plugin: trên trang GitHub, bấm **Code → Download ZIP** rồi giải nén. Đừng chạy
    ngay bên trong file ZIP.

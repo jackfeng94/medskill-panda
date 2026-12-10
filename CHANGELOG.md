@@ -8,6 +8,10 @@
   hoặc menu ứng dụng (Linux) rồi mở luôn. Không còn cảnh báo "Apple không thể xác minh…", vì tệp
   không tải qua trình duyệt. Chạy lại lệnh để cập nhật; dự án trong `~/Medskill Panda Projects`
   được giữ nguyên.
+- **Windows cũng cài bằng một lệnh.** `install.ps1`: dán
+  `powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.ps1 | iex"`
+  vào PowerShell để cài vào `%USERPROFILE%\medskill-panda`, tạo lối tắt **Medskill Panda Studio** ở
+  menu Start và màn hình nền rồi mở Studio. Chạy lại để cập nhật.
 - **Hướng dẫn mở Studio trên macOS khi bị Gatekeeper chặn.** README, GUIDE, HƯỚNG DẪN và
   `studio/README.md` thêm cách xử lý thông báo "Apple không thể xác minh…" khi bấm đúp
   `Start Medskill Panda.command`: Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Vẫn mở, hoặc
