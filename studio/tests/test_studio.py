@@ -11,7 +11,7 @@ from pathlib import Path
 args=sys.argv[1:]
 def opt(name):return args[args.index(name)+1] if name in args else None
 sid=opt('--resume') or opt('--session-id')
-prompt=sys.stdin.buffer.read().decode('utf-8')  # Studio writes UTF-8; Windows would decode as cp1252
+prompt=sys.stdin.buffer.read().decode('utf-8')
 def emit(x):print(json.dumps(x),flush=True)
 emit({'type':'system','subtype':'init','session_id':sid})
 if 'FAIL_TEST' in prompt:

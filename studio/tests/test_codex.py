@@ -8,7 +8,7 @@ import sys as _s, traceback as _t
 _s.excepthook=lambda *e:(open(_s.argv[0]+'.log','a',encoding='utf-8').write(''.join(_t.format_exception(*e))),_s.__excepthook__(*e))
 import sys,json,uuid
 from pathlib import Path
-a=sys.argv[1:];p=sys.stdin.buffer.read().decode('utf-8')  # Studio writes UTF-8; Windows would decode as cp1252;sid=a[a.index('resume')+1] if 'resume' in a else str(uuid.uuid4())
+a=sys.argv[1:];p=sys.stdin.buffer.read().decode('utf-8');sid=a[a.index('resume')+1] if 'resume' in a else str(uuid.uuid4())
 assert '--sandbox' in a and a[a.index('--sandbox')+1]=='workspace-write'
 assert '--ask-for-approval' in a and a[a.index('--ask-for-approval')+1]=='never'
 assert 'sandbox_workspace_write.network_access=false' in a
