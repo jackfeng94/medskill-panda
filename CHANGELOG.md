@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.2
 
 - **Cấu trúc slide không còn bị khóa vào PICO.** `deck-planning/structures.md` liệt kê các cấu
   trúc: journal club 10 phần (Title page, Why this paper?, Background, Materials and methods,
