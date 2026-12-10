@@ -122,8 +122,8 @@ class InventoryTest(unittest.TestCase):
         import connect
         tools = connect.pdf_tools()
         self.assertEqual(tools["pymupdf"] is not None, HAS["fitz"])
-        self.assertTrue(tools["install"].endswith("-m pip install pymupdf"))
-        self.assertEqual(tools["install"], inv.install_command())
+        self.assertIn("-m pip install", tools["install"])
+        self.assertTrue(tools["install"].endswith(" pymupdf"))
 
     def test_several_sources_are_numbered_in_order(self):
         png(self.dir / "a.png")

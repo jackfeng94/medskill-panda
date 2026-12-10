@@ -414,6 +414,10 @@ Lệnh này tải Studio về `~/medskill-panda`, thêm ứng dụng **Medskill 
 minh", vì không có gì được tải qua trình duyệt. Lần sau mở từ Launchpad hoặc Spotlight. Chạy lại
 đúng dòng đó để cập nhật; các dự án của bạn (`~/Medskill Panda Projects`) được giữ nguyên.
 
+Lệnh cũng cài luôn PyMuPDF để agent cắt hình và bảng từ file PDF của bạn. Khi đã cài, trang
+**Cài đặt & kết nối** hiện nút **Cập nhật** mỗi khi có bản mới: bấm một lần là Studio tự tải về và
+khởi động lại. Nếu máy chưa có PyMuPDF, cùng trang đó có nút **Cài ngay**.
+
 **Windows, một lệnh.** Mở PowerShell (menu Start → gõ "PowerShell"), dán dòng này rồi nhấn
 Enter:
 

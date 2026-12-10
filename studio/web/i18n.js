@@ -5,7 +5,7 @@
 'use strict';
 const EN={
 // PDF tools on the setup page
-'PyMuPDF (cắt hình từ PDF)':'PyMuPDF (crops PDF figures)','Đã cài':'Installed','Chưa cài':'Not installed','chỉ liệt kê được chú thích':'captions only','Sao chép lệnh cài':'Copy install command',
+'PyMuPDF (cắt hình từ PDF)':'PyMuPDF (crops PDF figures)','Đã cài':'Installed','Chưa cài':'Not installed','chỉ liệt kê được chú thích':'captions only','Cài ngay':'Install now','có bản {v}':'{v} available','Cập nhật':'Update','Cập nhật Medskill Panda lên bản mới và khởi động lại Studio? Dự án của bạn được giữ nguyên.':'Update Medskill Panda to the new version and restart Studio? Your projects are kept.','Đang cập nhật…':'Updating…','Không cập nhật được:':'Could not update:','Đã là bản mới nhất.':'Already up to date.','Đã cập nhật lên':'Updated to','Đang khởi động lại Studio…':'Restarting Studio…','Studio chưa khởi động lại. Đóng cửa sổ Studio và mở lại.':'Studio did not restart. Close the Studio window and open it again.','Sao chép lệnh':'Copy command','Đang cài… (1–2 phút)':'Installing… (1–2 min)','Đã cài PyMuPDF':'PyMuPDF installed','Không cài được PyMuPDF:':'Could not install PyMuPDF:','Hãy dùng Sao chép lệnh và chạy trong Terminal.':'Use Copy command and run it in a terminal.',
 // Time left in the run bar
 'còn ~{m}':'~{m} left','bước này còn ~{m}':'this step ~{m} left','phút':'min','giờ':'h',
 // Panda's questions as a form

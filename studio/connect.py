@@ -102,16 +102,16 @@ def _first_line(s):
 
 def pdf_tools():
     """Which PDF libraries the Python running Studio has (PyMuPDF crops source figures; pypdf only
-    lists captions), and the command that installs PyMuPDF into that same Python. Nothing is installed."""
+    lists captions), and the command the "Install now" button runs (see install_pdf.py)."""
     from importlib import metadata
-    out = {}
-    for key, dist in (('pymupdf', 'PyMuPDF'), ('pypdf', 'pypdf')):
-        try:
-            out[key] = metadata.version(dist)
-        except metadata.PackageNotFoundError:
-            out[key] = None
-    exe = sys.executable or 'python'
-    out['install'] = ('"%s"' % exe if ' ' in exe else exe) + ' -m pip install pymupdf'
+    import install_pdf
+    out = {'pymupdf': install_pdf.version()}
+    try:
+        out['pypdf'] = metadata.version('pypdf')
+    except metadata.PackageNotFoundError:
+        out['pypdf'] = None
+    cmd = [sys.executable or 'python', '-m', 'pip', 'install'] + ([] if install_pdf.in_venv() else ['--user']) + ['pymupdf']
+    out['install'] = ' '.join(('"%s"' % a if ' ' in a else a) for a in cmd)
     return out
 
 

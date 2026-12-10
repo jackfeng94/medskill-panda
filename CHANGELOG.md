@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Lệnh cài đặt cài luôn PyMuPDF:** `install.sh` và `install.ps1` gọi `studio/install_pdf.py` để cài
+  PyMuPDF vào thư mục người dùng của Python mà Studio dùng (không đụng Python hệ thống; Python của
+  Homebrew được cài với `--user`). Cài không được thì vẫn tiếp tục; đặt `MEDSKILL_PANDA_NO_PDF=1` để bỏ qua.
+- **Cài PyMuPDF bằng một nút trong Studio:** dòng PyMuPDF ở trang Cài đặt & kết nối có nút **Cài ngay**
+  (chạy cùng script), cạnh nút **Sao chép lệnh**.
+- **Cập nhật ngay trong Studio:** dòng Plugin hiện **Cập nhật** khi GitHub có bản mới hơn. Bấm một lần:
+  Studio tải bản mới (hoặc `git pull --ff-only` nếu là bản clone), chép đè thư mục cài rồi tự khởi động
+  lại cùng địa chỉ, trang đang mở tự tải lại. Dự án được giữ nguyên.
+
 ## 2.1.1
 
 - **Cài Studio bằng một lệnh trên macOS và Linux.** `install.sh`:

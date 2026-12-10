@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 
 from helpers import ROOT
+from unittest import mock
 
 INSTALLER = ROOT / "install.sh"
 PS_INSTALLER = ROOT / "install.ps1"
@@ -21,7 +22,8 @@ def archive(path: Path, version="9.9.9", extra=None):
     top = "medskill-panda-main/"
     files = {".claude-plugin/plugin.json": json.dumps({"name": "medskill-panda", "version": version}),
              "studio/server.py": "print('studio')\n", "start-studio.sh": "#!/bin/sh\necho start\n",
-             "Start Medskill Panda.command": "#!/bin/bash\necho start\n"}
+             "Start Medskill Panda.command": "#!/bin/bash\necho start\n",
+             "studio/install_pdf.py": (ROOT / "studio" / "install_pdf.py").read_text(encoding="utf-8")}
     files.update(extra or {})
     with zipfile.ZipFile(path, "w") as z:
         for name, text in files.items():
@@ -42,7 +44,7 @@ class InstallerTest(unittest.TestCase):
 
     def run_installer(self, zip_path: Path):
         env = dict(os.environ, HOME=str(self.home), MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri(),
-                   MEDSKILL_PANDA_NO_START="1")
+                   MEDSKILL_PANDA_NO_START="1", MEDSKILL_PANDA_NO_PDF="1")
         return subprocess.run(["sh", str(INSTALLER)], env=env, capture_output=True, text=True,
                               encoding="utf-8", errors="replace", timeout=60)
 
@@ -55,6 +57,7 @@ class InstallerTest(unittest.TestCase):
         self.assertTrue((dest / "studio" / "server.py").is_file())
         self.assertTrue(os.access(dest / "Start Medskill Panda.command", os.X_OK))
         self.assertIn("Installed Medskill Panda 1.0.0", r.stdout)
+        self.assertIn("Skipping PyMuPDF", r.stdout)   # the installer hands over to studio/install_pdf.py
         (dest / "stale.txt").write_text("old", encoding="utf-8")
         archive(z, "1.1.0")
         r = self.run_installer(z)
@@ -96,7 +99,7 @@ class PowerShellInstallerTest(unittest.TestCase):
 
     def run_installer(self, zip_path: Path):
         env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home), MEDSKILL_PANDA_NO_START="1",
-                   MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri())
+                   MEDSKILL_PANDA_NO_PDF="1", MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri())
         script = f"Get-Content -Raw -LiteralPath '{PS_INSTALLER}' | Invoke-Expression"
         r = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", script], env=env, capture_output=True,
                            text=True, encoding="utf-8", errors="replace", timeout=120)
@@ -107,6 +110,7 @@ class PowerShellInstallerTest(unittest.TestCase):
         archive(z, "1.0.0")
         out = self.run_installer(z)
         self.assertIn("Installed Medskill Panda 1.0.0", out)
+        self.assertIn("Skipping PyMuPDF", out)
         dest = self.home / "medskill-panda"
         (dest / "stale.txt").write_text("old", encoding="utf-8")
         archive(z, "1.1.0")
@@ -129,3 +133,106 @@ class PowerShellInstallerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstallPdfTest(unittest.TestCase):
+    """studio/install_pdf.py: what install.sh, install.ps1 and Studio's "Install now" button run."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("install_pdf", ROOT / "studio" / "install_pdf.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_nothing_runs_when_pymupdf_is_already_there(self):
+        calls = []
+        with mock.patch.object(self.mod, "version", return_value="1.24.0"):
+            r = self.mod.install(run=lambda cmd, t: calls.append(cmd) or (0, ""))
+        self.assertEqual(calls, [])
+        self.assertTrue(r["ok"] and r["already"])
+
+    def test_externally_managed_python_gets_a_user_install(self):
+        calls = []
+        def run(cmd, timeout):
+            calls.append(cmd)
+            return (1, "error: externally-managed-environment") if len(calls) == 1 else (0, "Successfully installed")
+        versions = iter([None, "1.24.0"])
+        with mock.patch.object(self.mod, "version", side_effect=lambda: next(versions)), \
+                mock.patch.object(self.mod, "in_venv", return_value=False):
+            r = self.mod.install(run=run)
+        self.assertTrue(r["ok"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0][1:4], ["-m", "pip", "install"])
+        self.assertIn("--user", calls[0])
+        self.assertNotIn("--break-system-packages", calls[0])
+        self.assertIn("--user", calls[1])            # still only the user's own folder
+        self.assertIn("--break-system-packages", calls[1])
+        self.assertEqual(calls[1][-1], "pymupdf")
+
+    def test_a_failed_install_reports_the_end_of_the_pip_output(self):
+        with mock.patch.object(self.mod, "version", return_value=None), \
+                mock.patch.object(self.mod, "in_venv", return_value=True):
+            r = self.mod.install(run=lambda cmd, t: (1, "line\nERROR: no network"))
+        self.assertFalse(r["ok"])
+        self.assertNotIn("--user", r["command"])     # a virtual environment installs into itself
+        self.assertTrue(r["log"].endswith("ERROR: no network"))
+
+
+class UpdaterTest(unittest.TestCase):
+    """studio/updater.py: the "Update" button on Studio's Setup page."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("updater", ROOT / "studio" / "updater.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_newer_version_on_github_is_offered(self):
+        answer = lambda v: (lambda url, timeout: json.dumps({"version": v}).encode())
+        self.assertTrue(self.mod.check(self.dir, "2.1.1", fetch=answer("2.1.10"))["available"])
+        self.assertFalse(self.mod.check(self.dir, "2.1.1", fetch=answer("2.1.1"))["available"])
+        def offline(url, timeout):
+            raise OSError("no network")
+        r = self.mod.check(self.dir, "2.1.1", fetch=offline)
+        self.assertFalse(r["available"])
+        self.assertIn("no network", r["error"])
+
+    def test_update_replaces_the_folder_and_keeps_git_and_kept_files(self):
+        root = self.dir / "panda"
+        (root / ".claude-plugin").mkdir(parents=True)
+        (root / ".claude-plugin" / "plugin.json").write_text('{"version": "1.0.0"}', encoding="utf-8")
+        (root / "old" / "gone.txt").parent.mkdir()
+        (root / "old" / "gone.txt").write_text("stale", encoding="utf-8")
+        (root / "keep.bat").write_text("running", encoding="utf-8")
+        z = self.dir / "new.zip"
+        archive(z, "1.1.0", extra={"keep.bat": "new launcher"})
+        kept = self.mod.sync(self.mod._unpack(z, self.dir / "x"), root, keep={"keep.bat"})
+        self.assertIn("1.1.0", (root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertTrue((root / "studio" / "server.py").is_file())
+        self.assertFalse((root / "old").exists())
+        self.assertEqual((root / "keep.bat").read_text(encoding="utf-8"), "running")
+        self.assertEqual(kept, ["keep.bat"])
+        self.assertEqual(list(root.rglob("*.panda-update")), [])
+
+    def test_download_update_end_to_end_and_unsafe_archives_are_refused(self):
+        root = self.dir / "panda"
+        (root / ".claude-plugin").mkdir(parents=True)
+        (root / ".claude-plugin" / "plugin.json").write_text('{"version": "1.0.0"}', encoding="utf-8")
+        z = self.dir / "new.zip"
+        archive(z, "1.2.0")
+        r = self.mod.apply(root, fetch=lambda url, timeout: z.read_bytes())
+        self.assertTrue(r["ok"])
+        self.assertEqual((r["version"], r["method"]), ("1.2.0", "download"))
+        archive(z, "1.3.0", extra={"../evil.txt": "x"})
+        with self.assertRaises(ValueError):
+            self.mod.apply(root, fetch=lambda url, timeout: z.read_bytes())
+        self.assertIn("1.2.0", (root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))

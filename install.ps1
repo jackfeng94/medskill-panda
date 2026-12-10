@@ -10,7 +10,8 @@
 # Run the same command again to update.
 #
 # Options (environment variables): MEDSKILL_PANDA_DIR, MEDSKILL_PANDA_REF (default main),
-# MEDSKILL_PANDA_NO_START=1 (install only), MEDSKILL_PANDA_ZIP_URL (another archive).
+# MEDSKILL_PANDA_NO_START=1 (install only),
+# MEDSKILL_PANDA_NO_PDF=1 (skip PyMuPDF), MEDSKILL_PANDA_ZIP_URL (another archive).
 # Written for Windows PowerShell 5.1 as well as PowerShell 7. Runs inside a function so that an error
 # never closes the window it was pasted into.
 
@@ -34,6 +35,27 @@ function New-PandaIcon($png, $icon) {
     $w.Write([Byte]0); $w.Write([Byte]0); $w.Write([Byte]0); $w.Write([Byte]0)
     $w.Write([UInt16]1); $w.Write([UInt16]32); $w.Write([UInt32]$data.Length); $w.Write([UInt32]22)
     $w.Write($data); $w.Close()
+}
+
+# The same search as "Start Medskill Panda.bat": the py launcher, python on PATH, then the usual
+# install folders. Each candidate must really run Python 3.9+ (the Microsoft Store stub does not).
+function Find-PandaPython {
+    $tries = @(@('py', '-3'), @('python'), @('python3'))
+    $base = if ($env:LOCALAPPDATA) { Join-Path (Join-Path $env:LOCALAPPDATA 'Programs') 'Python' } else { $null }
+    foreach ($root in @($base, $env:ProgramFiles)) {
+        if (-not $root -or -not (Test-Path -LiteralPath $root)) { continue }
+        Get-ChildItem -LiteralPath $root -Directory -Filter 'Python3*' -ErrorAction SilentlyContinue | ForEach-Object {
+            $tries += ,@((Join-Path $_.FullName 'python.exe'))
+        }
+    }
+    foreach ($t in $tries) {
+        try {
+            $rest = @($t | Select-Object -Skip 1)
+            & $t[0] @rest -c 'import sys; sys.exit(sys.version_info < (3, 9))' *> $null
+            if ($LASTEXITCODE -eq 0) { return ,$t }
+        } catch { }
+    }
+    return $null
 }
 
 function Install-MedskillPanda {
@@ -99,6 +121,21 @@ function Install-MedskillPanda {
     $version = ''
     try { $version = (Get-Content -LiteralPath (Join-Path (Join-Path $dest '.claude-plugin') 'plugin.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version } catch { }
     Write-Host "Installed Medskill Panda $version in $dest"
+
+    # PyMuPDF lets the agent crop figures and tables out of source PDFs. Installed for the Python that
+    # Studio uses, in the user's own site-packages. Not fatal: Studio's Setup page can install it later.
+    $py = Find-PandaPython
+    if ($py) {
+        $saved = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $rest = @($py | Select-Object -Skip 1)
+            & $py[0] @rest -B (Join-Path (Join-Path $dest 'studio') 'install_pdf.py')
+        } catch { Write-Host 'Could not install PyMuPDF; Studio can install it from the Setup page.' }
+        $ErrorActionPreference = $saved
+    } else {
+        Write-Host 'Python 3.9+ not found yet: Studio will offer to install it, then PyMuPDF from the Setup page.'
+    }
 
     $launcher = Join-Path $dest 'Start Medskill Panda.bat'
     if ($onWindows) {

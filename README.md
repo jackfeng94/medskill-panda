@@ -17,7 +17,7 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![version 2.1.1](https://img.shields.io/badge/version-2.1.1-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 110](https://img.shields.io/badge/unit%20tests-126-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-132-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **New to the terminal or Claude Code? Start with the [step-by-step guide](docs/GUIDE.md).**
@@ -137,6 +137,10 @@ It downloads Studio into `~/medskill-panda`, adds **Medskill Panda Studio** to y
 (macOS) or applications menu (Linux) and opens it. macOS shows no "Apple could not verify" warning,
 because nothing was downloaded through the browser. Next time open it from Launchpad or Spotlight.
 Run the same line again to update; your projects (`~/Medskill Panda Projects`) are kept.
+
+The command also installs PyMuPDF, which lets the agent crop figures and tables out of your PDFs.
+Once Studio is installed, **Setup** shows **Update** when a newer version is out: one click
+downloads it and restarts Studio. If PyMuPDF is missing, the same page has **Install now**.
 
 **Windows, one command.** Open PowerShell (Start menu → type "PowerShell"), paste this line and
 press Enter:
