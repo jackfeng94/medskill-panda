@@ -104,7 +104,7 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
   `studio/install_pdf.py`, and **Copy command** gives the same pip line.
 - **Helper tools.** The same page lists the programs some skills need (`studio/install_tools.py`):
   Python packages (python-pptx, python-docx, pypdf, openpyxl, requests, markitdown, matplotlib,
-  pillow), Node.js, pptxgenjs, LibreOffice, Pandoc, LaTeX and Git. Each install command is fixed in
+  pillow), Node.js, pptxgenjs, LibreOffice, Pandoc, LaTeX, Tesseract OCR and Git. Each install command is fixed in
   the `TOOLS` table; the page only names the tool (`POST /api/install-tool`). Studio runs it when no
   administrator password is needed: winget on Windows, Homebrew on macOS, `pip --user`, and
   `npm install --prefix ~/Medskill Panda Projects/_studio/tools` for pptxgenjs. Otherwise (apt on

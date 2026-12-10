@@ -1,0 +1,16 @@
+name: image-deidentify
+description: Use before any clinical picture is shown or shared - CT/MRI/X-ray frames,
+  endoscopy or ultrasound captures, screenshots of the hospital information system
+  or PACS, photos of forms - and whenever a deck, poster, case report or manuscript
+  contains such pictures. Reads the text burned into each image with OCR, flags patient
+  names, IDs, record numbers, dates of birth, phone numbers and similar labels, lists
+  the metadata (EXIF, DICOM headers) that carries the same data, covers them with
+  solid boxes and writes clean copies of the images, the .pptx or the .docx, then
+  scans the result again.
+license: MIT
+compatibility: Python 3.8+ with Pillow; Tesseract OCR (Vietnamese and English language
+  data) for reading text in images, installable from Studio's Setup page; pydicom
+  optional for .dcm files.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

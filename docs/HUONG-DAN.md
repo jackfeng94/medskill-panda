@@ -266,6 +266,59 @@ với từng phương án. Nói phương án bạn chọn, hoặc tự mở danh
 `skills/presentation-bamboo/assets/medskill-panda-bamboo.html` trong thư mục plugin. Bố cục chỉ
 là khung trống có nhãn: nội dung vẫn lấy từ tài liệu của bạn và kế hoạch bạn đã duyệt.
 
+### 7.10. Làm lại slide cũ
+
+Có bài giảng năm ngoái, chữ dày đặc, template cũ? Giữ nội dung và để Panda dựng lại:
+
+```text
+/medskill-panda:makeover old.pptx template-benh-vien.pptx
+```
+
+Trong Studio, chọn **Làm lại slide cũ**. Panda liệt kê từng slide (chữ, bảng, biểu đồ, hình, ghi
+chú, con số) và chỗ khó đọc (quá nhiều chữ, chữ nhỏ hơn 18 pt, hình bị kéo méo), rồi đưa ra bảng
+đối chiếu slide cũ với slide mới: giữ, tách, gộp, chuyển thành biểu đồ hay đưa vào ghi chú. Chưa
+dựng gì cho đến khi bạn duyệt bảng này. Dựng xong, một bước kiểm tra so hai file và dừng lại nếu
+còn con số nào của bộ cũ bị mất.
+
+### 7.11. Báo cáo ca lâm sàng
+
+Dán hoặc tải lên tóm tắt bệnh án đã ẩn danh (bệnh sử, khám, cận lâm sàng, hình ảnh, diễn tiến):
+
+```text
+/medskill-panda:case-report tom-tat-benh-an.docx
+```
+
+Trong Studio, chọn **Báo cáo ca lâm sàng**. Panda viết `case/case.json` theo trình tự quen thuộc
+(lý do vào viện, khám, cận lâm sàng theo ngày, hình ảnh, diễn tiến, chẩn đoán phân biệt, chẩn
+đoán, điều trị, bàn luận, bài học), không nhận họ tên, số hồ sơ hay ngày tháng cụ thể (dòng thời
+gian dùng N1, "3 tháng trước vào viện"), hỏi về sự đồng ý của người bệnh, và dựng file PowerPoint
+sửa được, có bảng xét nghiệm và dòng thời gian.
+
+### 7.12. Che thông tin người bệnh trên ảnh
+
+Phim CT, ảnh nội soi và ảnh chụp màn hình HIS thường còn họ tên, mã bệnh nhân hay ngày sinh.
+Trước khi trình chiếu slide hoặc poster:
+
+```text
+/medskill-panda:deidentify deck.pptx
+```
+
+Trong Studio, chọn **Che thông tin trên ảnh**. Panda đọc chữ trên từng ảnh bằng Tesseract OCR (cài
+một lần ở trang Cài đặt), đánh dấu tên, mã số, ngày tháng, số điện thoại, rồi ghi một bản sạch:
+các vùng đó được che bằng ô đen đặc và bỏ hết metadata. Bạn vẫn cần tự xem `review.html`: OCR
+không nhận ra khuôn mặt, hình xăm hay chữ viết tay.
+
+### 7.13. Câu hỏi trắc nghiệm và tài liệu phát tay từ bài giảng
+
+```text
+/medskill-panda:quiz bai-giang.pptx 20
+```
+
+Trong Studio, chọn **Câu hỏi trắc nghiệm từ bài giảng**. Mỗi câu ghi rõ slide nguồn và đoạn chữ
+được hỏi; bước kiểm tra loại câu có đáp án không nằm trong bài giảng và báo các lỗi hay gặp ("tất
+cả đều đúng", đáp án lộ vì dài hơn hẳn, đáp án dồn vào một chữ cái). Bạn nhận đề Word kèm đáp án,
+file Moodle (GIFT) hoặc Aiken để nhập vào hệ thống học tập, và một trang tài liệu phát tay.
+
 ## 8. Kiểm tra một bộ slide có sẵn
 
 Chép file `.pptx` hoặc `.html` vào thư mục làm việc, rồi gõ:
@@ -357,6 +410,46 @@ Plugin đọc sổ bằng chứng của bài báo, chỉ hỏi thêm những gì
 thời lượng, định dạng), rồi nhập mọi nhận định kèm nguồn và câu trích. Con số nào trên slide không
 có trong bài báo sẽ bị báo ngay khi slide được lưu.
 
+### 9.6. Đề cương và cỡ mẫu
+
+```text
+/medskill-panda:protocol
+```
+
+Trong Studio, chọn **Đề cương và cỡ mẫu**. Nếu bạn có mẫu đề cương của trường hoặc hội đồng đạo
+đức, Panda theo đúng mẫu đó. Cỡ mẫu được tính bằng script cho các thiết kế hay dùng (một tỷ lệ hoặc
+một trung bình, hai nhóm, tương quan, giá trị chẩn đoán, sống còn), kèm công thức, nguồn công thức,
+từng tham số và phần hiệu chỉnh mất mẫu, viết sẵn thành đoạn văn cho đề cương. Mỗi giá trị giả
+định (tỷ lệ, độ lệch chuẩn) cần nguồn riêng: một nghiên cứu được trích dẫn, nghiên cứu thử hoặc
+nhận định lâm sàng do bạn nêu. Từ một bảng biến số, bạn còn có từ điển biến, phiếu thu thập số
+liệu bằng Word có ô đánh dấu, và file Excel nhập liệu có danh sách chọn và kiểm tra khoảng giá trị.
+
+### 9.7. Phân tích số liệu
+
+```text
+/medskill-panda:analyze-data data.xlsx
+```
+
+Trong Studio, chọn **Phân tích số liệu**. Panda kiểm tra số liệu trước (giá trị ngoài khoảng, mã
+không có trong từ điển biến, mã phiếu trùng, số liệu thiếu) và dừng lại cho đến khi bạn sửa xong.
+Sau đó Panda lập bảng 1 theo nhóm với phép kiểm phù hợp cho từng dòng (Word và Markdown) và phép
+so sánh chính: nguy cơ tương đối, tỷ số chênh và hiệu số nguy cơ, hoặc hiệu số trung bình, kèm
+khoảng tin cậy 95%. Mọi con số được ghi vào `analysis/values.json` để slide và bài báo dùng chung.
+Những phân tích cần hiệu chỉnh, mô hình sống còn hay đo lặp lại được nêu rõ để bạn làm bằng phần
+mềm thống kê hoặc nhờ người làm thống kê.
+
+### 9.8. Kiểm tra trình bày luận văn
+
+```text
+/medskill-panda:thesis-check luan-van.docx quy-dinh.pdf
+```
+
+Trong Studio, chọn **Kiểm tra trình bày luận văn**. Hãy đưa quy định hiện hành của trường: Panda
+không kiểm tra theo quy định nhớ sẵn. Panda đo file Word (lề, phông và cỡ chữ, giãn dòng, thụt đầu
+dòng, căn lề, số cấp đề mục, tên bảng và hình và việc nhắc đến chúng trong văn bản, số trang, độ
+dài, thứ tự tài liệu tham khảo) rồi ghi `thesis-check/report.html`: cần sửa gì, theo thứ tự bạn
+sẽ sửa trong Word, và những điều cần xem bằng mắt.
+
 ## 10. Làm tiếp vào hôm sau
 
 Mở terminal, vào lại đúng thư mục, chạy `claude`:
@@ -437,7 +530,8 @@ minh", vì không có gì được tải qua trình duyệt. Lần sau mở từ
 Lệnh cũng cài luôn PyMuPDF để agent cắt hình và bảng từ file PDF của bạn. Khi đã cài, trang
 **Cài đặt & kết nối** hiện nút **Cập nhật** mỗi khi có bản mới: bấm một lần là Studio tự tải về và
 khởi động lại. Nếu máy chưa có PyMuPDF, cùng trang đó có nút **Cài ngay**. Trang này cũng liệt kê
-các công cụ bổ trợ mà một số bước cần (Node.js, LibreOffice, Pandoc, LaTeX, Git, thư viện Python),
+các công cụ bổ trợ mà một số bước cần (Node.js, LibreOffice, Pandoc, LaTeX, Tesseract, Git, thư viện
+Python),
 mỗi công cụ còn thiếu có nút **Cài**.
 
 **Windows, một lệnh.** Mở PowerShell (menu Start → gõ "PowerShell"), dán dòng này rồi nhấn

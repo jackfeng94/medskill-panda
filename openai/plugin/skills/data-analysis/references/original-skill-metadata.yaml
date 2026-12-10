@@ -1,0 +1,14 @@
+name: data-analysis
+description: Use when someone has the data of their own clinical study (an Excel,
+  CSV or SPSS file) and needs the analysis for a thesis, a paper or a talk - checking
+  the data for entry errors, the baseline table (Table 1) by group with the right
+  tests, comparisons of outcomes between groups, risk ratios, odds ratios or mean
+  differences with confidence intervals, and a results paragraph. Every number is
+  computed by script and saved to values.json, so the slides and the manuscript use
+  the computed values and nothing is typed by hand.
+license: MIT
+compatibility: Python 3.8+; openpyxl for .xlsx, python-docx for the Word table, pyreadstat
+  for .sav (optional). The tests run in the standard library (no scipy or SPSS needed).
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

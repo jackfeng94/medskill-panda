@@ -1,0 +1,26 @@
+{
+  "title": "Nấm cầu xoang: câu hỏi ôn tập",
+  "language": "vi",
+  "questions": [
+    {"id": "Q1", "slide": 2, "level": "remember", "topic": "lâm sàng",
+     "stem": "Nấm cầu xoang hay gặp nhất ở xoang nào?",
+     "options": ["Xoang hàm", "Xoang trán", "Xoang bướm", "Xoang sàng sau"], "answer": "A",
+     "explanation": "Nấm cầu thường một bên và hay ở xoang hàm.",
+     "source_quote": "thường một bên, hay ở xoang hàm"},
+    {"id": "Q2", "slide": 3, "level": "apply", "topic": "hình ảnh",
+     "stem": "Một phụ nữ 60 tuổi chảy mũi mủ bên phải 6 tháng, không đỡ sau hai đợt kháng sinh. CT thấy mờ xoang hàm phải có nốt tăng tỷ trọng ở trung tâm, thành xoang dày, không mất xương. Chẩn đoán phù hợp nhất là gì?",
+     "options": ["Viêm xoang cấp do vi khuẩn", "Nấm cầu xoang hàm", "U ác tính xoang hàm", "Polyp mũi hai bên"], "answer": "B",
+     "explanation": "Nốt tăng tỷ trọng trung tâm trong khối mờ một bên, không mất xương, gợi ý nấm cầu.",
+     "source_quote": "có nốt tăng tỷ trọng ở trung tâm khối mờ"},
+    {"id": "Q3", "slide": 3, "level": "understand", "topic": "hình ảnh",
+     "stem": "Dấu hiệu nào trên CT gợi ý thể xâm lấn hoặc u, KHÔNG phù hợp với nấm cầu đơn thuần?",
+     "options": ["Thành xoang dày", "Mờ xoang một bên", "Mất xương thành xoang", "Nốt tăng tỷ trọng trung tâm"], "answer": "C",
+     "explanation": "Mất xương hoặc lan ra ngoài xoang gợi ý thể xâm lấn hoặc u.",
+     "source_quote": "Mất xương hoặc lan ra ngoài xoang gợi ý thể xâm lấn hoặc u"},
+    {"id": "Q4", "slide": 4, "level": "apply", "topic": "điều trị",
+     "stem": "Bệnh nhân ở câu 2 được xác định nấm cầu không xâm lấn. Hướng điều trị phù hợp nhất là gì?",
+     "options": ["Thuốc kháng nấm toàn thân 6 tuần", "Kháng sinh thêm một đợt", "Theo dõi, chụp lại CT sau 3 tháng", "Phẫu thuật nội soi lấy hết khối nấm"], "answer": "D",
+     "explanation": "Lấy hết khối nấm qua nội soi; không cần kháng nấm toàn thân khi không xâm lấn.",
+     "source_quote": "Phẫu thuật nội soi mở rộng lỗ thông xoang, lấy hết khối nấm"}
+  ]
+}

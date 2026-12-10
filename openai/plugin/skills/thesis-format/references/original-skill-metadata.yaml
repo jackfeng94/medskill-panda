@@ -1,0 +1,13 @@
+name: thesis-format
+description: Use when a thesis or dissertation in Word (luận văn thạc sĩ, CKI, CKII,
+  BSNT, luận án tiến sĩ, khoá luận) must follow a university's or training institution's
+  formatting regulation - paper size and margins, font and size, line spacing, indents,
+  heading numbering, table and figure captions (numbered by chapter, above or below,
+  cited in the text), page numbers, length, reference order - before it is printed
+  or submitted to the board. Measures what the .docx actually uses, tests each rule
+  quoted from the regulation, and writes a report of what to change.
+license: MIT
+compatibility: Python 3.8+ with python-docx.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

@@ -1,0 +1,10 @@
+name,label,type,unit,values,min,max,required,section,role
+ma_phieu,Mã phiếu nghiên cứu,text,,,,,yes,Hành chính,id
+nhom,Nhóm theo dõi sau mổ,category,,1=Chăm sóc có cấu trúc;2=Chăm sóc thường quy,,,yes,Hành chính,group
+tuoi,Tuổi,integer,năm,,18,85,yes,Đặc điểm chung,covariate
+gioi,Giới,category,,1=Nam;2=Nữ,,,yes,Đặc điểm chung,covariate
+hen,Hen phế quản,yesno,,,,,yes,Đặc điểm chung,covariate
+lund_mackay,Điểm Lund–Mackay trên CT trước mổ,integer,điểm,,0,24,yes,Trước mổ,covariate
+snot22,Điểm SNOT-22 trước mổ,integer,điểm,,0,110,yes,Trước mổ,covariate
+tai_phat,Polyp tái phát trên nội soi trong 12 tháng,yesno,,,,,yes,Kết quả,outcome
+snot22_12t,Điểm SNOT-22 sau 12 tháng,integer,điểm,,0,110,no,Kết quả,outcome

@@ -266,6 +266,59 @@ option suits. Say which one you want, or open the catalogue yourself in a browse
 `skills/presentation-bamboo/assets/medskill-panda-bamboo.html` in the plugin folder. A layout is
 an empty, labelled frame: the content still comes from your sources and your approved plan.
 
+### 7.10. Redo an old deck
+
+Have last year's lecture, crowded and in an old template? Keep the content and let Panda rebuild it:
+
+```text
+/medskill-panda:makeover old.pptx hospital-template.pptx
+```
+
+In Studio, choose **Redo an old deck**. Panda lists every slide (text, tables, charts, pictures,
+notes, numbers) and what makes it hard to read (too many words, text under 18 pt, stretched
+pictures), then shows a map from old slides to new ones: kept, split, merged, turned into a chart
+or moved to the speaker notes. Nothing is built until you approve the map. When the new deck is
+built, a check compares the two files and stops while any number of the old deck is missing.
+
+### 7.11. A clinical case talk
+
+Paste or attach a de-identified case summary (history, examination, results, imaging, course):
+
+```text
+/medskill-panda:case-report case-summary.docx
+```
+
+In Studio, choose **Clinical case report**. Panda writes `case/case.json` in the classic order
+(presentation, examination, results by day, imaging, timeline, differential, diagnosis,
+management, discussion, learning points), refuses names, record numbers and calendar dates
+(the timeline uses N1, "3 months before admission"), asks about consent, and builds an editable
+PowerPoint with a results table and a timeline you can edit.
+
+### 7.12. Cover patient identifiers in images
+
+Scans, endoscopy captures and screenshots of the hospital system often still show the patient's
+name, ID or date of birth. Before a deck or poster is shown:
+
+```text
+/medskill-panda:deidentify deck.pptx
+```
+
+In Studio, choose **Cover identifiers in images**. Panda reads the text in every picture with
+Tesseract OCR (install it once from the Setup page), flags names, IDs, dates and phone numbers,
+and writes a clean copy with those areas covered in solid black and the metadata removed. Look at
+`review.html` yourself: OCR does not see faces, tattoos or handwriting.
+
+### 7.13. Quiz questions and a handout from a lecture
+
+```text
+/medskill-panda:quiz lecture.pptx 20
+```
+
+In Studio, choose **Quiz questions from a lecture**. Every question names its slide and the words
+it tests; a check refuses a question whose answer is not in the lecture and flags the usual
+faults ("all of the above", a giveaway answer, answers bunched on one letter). You get a Word test
+with an answer key, a Moodle (GIFT) or Aiken file for your learning system, and a one-page handout.
+
 ## 8. Check an existing deck
 
 Copy the `.pptx` or `.html` file into your working folder and type:
@@ -359,6 +412,46 @@ The plugin reads the paper's evidence ledger, asks only what a talk adds (event,
 duration, format), and imports every claim with its source and quote. A number on a slide that
 is not in the paper is flagged the moment the slide is saved.
 
+### 9.6. Protocol and sample size
+
+```text
+/medskill-panda:protocol
+```
+
+In Studio, choose **Protocol and sample size**. Panda follows your school's or ethics committee's
+template when you give one. The sample size is computed by script for the common designs (one
+proportion or mean, two groups, correlation, diagnostic accuracy, survival), with the formula, its
+source, every input and the adjustment for loss to follow-up, written as a paragraph for the
+protocol. Each assumed value (a proportion, an SD) needs its own source: a cited study, a pilot or
+your stated judgement. From one table of variables you also get the codebook, a Word case report
+form with tick boxes and an Excel data-entry workbook with drop-down lists and range checks.
+
+### 9.7. Analyse your data
+
+```text
+/medskill-panda:analyze-data data.xlsx
+```
+
+In Studio, choose **Analyse study data**. Panda first checks the data (values out of range, codes
+the codebook does not know, duplicate study codes, missing values) and stops until they are fixed.
+Then it writes Table 1 by group with the right test for each row (Word and Markdown) and the main
+comparison: risk ratio, odds ratio and risk difference, or a mean difference, with 95% confidence
+intervals. Every number goes to `analysis/values.json`, which the slides and the manuscript read.
+Analyses that need adjustment, survival models or repeated measures are named as such, for your
+statistics software or a statistician.
+
+### 9.8. Check thesis formatting
+
+```text
+/medskill-panda:thesis-check thesis.docx regulation.pdf
+```
+
+In Studio, choose **Check thesis formatting**. Give the university's current regulation: Panda
+does not check against rules from memory. It measures the Word file (margins, font and size, line
+spacing, indent, alignment, heading depth, table and figure captions and whether the text cites
+them, page numbers, length, reference order) and writes `thesis-check/report.html`: what to
+change, in the order you would change it in Word, and what to check by eye.
+
 ## 10. Carry on the next day
 
 Open a terminal, go back to the same folder and start `claude`:
@@ -440,8 +533,8 @@ Run the same line again to update; your projects (`~/Medskill Panda Projects`) a
 The command also installs PyMuPDF, which lets the agent crop figures and tables out of your PDFs.
 Once Studio is installed, **Setup** shows **Update** when a newer version is out: one click
 downloads it and restarts Studio. If PyMuPDF is missing, the same page has **Install now**.
-The same page lists the helper tools some steps need (Node.js, LibreOffice, Pandoc, LaTeX, Git,
-Python packages) with an **Install** button for each one that is missing.
+The same page lists the helper tools some steps need (Node.js, LibreOffice, Pandoc, LaTeX, Tesseract,
+Git, Python packages) with an **Install** button for each one that is missing.
 
 **Windows, one command.** Open PowerShell (Start menu → type "PowerShell"), paste this line and
 press Enter:

@@ -12,10 +12,10 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.6.0](https://img.shields.io/badge/version-2.6.0-4a5a6a)](CHANGELOG.md)
-[![skills-38-](https://img.shields.io/badge/skills-38-11607a)](#skills)
+[![version 2.7.0](https://img.shields.io/badge/version-2.7.0-4a5a6a)](CHANGELOG.md)
+[![skills-45-](https://img.shields.io/badge/skills-45-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 151](https://img.shields.io/badge/unit%20tests-151-11607a)](tests/)
+[![unit tests 172](https://img.shields.io/badge/unit%20tests-172-11607a)](tests/)
 
 <img src="assets/studio.12731b0a.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page with bamboo artwork, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the Bamboo page" width="100%">
 
@@ -94,7 +94,8 @@ Open a layout to see each slide, change the style and send it to Panda with one 
   PATH** fixes "claude is not recognized".
 - **Helper tools for the skills.** Some steps need more programs: Node.js and pptxgenjs (Bamboo
   frames, PowerPoint drafts), LibreOffice (PDF and images of the slides for the checks), Pandoc
-  (Markdown and Word), LaTeX (Beamer, LaTeX posters), Git (Claude Code on Windows) and the Python
+  (Markdown and Word), LaTeX (Beamer, LaTeX posters), Tesseract (reads text on clinical images to
+  cover patient identifiers), Git (Claude Code on Windows) and the Python
   packages the skills use. Studio shows which are there and installs a missing one with the
   official installer: winget on Windows, Homebrew on macOS, pip and npm for your own user. Where
   that needs an administrator password (Linux, LaTeX on macOS), it gives the command to copy and
@@ -121,6 +122,11 @@ troubleshooting: [`studio/README.md`](studio/README.md).
 - **Ready to submit?** **Check before submitting** compares the manuscript with the journal's
   author guidelines rule by rule: every rule quoted, every verdict tied to evidence in the
   manuscript, then what to fix first and a revision checklist (HTML and PDF).
+- **The everyday work too.** Redo an old deck without losing a number, cover names and record
+  numbers printed on scans and screenshots, build a case-report talk from a case summary, write
+  the protocol with a cited sample size, case report form and data-entry workbook, analyse the
+  data into Table 1 and effect sizes, check a thesis against the school's formatting rules, and
+  turn a lecture into quiz questions and a handout.
 - **Three formats.** HTML (one offline file with a laser pointer), PowerPoint in your own template
   with editable charts, and LaTeX Beamer.
 - **Local and international.** Vietnamese number format (`0,58`), Ministry of Health guidance and
@@ -146,6 +152,13 @@ troubleshooting: [`studio/README.md`](studio/README.md).
 | Check a Word, LaTeX or Markdown manuscript | `/medskill-panda:audit-manuscript paper.docx` |
 | Check a manuscript against a journal's author guidelines before submitting | `/medskill-panda:submission-check paper.docx guidelines.pdf` |
 | Turn your paper into a talk or poster with the same numbers | `/medskill-panda:paper-to-deck` |
+| Redo an old PowerPoint in the hospital template, keeping every number | `/medskill-panda:makeover old.pptx template.pptx` |
+| Cover patient names and IDs printed on images | `/medskill-panda:deidentify deck.pptx` |
+| Make a case-report talk from a de-identified case summary | `/medskill-panda:case-report case.docx` |
+| Write a protocol: sample size, variables, case report form | `/medskill-panda:protocol` |
+| Analyse study data: data check, Table 1, RR or OR with 95% CI | `/medskill-panda:analyze-data data.xlsx` |
+| Check a thesis against the university's formatting rules | `/medskill-panda:thesis-check thesis.docx regulation.pdf` |
+| Multiple-choice questions and a handout from a lecture | `/medskill-panda:quiz lecture.pptx 20` |
 
 In Studio, type the request in the chat. The `/medskill-panda:…` commands work in Claude Code.
 
@@ -180,6 +193,8 @@ catalogue. See [`openai/mcp/README.md`](openai/mcp/README.md).
 | Group | Skills |
 |-------|--------|
 | Presentations | `medical-deck` · `deck-grilling` · `deck-planning` · `presentation-bamboo` · `evidence-research` · `medical-figures` · `template-matching` · `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` · `slop-audit` · `evidence-audit` · `grill-deck` · `audit-deck` |
+| Everyday practice | `deck-makeover` · `case-presentation` · `teaching-materials` · `image-deidentify` |
+| Research projects and theses | `research-protocol` · `data-analysis` · `thesis-format` |
 | Writing and research | `scientific-writing` · `submission-readiness` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
 | Clinical (research or de-identified data only) | `clinical-reports` · `clinical-decision-support` · `treatment-plans` |
 | Figures and posters | `scientific-schematics` · `infographics` · `generate-image` · `latex-posters` · `pptx-posters` |

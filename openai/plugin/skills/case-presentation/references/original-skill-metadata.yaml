@@ -1,0 +1,14 @@
+name: case-presentation
+description: Use when someone wants slides for a clinical case - a case report at
+  a department meeting (sinh hoạt khoa học, báo cáo ca bệnh), morning report, grand
+  rounds or an interesting-case session - from a summary of the medical record. Turns
+  the de-identified case into a structured case.json (presentation, examination, results
+  by day, imaging, timeline, differential, diagnosis, management, discussion, learning
+  points), checks it for identifiers and calendar dates, and writes an editable PPTX
+  with a results table, an editable timeline and speaker notes on every slide.
+license: MIT
+compatibility: Python 3.8+ (standard library); building the PPTX needs python-pptx
+  (pptx-deck-building); image checks use image-deidentify.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

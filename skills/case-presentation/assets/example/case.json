@@ -1,0 +1,72 @@
+{
+  "language": "vi",
+  "title": "Đau đầu kéo dài, chảy mũi một bên: nấm cầu xoang hàm",
+  "presenter": "Nhóm trình bày",
+  "affiliation": "Khoa Tai Mũi Họng",
+  "event": "Sinh hoạt khoa học",
+  "date": "",
+  "consent": "not-identifiable",
+  "patient": {"age": 58, "sex": "nữ"},
+  "chief_complaint": "chảy mũi mủ bên phải và nặng mặt kéo dài 6 tháng",
+  "history": [
+    "Điều trị kháng sinh hai đợt tại tuyến trước, đỡ ít rồi tái lại",
+    "Không sốt, không nhìn mờ, không sưng mặt",
+    "Mùi hôi trong mũi bên phải, bệnh nhân tự nhận thấy"
+  ],
+  "past_history": ["Đái tháo đường type 2 kiểm soát bằng thuốc uống", "Từng chữa tuỷ răng hàm trên bên phải"],
+  "exam": [
+    "Nội soi: mủ đặc ở khe giữa phải, niêm mạc phù nề",
+    "Không thấy polyp, vách ngăn thẳng",
+    "Khám thần kinh và mắt bình thường"
+  ],
+  "labs": {
+    "days": ["N1", "N5 sau mổ"],
+    "rows": [
+      {"test": "Bạch cầu", "unit": "G/L", "values": ["9,8", "7,6"], "ref": "4–10"},
+      {"test": "CRP", "unit": "mg/L", "values": ["12", "4"], "ref": "< 5"},
+      {"test": "Glucose máu đói", "unit": "mmol/L", "values": ["8,9", "7,1"], "ref": "3,9–6,4"}
+    ],
+    "comment": "Viêm nhẹ, đường máu chưa đạt mục tiêu trước mổ."
+  },
+  "imaging": [
+    {
+      "image": "ct-schematic.png",
+      "alt": "Sơ đồ CT xoang lát cắt ngang: mờ xoang hàm phải, có vùng tăng tỷ trọng ở giữa (hình mô phỏng, không phải ảnh bệnh nhân)",
+      "title": "CT: mờ xoang hàm phải có nốt tăng tỷ trọng",
+      "findings": ["Mờ hoàn toàn xoang hàm phải", "Nốt tăng tỷ trọng ở trung tâm khối mờ", "Thành xoang dày, không mất xương"],
+      "credit": "Hình mô phỏng",
+      "deidentified": true
+    }
+  ],
+  "timeline": [
+    {"day": "6 tháng trước", "event": "Chảy mũi mủ bên phải"},
+    {"day": "3 tháng trước", "event": "Kháng sinh hai đợt, tái lại"},
+    {"day": "N1", "event": "Nội soi và CT xoang", "key": true},
+    {"day": "N3", "event": "Phẫu thuật nội soi mở xoang hàm"},
+    {"day": "N5", "event": "Ra viện"},
+    {"day": "1 tháng sau", "event": "Hết triệu chứng"}
+  ],
+  "differential": ["Viêm xoang hàm do răng", "Viêm xoang do nấm xâm lấn", "U đảo ngược", "Polyp đơn độc xoang hàm"],
+  "diagnosis": ["Nấm cầu xoang hàm phải", "Giải phẫu bệnh: khối sợi nấm, không xâm lấn niêm mạc"],
+  "treatment": [
+    "Phẫu thuật nội soi mở rộng lỗ thông xoang hàm, lấy hết khối nấm",
+    "Bơm rửa xoang, không dùng thuốc kháng nấm toàn thân",
+    "Phối hợp nội tiết điều chỉnh đường máu"
+  ],
+  "outcome": ["Nội soi sau 1 tháng: lỗ thông xoang thông thoáng, niêm mạc lành"],
+  "discussion": [
+    "Nấm cầu gặp nhiều ở phụ nữ lớn tuổi, thường một bên, hay ở xoang hàm",
+    "Nốt tăng tỷ trọng trong khối mờ trên CT gợi ý chẩn đoán",
+    "Điều trị là lấy hết khối nấm qua nội soi; thuốc kháng nấm toàn thân không cần khi không xâm lấn",
+    "Chữa tuỷ răng hàm trên là yếu tố liên quan được nhắc đến"
+  ],
+  "learning_points": [
+    "Viêm xoang một bên kéo dài, không đáp ứng kháng sinh: chụp CT",
+    "Tăng tỷ trọng trung tâm trên CT gợi ý nấm cầu",
+    "Nấm cầu điều trị bằng phẫu thuật nội soi, không cần thuốc kháng nấm toàn thân"
+  ],
+  "references": [
+    "Fokkens WJ, Lund VJ, Hopkins C, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology. 2020;58(Suppl S29):1-464.",
+    "deShazo RD, O'Brien M, Chapin K, et al. Criteria for the diagnosis of sinus mycetoma. J Allergy Clin Immunol. 1997;99(4):475-485."
+  ]
+}

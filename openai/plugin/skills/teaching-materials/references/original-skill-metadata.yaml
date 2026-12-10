@@ -1,0 +1,14 @@
+name: teaching-materials
+description: Use when someone teaches from slides - a lecture for medical students,
+  residents, nurses or a CME session - and wants teaching materials from it - multiple-choice
+  questions (single best answer, clinical vignettes) with answers, explanations and
+  the slide each comes from, a question bank for Moodle or another LMS (GIFT, Aiken),
+  a printable test with an answer key, or a one-to-two-page handout. Every question
+  is tied to words on a slide and checked for the usual item-writing faults before
+  it is exported.
+license: MIT
+compatibility: Python 3.8+; python-docx for Word output; reading .pptx uses python-pptx
+  (evidence-audit's deck_text.py).
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

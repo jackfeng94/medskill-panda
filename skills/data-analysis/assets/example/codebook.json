@@ -1,0 +1,125 @@
+{
+  "language": "vi",
+  "variables": [
+    {
+      "name": "ma_phieu",
+      "label": "Mã phiếu nghiên cứu",
+      "type": "text",
+      "unit": "",
+      "levels": {},
+      "min": null,
+      "max": null,
+      "required": true,
+      "section": "Hành chính",
+      "role": "id"
+    },
+    {
+      "name": "nhom",
+      "label": "Nhóm theo dõi sau mổ",
+      "type": "category",
+      "unit": "",
+      "levels": {
+        "1": "Chăm sóc có cấu trúc",
+        "2": "Chăm sóc thường quy"
+      },
+      "min": null,
+      "max": null,
+      "required": true,
+      "section": "Hành chính",
+      "role": "group"
+    },
+    {
+      "name": "tuoi",
+      "label": "Tuổi",
+      "type": "integer",
+      "unit": "năm",
+      "levels": {},
+      "min": 18,
+      "max": 85,
+      "required": true,
+      "section": "Đặc điểm chung",
+      "role": "covariate"
+    },
+    {
+      "name": "gioi",
+      "label": "Giới",
+      "type": "category",
+      "unit": "",
+      "levels": {
+        "1": "Nam",
+        "2": "Nữ"
+      },
+      "min": null,
+      "max": null,
+      "required": true,
+      "section": "Đặc điểm chung",
+      "role": "covariate"
+    },
+    {
+      "name": "hen",
+      "label": "Hen phế quản",
+      "type": "yesno",
+      "unit": "",
+      "levels": {
+        "1": "Có",
+        "0": "Không"
+      },
+      "min": null,
+      "max": null,
+      "required": true,
+      "section": "Đặc điểm chung",
+      "role": "covariate"
+    },
+    {
+      "name": "lund_mackay",
+      "label": "Điểm Lund–Mackay trên CT trước mổ",
+      "type": "integer",
+      "unit": "điểm",
+      "levels": {},
+      "min": 0,
+      "max": 24,
+      "required": true,
+      "section": "Trước mổ",
+      "role": "covariate"
+    },
+    {
+      "name": "snot22",
+      "label": "Điểm SNOT-22 trước mổ",
+      "type": "integer",
+      "unit": "điểm",
+      "levels": {},
+      "min": 0,
+      "max": 110,
+      "required": true,
+      "section": "Trước mổ",
+      "role": "covariate"
+    },
+    {
+      "name": "tai_phat",
+      "label": "Polyp tái phát trên nội soi trong 12 tháng",
+      "type": "yesno",
+      "unit": "",
+      "levels": {
+        "1": "Có",
+        "0": "Không"
+      },
+      "min": null,
+      "max": null,
+      "required": true,
+      "section": "Kết quả",
+      "role": "outcome"
+    },
+    {
+      "name": "snot22_12t",
+      "label": "Điểm SNOT-22 sau 12 tháng",
+      "type": "integer",
+      "unit": "điểm",
+      "levels": {},
+      "min": 0,
+      "max": 110,
+      "required": false,
+      "section": "Kết quả",
+      "role": "outcome"
+    }
+  ]
+}
