@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as td:
     time.sleep(.1)
    raise AssertionError('Timed out')
   pid=call('/api/projects',{'name':'[TEST] Codex project'})['id'];assert call('/api/status')['codex']
-  d={'pid':pid,'provider':'codex','prompt':'Test','consent':True,'skill':'medical-deck','scenario':'S002'}
+  d={'pid':pid,'provider':'codex','prompt':'Test','skill':'medical-deck','scenario':'S002'}
   r=wait(call('/api/run',d)['id']);assert r['status']=='completed',r;sid=r['session'];p=call('/api/project/'+pid);assert p['provider']=='codex' and p['session']==sid and p['files'][0]['path']=='outputs/codex-test.txt'
   assert wait(call('/api/run',{**d,'prompt':'Continue'})['id'])['session']==sid
   try:call('/api/run',{**d,'provider':'claude'});raise AssertionError('Mixed providers accepted')

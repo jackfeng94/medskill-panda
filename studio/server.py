@@ -299,7 +299,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self.respond(201,{'path':'sources/'+dest.name,'size':len(raw)})
             if path=='/api/run':
                 pid=d.get('pid');_,project=get_project(pid)
-                if d.get('consent') is not True:raise ValueError('Confirm authorized/de-identified sources and processing by the selected provider before running.')
                 provider=d.get('provider','claude')
                 if provider not in ('claude','codex','local'):raise ValueError('Unknown provider')
                 local=None

@@ -122,7 +122,7 @@ về mà không cài: `claude --plugin-dir ./medskill-panda`.
 ### 2. Medskill Panda Studio (trên trình duyệt, không cần gõ lệnh)
 
 Cần Python 3.9+ và Claude Code đã cài, đã đăng nhập một lần (bước 1 và 2 ở trên). Nếu dùng Codex:
-cài Codex CLI và đăng nhập bằng `codex login`.
+cài Codex CLI và đăng nhập ([cách cài Codex](#cài-openai-codex)).
 
 1. Tải repo này: trên GitHub bấm **Code → Download ZIP**, rồi giải nén. Đừng chạy ngay bên trong
    file ZIP.
@@ -139,7 +139,7 @@ cài Codex CLI và đăng nhập bằng `codex login`.
    Trình duyệt mở trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
 3. Bấm **Dự án mới**.
 4. Thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh), chọn workflow, ngôn ngữ
-   và định dạng ở cột phải, đánh dấu ô đồng ý xử lý dữ liệu, gõ yêu cầu rồi bấm **Gửi cho Agent**.
+   và định dạng ở cột phải, gõ yêu cầu rồi bấm **Gửi cho Agent**.
 5. Trả lời Panda trong khung chat. Khi cần chạy công cụ, một hộp hiện đúng yêu cầu đó: bấm **Cho
    phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là duyệt nội dung.
 6. Kết quả hiện trong mục **File dự án** và trong thư mục `~/Medskill Panda Projects/`.
@@ -180,6 +180,47 @@ của Claude. Studio chỉ kết nối tới server trên chính máy này (`127
 ### 3. ChatGPT và Codex
 
 Cần Codex CLI hoặc ứng dụng ChatGPT trên máy tính có hỗ trợ plugin.
+
+#### Cài OpenAI Codex
+
+Codex có sẵn trong các gói ChatGPT Plus, Pro, Business, Edu và Enterprise, hoặc dùng được với
+khoá API của OpenAI. Chỉ cần cài Codex CLI một lần; Studio và các bước dưới đây đều dùng nó.
+
+1. Cài đặt. macOS hoặc Linux:
+
+   ```bash
+   curl -fsSL https://chatgpt.com/codex/install.sh | sh
+   ```
+
+   Windows (PowerShell):
+
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+   ```
+
+   Hoặc bằng Homebrew (macOS) hay npm (cần Node.js):
+
+   ```bash
+   brew install --cask codex
+   ```
+
+   ```bash
+   npm install -g @openai/codex
+   ```
+
+2. Mở một cửa sổ terminal mới và chạy lệnh dưới. Lần đầu, chọn **Sign in with ChatGPT** (hoặc
+   dùng khoá API):
+
+   ```bash
+   codex
+   ```
+
+3. **Kiểm tra:** `codex --version` in ra số phiên bản. Trong Studio, nút **Kết nối** báo Codex đã
+   đăng nhập. Nếu Windows báo không nhận ra `codex`, hãy mở terminal mới hoặc bấm **Thêm vào PATH**
+   ở trang Cài đặt của Studio. Nếu bộ cài Windows gặp lỗi, hướng dẫn của OpenAI cũng hỗ trợ chạy
+   Codex trong WSL2.
+
+#### Thêm gói Medskill Panda
 
 1. Tải repo này về máy (Download ZIP hoặc `git clone`).
 2. Trong thư mục đó, thêm repo làm marketplace plugin, nếu phiên bản Codex của bạn có lệnh này:

@@ -53,7 +53,7 @@ def main():
             proj=call('/api/projects',{'name':'[TEST] project'});pid=proj['id']
             call('/api/upload',{'pid':pid,'name':'sample.txt','data':base64.b64encode(b'example source').decode()})
             assert call('/api/project/'+pid)['files'][0]['source']
-            def run(prompt):return call('/api/run',{'pid':pid,'prompt':prompt,'skill':'medical-deck','language':'English','format':'PPTX','scenario':'S002','theme':'academic','consent':True})['id']
+            def run(prompt):return call('/api/run',{'pid':pid,'prompt':prompt,'skill':'medical-deck','language':'English','format':'PPTX','scenario':'S002','theme':'academic'})['id']
             rid=run('TEST first run');pending=wait(rid,lambda d:d['pending'])['pending'][0]
             call('/api/decision',{'run':rid,'id':pending['id'],'decision':'allow'});r=wait(rid,lambda d:d['status']!='running');assert r['status']=='completed',r
             time.sleep(.2);d=call('/api/project/'+pid);assert d['session'] and any(f['path']=='outputs/test.txt' for f in d['files']);session=d['session']
