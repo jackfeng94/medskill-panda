@@ -19,8 +19,13 @@ Path('outputs/codex-test.txt').write_text('[TEST] synthetic file')
 emit({'type':'item.completed','item':{'type':'agent_message','text':'[TEST] Codex response '+sid}})
 emit({'type':'turn.completed'})
 '''
+def windows_wrapper(script):
+    """Windows cannot run a script with a #! line: wrap it in a .cmd that starts it with this Python."""
+    if os.name!='nt':return script
+    cmd=script.with_suffix('.cmd');cmd.write_text('@"%s" "%s" %%*\r\n'%(sys.executable,script),encoding='utf-8');return cmd
+
 with tempfile.TemporaryDirectory() as td:
- tmp=Path(td);mock=tmp/'mock-codex';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755)
+ tmp=Path(td);mock=tmp/'mock-codex';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755);mock=windows_wrapper(mock)
  server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CODEX_BIN':str(mock)}, encoding="utf-8", errors="replace")
  try:
   assert 'Studio' in server.stdout.readline();origin=server.stdout.readline().strip();token=re.search(r'name="panda-token" content="([^"]+)"',urllib.request.urlopen(origin).read().decode())[1]

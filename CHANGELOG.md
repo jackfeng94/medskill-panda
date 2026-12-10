@@ -13,7 +13,8 @@
 - **Một trang Bamboo:** Studio bỏ nút "Mở Bamboo đầy đủ"; địa chỉ cũ `/bamboo` mở trang Bamboo của Studio.
   Danh mục offline trong skill `presentation-bamboo` vẫn giữ cho người dùng Claude Code.
 - **CI chạy thêm trên Windows:** bộ kiểm thử chạy cả trên `windows-latest`, gồm các bài cho lệnh cài
-  PowerShell (`install.ps1`) trước đây luôn bị bỏ qua.
+  PowerShell (`install.ps1`) trước đây luôn bị bỏ qua. Lần chạy đầu tìm ra: `openai/tools/build_plugin.py`
+  ghi xuống dòng kiểu Windows (CRLF) nên bản dựng trên Windows khác bản đã commit; nay luôn ghi LF.
 
 ## 2.3.2
 

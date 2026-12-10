@@ -29,9 +29,14 @@ if a=='allow':Path('outputs/test.txt').write_text('[TEST] synthetic output, not 
 emit({'type':'result','subtype':'success','result':'[TEST] decision: '+a,'session_id':sid})
 '''
 
+def windows_wrapper(script):
+    """Windows cannot run a script with a #! line: wrap it in a .cmd that starts it with this Python."""
+    if os.name!='nt':return script
+    cmd=script.with_suffix('.cmd');cmd.write_text('@"%s" "%s" %%*\r\n'%(sys.executable,script),encoding='utf-8');return cmd
+
 def main():
     with tempfile.TemporaryDirectory() as td:
-        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755)
+        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755);mock=windows_wrapper(mock)
         env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CLAUDE_BIN':str(mock)}
         server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env, encoding="utf-8", errors="replace")
         try:
