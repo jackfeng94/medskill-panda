@@ -19,7 +19,10 @@ if 'FAIL_TEST' in prompt:
 if 'RESUME_TEST' in prompt:
  emit({'type':'assistant','message':{'content':[{'type':'text','text':'[TEST] resumed: '+sid}]}})
  emit({'type':'result','subtype':'success','result':'[TEST] resumed: '+sid,'session_id':sid});sys.exit(0)
-config=json.loads(opt('--mcp-config'))['mcpServers']['panda_permission']
+raw=opt('--mcp-config')   # inline JSON, or a file when Studio starts a .cmd (Windows npm install)
+config=json.loads(raw if raw.lstrip().startswith('{') else open(raw,encoding='utf-8').read())['mcpServers']['panda_permission']
+system=opt('--append-system-prompt') or open(opt('--append-system-prompt-file'),encoding='utf-8').read()
+assert 'panda-questions' in system and '\n' in system
 p=subprocess.Popen([config['command'],*config['args']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env={**os.environ,**config['env']})
 def rpc(i,method,params):
  p.stdin.write(json.dumps({'jsonrpc':'2.0','id':i,'method':method,'params':params})+'\n');p.stdin.flush();return json.loads(p.stdout.readline())

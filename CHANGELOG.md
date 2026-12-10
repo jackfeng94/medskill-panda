@@ -15,6 +15,10 @@
 - **CI chạy thêm trên Windows:** bộ kiểm thử chạy cả trên `windows-latest`, gồm các bài cho lệnh cài
   PowerShell (`install.ps1`) trước đây luôn bị bỏ qua. Lần chạy đầu tìm ra: `openai/tools/build_plugin.py`
   ghi xuống dòng kiểu Windows (CRLF) nên bản dựng trên Windows khác bản đã commit; nay luôn ghi LF.
+- **Sửa lỗi Studio trên Windows khi Claude Code cài bằng npm (`claude.cmd`):** cmd.exe cắt tham số ở dấu
+  xuống dòng, nên lời nhắc hệ thống của Panda và mọi tùy chọn sau nó (mã phiên, giới hạn lượt, model) bị
+  mất. Với `claude.cmd`, Studio giờ truyền lời nhắc và cấu hình quyền qua file tạm riêng của người dùng
+  (`--append-system-prompt-file`, `--mcp-config <file>`), xóa khi phiên chạy xong. Lỗi do CI Windows phát hiện.
 
 ## 2.3.2
 
