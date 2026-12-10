@@ -15,7 +15,12 @@ Inputs:
 - Brief: `{{talk}}/brief.md` (language, presenter, event, duration)
 - Approved plan: `{{talk}}/plan.md`
 - Claims: `{{talk}}/evidence/claims.json`; references: `{{talk}}/evidence/references.json`
-- Figures: `{{talk}}/figures/` and `manifest.json`
+- Figures: `{{talk}}/figures/` and `manifest.json`; the source paper's own figures and tables in
+  `{{talk}}/figures/source/` (`inventory.md`). A slide whose plan row names `F2` or `T1` shows that
+  figure or table and carries `"from_source": "F2"`; table rows come from `T1.json`.
+- Every slide carries `"section"` (the plan's section number). Build exactly the slides each
+  approved section lists, then run `check_spec.py` with the structure's recipe: it fails when a
+  section has more or fewer slides than the plan, or a named source figure is missing.
 - Theme: `{{talk}}/theme/theme.json` ({{or "none"}})
 - Audit findings to fix this round: {{paths to audit reports, or "none, first build"}}
 

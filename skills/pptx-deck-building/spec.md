@@ -45,7 +45,7 @@ in inches, to move the placeholder where the template's own slides put it; `scan
 | `title`, `closing` | `title`, `subtitle` (for a journal club: the paper's citation), `presenter`, `affiliation`, `event`, `date` |
 | `agenda` | `title`, `items`: strings or `{"text", "minutes"}`; optional `current` (1-based) to mark where the talk is |
 | `section` | `title`, `subtitle`; optional `parts` (the agenda's items) and `current`. Without a template: a full slide in the primary colour |
-| `pico` | `title` (the question as a sentence), `rows`: `[{"label", "text"}]` (Population, Intervention, Comparator, Outcome, Design…), `label_in` |
+| `pico` | `title` (the question as a sentence), `rows`: `[{"label", "text"}]` in the framework that fits the design (PICO, PECO, PIRD, PFO, PCC… see `deck-planning/structures.md`), `label_in` |
 | `bullets` | `title`, `bullets`: strings or `{"text", "level", "bold", "color"}` |
 | `figure` | `title`, `image` (PNG/JPG), `alt`, `credit`; optional `labels` (`[{"text", "at": [x, y], "side"}]`, as in `label_figure.py`), `margin`, `label_pt` |
 | `figure-text` | `title`, `image`, `alt`, `credit`, `bullets`, `split` (0–1, image share), `takeaway` (one sentence under a rule, in the accent colour) |
@@ -61,7 +61,14 @@ Layouts for the new kinds: `"layouts": {"section": "Section Header", "key-messag
 the template's own layouts; their title placeholder takes the text, styled by `styles.section` and
 `styles.key_message`. Section and key-message slides carry no footer.
 
-Every slide can carry `notes` (speaker notes) and `cite` (overrides the deck footer).
+Every slide can carry `notes` (speaker notes) and `cite` (overrides the deck footer), and three
+fields the builder ignores but `check_spec.py` reads:
+
+- `section`: the plan section the slide belongs to, by number or name (`2` or `"Why this paper?"`);
+- `role`: what the slide does in the structure (`why`, `background`, `question`, `methods`,
+  `results`, `results-summary`, `discussion`, `limitations`, `conclusion`, `critique`, `change`);
+- `from_source`: the source figure or table it shows, by its ID in `figures/source/inventory.json`
+  (`"F2"`, `"T1"`).
 
 ### Diagram coordinates
 
@@ -88,12 +95,15 @@ Example trial schema:
 ## Check the spec before building
 
 ```bash
-python scripts/check_spec.py build/deck.json --recipe journal-club
+python scripts/check_spec.py build/deck.json --recipe jc-classic
 ```
 
 Reports unknown types, missing fields, slides without notes, data slides without a source, and
-components the talk type needs but the deck lacks (`journal-club`, `journal-club-report`,
-`conference`, `lecture`). Exit 1 on any of them.
+components the chosen structure needs but the deck lacks (`jc-classic`, `journal-club`,
+`journal-club-report`, `conference`, `research`, `evidence-synthesis`, `basic-science`,
+`guideline`, `case`, `lecture`). When `plan.md` is split into sections, it also checks that each
+section has the slides the user approved and that every source figure or table the plan names is
+on a slide. Exit 1 on any of them.
 
 ## Figures for PPTX
 

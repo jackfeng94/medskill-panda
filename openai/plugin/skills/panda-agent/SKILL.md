@@ -21,8 +21,12 @@ Where to start:
   stages are not optional: `deck-grilling` interview, confirmed brief, approved `plan.md`, evidence
   in `evidence/claims.json`, figures, build, then `slop-audit` and `evidence-audit`. To check a
   finished deck only, use `audit-deck`. Slide text follows `slop-audit` → `wording.md`: short
-  lines, numbers, no stock phrases. Choose the Bamboo layouts (S001–S188) and one style
-  during planning, with `presentation-bamboo`, and record them in `plan.md`.
+  lines, numbers, no stock phrases. Before planning, list the source's figures and tables
+  (`medical-figures/scripts/source_inventory.py`) and choose the deck's structure with
+  `deck-planning/structures.md` from what the user asked, the talk type and the paper's design
+  (most journal clubs: the classic 10 parts, not a PICO-first outline). Plan and approve one
+  section at a time. Choose the Bamboo layouts (S001–S188) and one style per slide within that
+  structure, with `presentation-bamboo`, and record them in `plan.md`.
 - **Layouts only** (browse Bamboo, or an empty labelled wireframe): `presentation-bamboo`. No
   interview is needed and no research file is written. A wireframe is never a finished deck.
 - **Papers, theses, protocols:** `scientific-writing`, with `literature-review`, `research-lookup`,

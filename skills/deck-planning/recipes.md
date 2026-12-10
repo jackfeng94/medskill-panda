@@ -1,10 +1,30 @@
 # Storyline recipes
 
-Adapt to the time budget. Brackets mark slides to drop first when time is short.
+Timing and slide-by-slide storylines for the structures in `structures.md` (choose the structure
+there first; it explains how). Adapt to the time budget. Brackets mark slides to drop first when
+time is short.
 
-## Journal club: critique (10–15 min)
+## Journal club: classic 10 parts (`jc-classic`, 12–20 min)
+1. Title page: paper (title, authors, journal, year, impact factor if asked), presenter, supervisor
+2. Why this paper? The reason for choosing it
+3. Background: what was known, rationale, hypothesis and aims (1–2 slides)
+4. Materials and methods: design, participants, intervention or exposure, outcomes, statistics (2–3)
+5. Results: the paper's own figures and tables, one main result per slide (2–4)
+6. Summary of results: the main numbers on one slide
+7. Discussion: interpretation and significance of the main results
+8. Strengths and limitations of the study
+9. Conclusion: the take-home message in one sentence
+10. Critique: what the presenter thinks
+
+PowerPoint types: 1 `title`, 2 `bullets`/`big-number` (`role: why`), 3 `bullets`/`figure-text`
+(`role: background`; a framework `pico` slide only if it fits the design), 4 `diagram`/`table`,
+5 `figure`/`figure-text`/`table` with `from_source`, 6 `big-number`/`table` (`role:
+results-summary`), 7 `two-column` (`role: discussion`), 8 `two-column`, 9 `key-message`,
+10 `bullets` (`role: critique`), then `references`. `check_spec.py --recipe jc-classic`.
+
+## Journal club: appraisal (`jc-appraisal`, 10–15 min)
 1. Title (paper, journal, date, presenter)
-2. Clinical question in PICO form, and why it matters now
+2. Clinical question in the framework that fits the design (PICO, PECO, PIRD…), and why it matters now
 3. What was known before (prior trials, current standard), one visual
 4. Trial design: schema (population → randomisation → arms → endpoints)
 5. Patient flow (CONSORT): who was screened, excluded, analysed

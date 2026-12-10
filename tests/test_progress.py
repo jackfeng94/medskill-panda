@@ -61,7 +61,29 @@ class ProgressTest(unittest.TestCase):
             snap = progress.Tracker(d).snapshot(d)
             self.assertEqual([s["state"] for s in snap["stages"]], ["done"] * 3 + ["doing", "todo", "todo"])
             self.assertEqual(snap["stage"]["name"], "Figures")
-            self.assertEqual(snap["percent"], round(100 * 3.5 / 6))
+            weights = [progress.typical(n) for n in ("Brief", "Plan", "Evidence", "Figures", "Build", "Audit")]
+            self.assertEqual(snap["percent"], round(100 * (sum(weights[:3]) + 0.3 * weights[3]) / sum(weights)))
+            self.assertEqual(snap["stage_eta"], int(0.7 * progress.typical("Figures")))
+            self.assertEqual(snap["eta"], snap["stage_eta"] + progress.typical("Build") + progress.typical("Audit"))
+
+    def test_stage_count_gives_its_percent_and_pace(self):
+        with tempfile.TemporaryDirectory() as d:
+            talk = Path(d) / "crs-talk"
+            talk.mkdir()
+            (talk / "brief.md").write_text("brief", encoding="utf-8")
+            (talk / "STATUS.md").write_text(STATUS.replace("| Figures | doing |", "| Figures | doing 2/8 |"),
+                                            encoding="utf-8")
+            t = progress.Tracker(d)
+            t.snapshot(d)
+            t.stage_start["Figures"] = time.time() - 120  # two of eight figures took two minutes
+            snap = t.snapshot(d)
+            self.assertEqual((snap["stage"]["count"], snap["stage"]["total"], snap["stage"]["percent"]), (2, 8, 25))
+            self.assertAlmostEqual(snap["stage_eta"], 360, delta=3)
+            (talk / "STATUS.md").write_text(STATUS.replace("| Figures | doing |", "| Figures | doing 3/6 sections, chờ bạn duyệt |"),
+                                            encoding="utf-8")
+            waiting = t.snapshot(d)
+            self.assertEqual(waiting["stage"]["state"], "blocked")
+            self.assertIsNone(waiting["eta"])
 
     def test_todo_list_gives_percent_when_there_is_no_talk_folder(self):
         with tempfile.TemporaryDirectory() as d:

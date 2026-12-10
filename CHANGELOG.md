@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+- **Cấu trúc slide không còn bị khóa vào PICO.** `deck-planning/structures.md` liệt kê các cấu
+  trúc: journal club 10 phần (Title page, Why this paper?, Background, Materials and methods,
+  Results, Summary of results, Discussion, Strengths and limitations, Conclusion, Critique), journal
+  club thẩm định, journal club ngắn, IMRaD cho hội nghị, tổng quan hệ thống/phân tích gộp, nghiên
+  cứu chẩn đoán, nghiên cứu cơ bản (kể theo từng hình), bài giảng, cập nhật guideline, ca lâm sàng
+  và M&M. Panda chọn cấu trúc theo yêu cầu của người dùng, thể loại bài nói và thiết kế nghiên cứu
+  của bài báo, rồi hỏi lại bằng 2–3 lựa chọn. Khung câu hỏi theo thiết kế (PICO cho can thiệp, PECO
+  cho phơi nhiễm, PIRD cho chẩn đoán…), không mặc định PICO. `check_spec.py` có recipe mới
+  (`jc-classic`, `research`, `evidence-synthesis`, `basic-science`, `guideline`, `case`) và nhận các
+  trường `section`, `role`, `from_source` trên slide.
+- **Đưa hình và bảng của bài báo nguồn vào slide.** `medical-figures/scripts/source_inventory.py`
+  quét PDF, DOCX, PPTX và ảnh nguồn: liệt kê từng hình và bảng kèm trang, chú thích, ảnh cắt sẵn
+  (`F2.png`, `T1.png`) và dữ liệu bảng (`T1.json`, dùng thẳng cho slide `table`). Plan ghi ID ở cột
+  Source; slide kết quả hiện hình hoặc bảng gốc có dòng trích nguồn thay vì kể lại bằng gạch đầu
+  dòng. `check_spec.py` báo lỗi khi plan chọn một hình mà slide không có, và nhắc khi bộ slide
+  không dùng hình nào của bài báo.
+- **Plan chia theo section, duyệt từng section.** `plan.md` viết theo tiêu đề
+  `## Section N · Tên · k slides`. Panda hỏi cấu trúc và danh sách section trước, rồi trình 2–4 slide
+  mỗi lần với các lựa chọn "Duyệt section này", "Sửa" và "Duyệt section này và các section còn
+  lại" (hiện thành cửa sổ trong Studio). Sau khi dựng, `check_spec.py` đối chiếu số slide của từng
+  section với plan đã duyệt, để con số ghi trong plan được áp dụng thật.
+- **Studio: phần trăm và thời gian còn lại.** Thanh tiến độ tính phần trăm theo độ dài thường gặp
+  của từng bước, đọc tiến độ trong bước (`doing 14/22` trong `STATUS.md`), và hiện "bước này còn
+  ~4 phút" cùng "còn ~25 phút" cho cả lượt chạy. Không hiện ước tính khi Panda đang chờ bạn.
+
 - **Studio: Panda hỏi bằng cửa sổ, không bắt gõ trả lời.** Khi cần bạn quyết định (chốt brief, duyệt
   plan, chọn giữa các phương án), Panda kèm các câu hỏi dạng có cấu trúc và Studio mở một cửa sổ khi
   lượt chạy xong: mỗi câu có lựa chọn sẵn (đánh dấu "Đề xuất"), ô "Khác…" để ghi ý riêng, nút "Đồng ý
