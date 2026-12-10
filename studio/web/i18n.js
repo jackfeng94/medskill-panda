@@ -4,6 +4,7 @@
 // The choice is kept in localStorage. Nothing here changes the language of slides or papers.
 'use strict';
 const EN={
+'Có gì mới':'What\'s new','Xem bản phát hành trên GitHub ↗':'See the release on GitHub ↗',
 // Bamboo library
 'Bấm một bố cục để xem từng slide, đổi style và dùng ngay trong Agent.':'Click a layout to see every slide, try a style and use it in the Agent.','Style xem trước':'Preview style','Style gợi ý của từng bố cục':'Suggested style of each layout','Tiêu đề có đường kẻ màu nhấn':'Title with an accent rule','Thanh màu cạnh tiêu đề':'Accent bar beside the title','Tối giản, tiêu đề lớn':'Minimal, large title','Dùng style này trong Agent →':'Use this style in the Agent →','Xem bố cục với style này':'Browse layouts in this style','Bảng màu':'Palette','Nền':'Background','Chữ':'Text','Nhấn':'Accent','Chữ phụ':'Secondary text','Khung':'Frame','Viền':'Border','Cách dùng':'How to use','Ví dụ':'Examples','Dùng trong Agent →':'Use in the Agent →','Sao chép ID':'Copy ID','Số phần':'Sections','Khổ in':'Print sizes','Style gợi ý':'Suggested style','Số slide':'Slides','Biến thể':'Variants','Nội dung cần có':'What it should contain','Xem với style':'Preview with style','Ngang':'Landscape','Dọc':'Portrait','Bố cục poster':'Poster layout','Từng slide':'Slide by slide','gợi ý':'suggested',
 // PDF tools on the setup page
@@ -102,7 +103,7 @@ const EN={
 'Kết quả':'Results','Xem tất cả':'See all','Hoạt động':'Activity','Xóa hiển thị':'Clear','Chưa có hoạt động.':'No activity yet.',
 // bamboo, skills, files
 '188 slide · 24 poster · 7 style khoa học. Chọn ID để dùng trong Agent.':'188 slides · 24 posters · 7 styles. Pick an ID to use with the Agent.',
-'Mở Bamboo đầy đủ ↗':'Open full Bamboo ↗','Tìm RCT, RNA-seq, Western blot, ALI...':'Search RCT, RNA-seq, Western blot, ALI...','Tất cả nhóm':'All groups',
+'Tìm RCT, RNA-seq, Western blot, ALI...':'Search RCT, RNA-seq, Western blot, ALI...','Tất cả nhóm':'All groups',
 'Dùng bố cục này →':'Use this layout →','Không tìm thấy bố cục phù hợp.':'No matching layout.',
 'Danh mục được đọc trực tiếp từ plugin đang chạy.':'Read directly from the running plugin.','Tìm skill...':'Search skills...','Tất cả':'All',
 'Sử dụng skill →':'Use skill →','Không tìm thấy skill.':'No skill found.',

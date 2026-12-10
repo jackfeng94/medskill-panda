@@ -257,7 +257,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path in ('/app.js','/i18n.js','/style.css'):
                 return self.respond(200,(WEB/path[1:]).read_bytes(),mimetypes.guess_type(path)[0])
             if path=='/logo.svg':return self.respond(200,(ROOT/'assets/logo.svg').read_bytes(),'image/svg+xml')
-            if path=='/bamboo':return self.respond(200,(BAMBOO/'assets/medskill-panda-bamboo.html').read_bytes(),'text/html; charset=utf-8')
+            # The Bamboo library lives in Studio now; the old address opens that page.
+            if path=='/bamboo':return self.respond(302,b'','text/plain; charset=utf-8',{'Location':'/#bamboo'})
             if not self.auth():return self.fail(403,'Unauthorized local request')
             if path=='/api/catalog':return self.respond(200,CATALOG)
             if path=='/api/update':return self.respond(200,updater.job() if params.get('job') else updater.check(ROOT,VERSION,fresh=bool(params.get('fresh'))))

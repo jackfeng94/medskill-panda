@@ -2,6 +2,7 @@
 (macOS and Linux; Windows, tested with PowerShell 7 wherever it is installed)."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import shutil
@@ -214,6 +215,8 @@ class UpdaterTest(unittest.TestCase):
         calls = []
         def get(url, timeout):
             calls.append(url)
+            if url == self.mod.RELEASE_URL:
+                raise OSError("HTTP 404: no release yet")
             return json.dumps({"version": "9.0.0"}).encode()
         old_get, old_url = self.mod._get, self.mod.VERSION_URL
         self.mod._get, self.mod.VERSION_URL = get, "https://raw.githubusercontent.com/o/r/main/plugin.json"
@@ -221,13 +224,50 @@ class UpdaterTest(unittest.TestCase):
         try:
             self.assertTrue(self.mod.check(self.dir, "2.0.0")["available"])
             self.mod.check(self.dir, "2.0.0")
-            self.assertEqual(len(calls), 1)
+            self.assertEqual(len(calls), 2)   # release, then main; the second check is answered from memory
             self.assertTrue(self.mod.check(self.dir, "2.0.0", fresh=True)["available"])
-            self.assertEqual(len(calls), 2)
-            self.assertIn("?t=", calls[0])   # past the five-minute cache of raw.githubusercontent.com
+            self.assertEqual(len(calls), 4)
+            self.assertIn("?t=", calls[1])   # past the five-minute cache of raw.githubusercontent.com
         finally:
             self.mod._get, self.mod.VERSION_URL = old_get, old_url
             self.mod._CACHE.clear()
+
+    def test_the_latest_release_gives_version_notes_and_bundle(self):
+        base = "https://github.com/jackfeng94/medskill-panda/releases/"
+        release = {"tag_name": "v.2.4.0", "name": "v2.4.0", "body": "- **New:** things", "html_url": base + "tag/v2.4.0",
+                   "assets": [{"name": "medskill-panda-2.4.0.zip", "browser_download_url": base + "download/v2.4.0/medskill-panda-2.4.0.zip"},
+                              {"name": "other.zip", "browser_download_url": "https://example.org/x.zip"}]}
+        self.mod._CACHE.clear()
+        old_get = self.mod._get
+        self.mod._get = lambda url, timeout: json.dumps(release).encode()
+        try:
+            r = self.mod.check(self.dir, "2.3.2")
+            self.assertEqual((r["latest"], r["available"], r["notes"], r["page"]), ("2.4.0", True, "- **New:** things", base + "tag/v2.4.0"))
+            self.assertEqual(self.mod._CACHE["info"]["zip"], base + "download/v2.4.0/medskill-panda-2.4.0.zip")
+            release["assets"] = [{"name": "evil.zip", "browser_download_url": "https://example.org/evil.zip"}]
+            release["html_url"] = "https://example.org/"
+            self.mod.check(self.dir, "2.3.2", fresh=True)
+            self.assertIsNone(self.mod._CACHE["info"]["zip"])   # only downloads from this repository's releases
+            self.assertIsNone(self.mod._CACHE["info"]["page"])
+        finally:
+            self.mod._get = old_get
+            self.mod._CACHE.clear()
+
+    def test_the_release_bundle_leaves_out_the_example_and_artwork(self):
+        spec = importlib.util.spec_from_file_location("release_tool", ROOT / "tools" / "release.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        files = ["studio/server.py", ".claude-plugin/plugin.json", "examples/demo-crs/check.sh", "assets/logo.png",
+                 "assets/bamboo.ea5601b4.png", "tests/test_repo.py", ".github/workflows/tests.yml", "skills/README.md"]
+        z = tool.bundle("0.0.1", self.dir, root=ROOT, files=[f for f in files if (ROOT / f).is_file()])
+        with zipfile.ZipFile(z) as zf:
+            names = set(zf.namelist())
+        self.assertIn("medskill-panda/studio/server.py", names)
+        self.assertIn("medskill-panda/assets/logo.png", names)
+        self.assertFalse({n for n in names if "/examples/" in n or "/tests/" in n or "/.github/" in n or "bamboo." in n})
+        self.assertTrue(self.mod._unpack(z, self.dir / "x").name == "medskill-panda")
+        log = "# Changelog\n\n## 2.4.0\n\n- New thing.\n\n## 2.3.2\n\n- Old.\n"
+        self.assertEqual(tool.notes("2.4.0", log), "- New thing.\n")
 
     def test_update_replaces_the_folder_and_keeps_git_and_kept_files(self):
         root = self.dir / "panda"

@@ -1,0 +1,44 @@
+name: release
+
+# When the version in .claude-plugin/plugin.json reaches main and no release has that version yet,
+# publish one: tag v<version>, the CHANGELOG section as notes, and the update bundle Studio downloads.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version and look for its release
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Older releases were tagged by hand as v.X.Y.Z; either form counts as released.
+          if gh release view "v$version" >/dev/null 2>&1 || gh release view "v.$version" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Notes and update bundle
+        if: steps.v.outputs.exists != 'true'
+        run: |
+          python3 tools/release.py notes "${{ steps.v.outputs.version }}" > notes.md
+          python3 tools/release.py bundle "${{ steps.v.outputs.version }}" dist
+      - name: Publish the release
+        if: steps.v.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          gh release create "v$v" dist/medskill-panda-$v.zip --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md

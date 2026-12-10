@@ -32,6 +32,7 @@ The owner writes in Vietnamese. Answer in Vietnamese. Code, comments, commit mes
 | `assets/` | Logo and README artwork; `assets/src/` holds the scripts that draw it (`platforms.py`, `swimlane.py`, `make_art.py`) and `screens/` the Studio and Bamboo screenshots used by `make_art.py` |
 | `studio/` | Medskill Panda Studio: `server.py` (127.0.0.1, token), `permission_mcp.py` (browser permission bridge), `codex_provider.py`, `connect.py` (one-click checks, sign-in, model names), `local_llm.py` (Claude Code against Ollama / LM Studio / llama.cpp on this computer), `progress.py` (live run progress from the stream, the to-do list and `STATUS.md`), `web/` (interface text in `web/i18n.js`, Vietnamese source → English; wrap new strings in `t()`), script tests in `studio/tests/` (run by `tests/test_platforms.py`) |
 | `openai/` | `tools/build_plugin.py` (needs PyYAML) generates `plugin/` from `skills/`; never edit `plugin/` by hand, rebuild into a fresh folder and replace it. `mcp/server.py` is the Bamboo MCP app (127.0.0.1:8766/mcp) |
+| `tools/release.py`, `.github/workflows/release.yml` | When a new version reaches `main`, the workflow publishes release `v<version>` with the CHANGELOG section as notes and the update bundle (no example, artwork or tests) that Studio's Update button downloads |
 | `.agents/plugins/marketplace.json` | OpenAI marketplace entry pointing to `./openai/plugin` |
 | `docs/GUIDE.md`, `docs/HUONG-DAN.md` | Beginner guides (EN, VI) |
 | `README.md`, `README.vi.md` | Kept in step: same version, commands, images and sections |
@@ -104,7 +105,7 @@ outputs your change is about.
 Semantic versioning: a release with only fixes raises the last number (2.0.0 → 2.0.1); a release
 with a new feature raises the middle one and resets the last (2.0.1 → 2.1.0). Bump the version in
 `plugin.json`, `marketplace.json`, both READMEs, `openai/plugin` (rebuild) and rename
-`## Unreleased` in `CHANGELOG.md` to the new version.
+`## Unreleased` in `CHANGELOG.md` to the new version. The GitHub release is created by the `release` workflow after the merge; do not create it by hand.
 
 ## Git and PRs
 

@@ -1,8 +1,9 @@
 """Update Medskill Panda from Studio's Setup page: the "Update" button.
 
-Checks the version on GitHub (main) and, when it is newer, replaces this folder with the new release:
-`git pull --ff-only` for a git clone, otherwise the same archive install.sh / install.ps1 download,
-unpacked with a zip-slip check and copied over this folder. Every file is written to a temporary
+Checks the latest GitHub release (falling back to the version on main) and, when it is newer, replaces
+this folder with it: `git pull --ff-only` for a git clone, otherwise the release's update bundle (made by
+tools/release.py: the plugin without the worked example, artwork and tests), or the archive of main when
+a release has none, unpacked with a zip-slip check and copied over this folder. Every file is written to a temporary
 name and renamed into place, so a launcher script that is still running keeps reading its old copy.
 On Windows the running "Start Medskill Panda.bat" is left alone (cmd.exe rereads it by offset);
 running the install command again updates it. Files that are not in the new release are removed,
@@ -10,13 +11,17 @@ as the installers do; the projects folder lives elsewhere and is never touched.
 Standard library only; nothing from the browser reaches a command line or a URL.
 """
 from __future__ import annotations
-import json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
+import json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 from pathlib import Path
 
 REPO = 'jackfeng94/medskill-panda'
 # The same overrides as the install commands (set by whoever starts Studio, never by the page).
 VERSION_URL = os.environ.get('MEDSKILL_PANDA_VERSION_URL') or 'https://raw.githubusercontent.com/%s/main/.claude-plugin/plugin.json' % REPO
 ZIP_URL = os.environ.get('MEDSKILL_PANDA_ZIP_URL') or 'https://codeload.github.com/%s/zip/refs/heads/main' % REPO
+RELEASE_URL = os.environ.get('MEDSKILL_PANDA_RELEASE_URL') or 'https://api.github.com/repos/%s/releases/latest' % REPO
+RELEASES = 'https://github.com/%s/releases/' % REPO   # release pages and their downloads start with this
+# Made by the installers next to the files of the release; an update must not delete them.
+LOCAL_FILES = {'assets/panda.ico'}
 WINDOWS_LAUNCHER = 'Start Medskill Panda.bat'
 NEVER = {'.git', '__pycache__'}
 _CACHE = {}
@@ -48,28 +53,53 @@ def _get(url, timeout, report=None):
         return b''.join(chunks)
 
 
-def check(root, current, fetch=None, max_age=900, fresh=False):
-    """{current, latest, available, method, error}.
+def _release(fetch):
+    """The latest GitHub release: {latest, notes, page, zip}. zip is its update bundle, if it has one."""
+    data = json.loads(fetch(RELEASE_URL, 10).decode('utf-8'))
+    m = re.search(r'\d+(?:\.\d+)+', str(data.get('tag_name') or '') + ' ' + str(data.get('name') or ''))
+    if not m:
+        raise ValueError('the latest release has no version number')
+    zips = [str(a.get('browser_download_url') or '') for a in data.get('assets') or []
+            if str(a.get('name') or '').endswith('.zip')]
+    page = str(data.get('html_url') or '')
+    return {'latest': m.group(0), 'notes': str(data.get('body') or '')[:8000],
+            'page': page if page.startswith(RELEASES) else None,
+            'zip': next((u for u in zips if u.startswith(RELEASES + 'download/')), None)}
 
-    The GitHub answer is kept for 15 minutes (a failed check for one minute); fresh=True, sent by the
-    Check again button, asks GitHub straight away. raw.githubusercontent.com caches a file for five
-    minutes, so the request carries a changing query string to get the file as it is on main now."""
+
+def check(root, current, fetch=None, max_age=900, fresh=False):
+    """{current, latest, available, method, error, notes, page}.
+
+    Asks GitHub for the latest release (its notes are shown on the Setup page); when that fails, or the
+    version URL is overridden, reads plugin.json on main. The answer is kept for 15 minutes (a failed
+    check for one minute); fresh=True, sent by the Check again button, asks straight away.
+    raw.githubusercontent.com caches a file for five minutes, so that request carries a changing query."""
     root = Path(root)
     method = 'git' if (root / '.git').exists() else 'download'
     now = time.time()
     if fetch is None and not fresh and _CACHE.get('at', 0) > now - (60 if _CACHE.get('error') else max_age):
-        latest, error = _CACHE['latest'], _CACHE['error']
+        info = dict(_CACHE['info'])
     else:
-        url = VERSION_URL
-        if url.startswith('https://raw.githubusercontent.com/'):
-            url += ('&' if '?' in url else '?') + 't=%d' % now
-        try:
-            latest, error = json.loads((fetch or _get)(url, 10).decode('utf-8'))['version'], None
-        except Exception as e:   # offline, rate-limited, proxy: the button just stays hidden
-            latest, error = None, str(e)[:200]
+        get = fetch or _get
+        info = None
+        if not os.environ.get('MEDSKILL_PANDA_VERSION_URL'):
+            try:
+                info = _release(get)
+            except Exception:
+                info = None   # no release yet, rate-limited: fall back to main
+        if info is None:
+            url = VERSION_URL
+            if url.startswith('https://raw.githubusercontent.com/'):
+                url += ('&' if '?' in url else '?') + 't=%d' % now
+            try:
+                info = {'latest': json.loads(get(url, 10).decode('utf-8'))['version'], 'notes': '', 'page': None, 'zip': None}
+            except Exception as e:   # offline, rate-limited, proxy: the button just stays hidden
+                info = {'latest': None, 'notes': '', 'page': None, 'zip': None, 'error': str(e)[:200]}
         if fetch is None:
-            _CACHE.update(at=now, latest=latest, error=error)
-    return {'current': current, 'latest': latest, 'method': method, 'error': error,
+            _CACHE.update(at=now, info=info, error=info.get('error'))
+    latest = info.get('latest')
+    return {'current': current, 'latest': latest, 'method': method, 'error': info.get('error'),
+            'notes': info.get('notes') or '', 'page': info.get('page'),
             'available': bool(latest) and parse(latest) > parse(current)}
 
 
@@ -129,7 +159,7 @@ def sync(src, dst, keep=()):
     return kept
 
 
-def apply(root, url=ZIP_URL, fetch=None, git=None, report=None):
+def apply(root, url=None, fetch=None, git=None, report=None):
     """Update root in place. Returns {ok, version, method, kept, log}. report(phase, done, total)
     is told about the download and the copy, for the progress line on the Setup page."""
     root = Path(root)
@@ -144,12 +174,14 @@ def apply(root, url=ZIP_URL, fetch=None, git=None, report=None):
                 ok, log = False, str(e)
             return {'ok': ok, 'version': _version(root), 'method': 'git', 'kept': [], 'log': log}
         with tempfile.TemporaryDirectory(prefix='medskill-panda-update-') as tmp:
+            if not url:   # the release bundle found by check(), unless the archive URL is overridden
+                url = (None if os.environ.get('MEDSKILL_PANDA_ZIP_URL') else (_CACHE.get('info') or {}).get('zip')) or ZIP_URL
             zip_path = Path(tmp) / 'panda.zip'
             report('download', 0, None)
             zip_path.write_bytes(fetch(url, 300) if fetch else _get(url, 300, report))
             report('install', 0, None)
             new = _unpack(zip_path, Path(tmp) / 'x')
-            keep = {WINDOWS_LAUNCHER} if os.name == 'nt' else set()
+            keep = set(LOCAL_FILES) | ({WINDOWS_LAUNCHER} if os.name == 'nt' else set())
             kept = sync(new, root, keep)
         _CACHE.clear()
         return {'ok': True, 'version': _version(root), 'method': 'download', 'kept': kept, 'log': ''}

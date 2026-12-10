@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.0
+
+- **Tự phát hành trên GitHub:** khi phiên bản mới vào nhánh `main`, workflow `release` tự tạo bản phát
+  hành `v<phiên bản>` với ghi chú lấy từ mục tương ứng trong CHANGELOG, kèm gói cập nhật
+  `medskill-panda-<phiên bản>.zip` (`tools/release.py`). Không cần tạo release bằng tay nữa.
+- **Cập nhật gọn hơn, có ghi chú "Có gì mới":** Studio đọc bản phát hành mới nhất trên GitHub (không có
+  thì đọc nhánh `main` như trước). Nút **Cập nhật** tải gói cập nhật khoảng 4,5 MB thay vì cả kho (21 MB);
+  gói bỏ ví dụ, hình minh họa README và bài kiểm thử, nên sau khi cập nhật các thư mục đó không còn trong
+  thư mục cài. Khung "Có bản mới" có mục **Có gì mới** hiện ghi chú phát hành và liên kết tới trang phát
+  hành. Biểu tượng `assets/panda.ico` do lệnh cài Windows tạo ra không còn bị xóa khi cập nhật.
+- **Một trang Bamboo:** Studio bỏ nút "Mở Bamboo đầy đủ"; địa chỉ cũ `/bamboo` mở trang Bamboo của Studio.
+  Danh mục offline trong skill `presentation-bamboo` vẫn giữ cho người dùng Claude Code.
+- **CI chạy thêm trên Windows:** bộ kiểm thử chạy cả trên `windows-latest`, gồm các bài cho lệnh cài
+  PowerShell (`install.ps1`) trước đây luôn bị bỏ qua.
+
 ## 2.3.2
 
 - **Số slide ở góc phải chân trang trong hình xem trước Bamboo:** mỗi slide vẽ trong Studio (thẻ bố cục,
