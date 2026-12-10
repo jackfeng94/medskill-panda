@@ -27,7 +27,8 @@ Before choosing the visual recipe, load `presentation-bamboo` and consult `prese
 2. **Read the source before choosing a structure.** When the user supplied papers, run
    `medical-figures/scripts/source_inventory.py <talk>/../sources -o <talk>/figures/source` (or
    point it at the files) to list each figure and table with its page and caption, cropped
-   images and extracted table rows. Note the study design of the main paper.
+   images and extracted table rows. If it reports that PyMuPDF is missing, ask the user whether to
+   install it (medical-figures → Script) before going on. Note the study design of the main paper.
 3. **Choose the structure** from `structures.md` using, in this order, what the user asked for,
    the talk type and the source (study design, its figures and tables). `jc-classic` (Title page →
    Why this paper? → Background → Methods → Results → Summary of results → Discussion → Strengths

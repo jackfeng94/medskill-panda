@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **PyMuPDF: hỏi trước khi cài, kiểm tra trong Studio.** Khi máy thiếu PyMuPDF (cần để cắt hình và
+  bảng từ PDF nguồn), `source_inventory.py` ghi kèm lệnh cài đúng cho Python đang dùng. Panda hỏi bạn
+  có cho cài không (trong Studio hiện cửa sổ "Cài PyMuPDF" / "Tiếp tục không cắt hình"), bạn đồng ý
+  thì cài rồi chạy lại. Không bao giờ tự cài khi chưa hỏi. Trang "Cài đặt & kết nối" của Studio có
+  thêm dòng PyMuPDF: đã cài (kèm phiên bản) hoặc chưa cài, với nút sao chép lệnh cài.
+
 ## 2.0.2
 
 - **Cấu trúc slide không còn bị khóa vào PICO.** `deck-planning/structures.md` liệt kê các cấu

@@ -249,7 +249,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not self.auth():return self.fail(403,'Unauthorized local request')
             if path=='/api/catalog':return self.respond(200,CATALOG)
             if path=='/api/status':
-                return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0]})
+                return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools()})
             if path=='/api/codex-models':return self.respond(200,connect.codex_models())
             if path=='/api/local-models':
                 return self.respond(200,local_llm.list_models(params.get('server',['ollama'])[0],params.get('url',[''])[0]))

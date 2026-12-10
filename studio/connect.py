@@ -5,7 +5,7 @@ so the buttons can run them directly. Sign-in starts the CLI's own browser login
 the sign-in link it prints; Studio never sees a password or token.
 """
 from __future__ import annotations
-import json, os, re, subprocess, threading, time
+import json, os, re, subprocess, sys, threading, time
 from pathlib import Path
 
 CLAUDE_ALIASES = ('fable', 'opus', 'sonnet', 'haiku')
@@ -98,6 +98,21 @@ def _run(args, timeout=20):
 
 def _first_line(s):
     return (s.splitlines() or [''])[0][:200]
+
+
+def pdf_tools():
+    """Which PDF libraries the Python running Studio has (PyMuPDF crops source figures; pypdf only
+    lists captions), and the command that installs PyMuPDF into that same Python. Nothing is installed."""
+    from importlib import metadata
+    out = {}
+    for key, dist in (('pymupdf', 'PyMuPDF'), ('pypdf', 'pypdf')):
+        try:
+            out[key] = metadata.version(dist)
+        except metadata.PackageNotFoundError:
+            out[key] = None
+    exe = sys.executable or 'python'
+    out['install'] = ('"%s"' % exe if ' ' in exe else exe) + ' -m pip install pymupdf'
+    return out
 
 
 def check_claude(cli):

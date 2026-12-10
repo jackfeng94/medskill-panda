@@ -66,6 +66,13 @@ that keeps it exact:
   `source_inventory.py <talk>/../sources -o <talk>/figures/source` lists and crops every figure and
   table, writes `inventory.md`/`.json` and `T<n>.json` rows. Look at each crop; re-crop with
   `pdf_figures.py raster` when it is off.
+  **When PyMuPDF is missing** (the notes say so, with the exact command), ask the user once
+  whether to install it, explaining that without it the paper's figures and tables cannot be
+  cropped onto slides; in Medskill Panda Studio put the question in a `panda-questions` block with
+  the options "Install PyMuPDF" and "Continue without crops". On yes, run the command from the notes
+  (`<python> -m pip install pymupdf`; the tool call still asks for permission), then run the
+  inventory again. On no, keep the caption list and crop by hand only if the user supplies images.
+  Never install without asking.
 - `scripts/pdf_figures.py` (PyMuPDF): `list`, `extract`, `raster`, `colors`, `split`.
 - `scripts/label_figure.py` (Pillow): image + label spec → SVG with non-overlapping labels.
 - `scripts/bioicons.py` (standard library): search and fetch Bioicons with credits.

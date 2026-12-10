@@ -15,7 +15,9 @@ SOURCE is a file or a folder: PDF, DOCX, PPTX, PNG/JPG. Writes to the output fol
 IDs follow the paper when there is one source (Figure 2 -> F2, Table 1 -> T1, Figure S1 -> FS1);
 with several sources they are numbered in order. Cropping a PDF needs PyMuPDF (pip install pymupdf);
 without it, captions and pages are still listed (pypdf), and pdf_figures.py can crop by hand.
-A crop is a starting point: look at it, and re-crop with `pdf_figures.py raster` when it cut too
+When PyMuPDF is missing, the notes give the install command for this Python; ask the user before
+running it (it changes their Python environment), then run the inventory again. Never install
+without a yes. A crop is a starting point: look at it, and re-crop with `pdf_figures.py raster` when it cut too
 much or too little. Credits and licences are still recorded in figures/manifest.json.
 """
 from __future__ import annotations
@@ -63,6 +65,12 @@ def _caption(text):
     if re.search(r"supplementary", m.group("kind"), re.I) and not num.startswith("S"):
         num = "S" + num
     return _kind(m.group("kind")), num, score
+
+
+def install_command() -> str:
+    """The command that installs PyMuPDF into the Python running this script."""
+    exe = sys.executable or "python"
+    return (f'"{exe}"' if " " in exe else exe) + " -m pip install pymupdf"
 
 
 def _fitz():
@@ -205,8 +213,8 @@ def _pdf_captions_only(path: Path, notes: list) -> list:
     except ImportError:
         notes.append(f"{path.name}: install pymupdf (or pypdf) to read PDF sources")
         return []
-    notes.append(f"{path.name}: PyMuPDF is not installed, so captions are listed without crops "
-                 "(pip install pymupdf, or crop with pdf_figures.py)")
+    notes.append(f"{path.name}: PyMuPDF is not installed, so captions are listed without crops. "
+                 f"Ask the user before installing it: {install_command()}")
     items, seen = [], set()
     for pno, page in enumerate(PdfReader(str(path)).pages, 1):
         for line in (page.extract_text() or "").splitlines():
