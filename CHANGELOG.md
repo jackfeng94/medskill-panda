@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0
 
 - **PyMuPDF: hỏi trước khi cài, kiểm tra trong Studio.** Khi máy thiếu PyMuPDF (cần để cắt hình và
   bảng từ PDF nguồn), `source_inventory.py` ghi kèm lệnh cài đúng cho Python đang dùng. Panda hỏi bạn
