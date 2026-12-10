@@ -45,8 +45,18 @@ files, no literature search, no slides in that turn, however complete the reques
 template, sources and presenter open.
 
 Once the user confirms the brief, create the talk folder: `./<short-slug>/` in the current
-directory, holding `brief.md` and a `STATUS.md` that lists the stages, each marked `todo`,
-`doing`, `done` or `blocked`. Update
+directory, holding `brief.md` and a `STATUS.md` that lists the stages as a table, one row per
+stage, each marked `todo`, `doing`, `done` or `blocked`:
+
+```markdown
+| # | Stage | State |
+|---|-------|-------|
+| 1 | Interview | done |
+| 3 | Plan | doing 2/6 |
+| 4 | Evidence | todo |
+```
+
+Update
 it as you go; it is how a later session resumes. Write `done, approved` on the Plan row
 only after the user has approved every section of `plan.md`: on Claude Code a hook keeps
 `build/` and `out/` closed until then.

@@ -11,7 +11,8 @@
 #
 # Options (environment variables): MEDSKILL_PANDA_DIR (install folder), MEDSKILL_PANDA_REF (branch,
 # default main), MEDSKILL_PANDA_NO_START=1 (install only),
-# MEDSKILL_PANDA_NO_PDF=1 (skip PyMuPDF), MEDSKILL_PANDA_ZIP_URL (another archive).
+# MEDSKILL_PANDA_NO_PDF=1 (skip PyMuPDF), MEDSKILL_PANDA_NO_CLAUDE=1 (do not install Claude Code),
+# MEDSKILL_PANDA_ZIP_URL (another archive).
 set -eu
 
 REPO="jackfeng94/medskill-panda"
@@ -71,6 +72,9 @@ say "Installed Medskill Panda ${VERSION:-} in $DEST"
 # PyMuPDF lets the agent crop figures and tables out of source PDFs. Installed for this Python, in the
 # user's own site-packages; a failure is not fatal (Studio's Setup page has an "Install now" button).
 "$PY" -B "$DEST/studio/install_pdf.py" || true
+# Claude Code, with Anthropic's own installer, when neither Claude Code nor Codex is on this computer.
+# Signing in happens in Studio. MEDSKILL_PANDA_NO_CLAUDE=1 skips it.
+"$PY" -B "$DEST/studio/install_cli.py" || true
 
 case "$(uname -s)" in
   Darwin)

@@ -400,8 +400,10 @@ mỗi lần cập nhật sẽ bị ghi đè.
 
 ![Dùng Medskill Panda ở đâu](../assets/platforms.vi.8fdaa2c2.png)
 
-**Medskill Panda Studio** là một trang web chạy ngay trên máy của bạn. Vẫn cần cài Python 3.9+ và
-Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm việc hoàn toàn trên trình duyệt.
+**Medskill Panda Studio** là một trang web chạy ngay trên máy của bạn. Cần Python 3.9+; lệnh bên
+dưới cài luôn Claude Code nếu máy chưa có chương trình AI nào, và trang chào mừng của Studio kiểm tra
+kết nối, đăng nhập bằng một cú bấm (mục 4 và 5 là cách làm bằng tay). Sau đó bạn làm việc hoàn
+toàn trên trình duyệt.
 
 **macOS và Linux, một lệnh (nên dùng).** Mở Terminal, dán dòng này rồi nhấn Enter:
 

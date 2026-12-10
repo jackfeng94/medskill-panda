@@ -99,6 +99,13 @@ PNGs (`hi-en-<section>.png`, `hi-vi-<section>.png`) into a separate folder and p
 Rebuilding the example rewrites SVG, HTML and DOCX outputs even when nothing changed; commit only the
 outputs your change is about.
 
+## Versions
+
+Semantic versioning: a release with only fixes raises the last number (2.0.0 → 2.0.1); a release
+with a new feature raises the middle one and resets the last (2.0.1 → 2.1.0). Bump the version in
+`plugin.json`, `marketplace.json`, both READMEs, `openai/plugin` (rebuild) and rename
+`## Unreleased` in `CHANGELOG.md` to the new version.
+
 ## Git and PRs
 
 - Work on the assigned `claude/...` branch, reset from `origin/main` at the start of each round.

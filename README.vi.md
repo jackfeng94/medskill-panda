@@ -14,11 +14,20 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#1-claude-code)
 [![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-skills-4a5a6a)](#3-chatgpt-và-codex)
-[![version 2.1.2](https://img.shields.io/badge/version-2.1.2-4a5a6a)](CHANGELOG.md)
+[![version 2.2.0](https://img.shields.io/badge/version-2.2.0-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 110](https://img.shields.io/badge/unit%20tests-132-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-137-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
+
+**Cách nhanh nhất: Medskill Panda Studio, một dòng lệnh.** Lệnh cài Studio, PyMuPDF và (nếu máy
+chưa có AI nào) Claude Code, rồi mở trang chào mừng tự kiểm tra kết nối và đăng nhập bằng một cú bấm.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.sh | sh
+```
+
+Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.ps1 | iex"`
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
 
@@ -61,7 +70,8 @@ việc dựng slide khi kế hoạch chưa được duyệt.
 
 ## Cài đặt và sử dụng từng bước
 
-Chọn một cách. Chưa biết chọn gì? Bắt đầu với **Claude Code**: đây là bản đầy đủ nhất. Nếu chưa
+Chọn một cách. Chưa biết chọn gì? Bắt đầu với **Medskill Panda Studio** (bước 2): một lệnh cài đủ
+mọi thứ, phần còn lại làm trên trình duyệt. Riêng Claude Code là bản đầy đủ chạy trong terminal. Nếu chưa
 từng dùng terminal, [hướng dẫn cho người mới](docs/HUONG-DAN.md) chỉ từng cú bấm.
 
 ### 1. Claude Code
@@ -121,8 +131,8 @@ về mà không cài: `claude --plugin-dir ./medskill-panda`.
 
 ### 2. Medskill Panda Studio (trên trình duyệt, không cần gõ lệnh)
 
-Cần Python 3.9+ và Claude Code đã cài, đã đăng nhập một lần (bước 1 và 2 ở trên). Nếu dùng Codex:
-cài Codex CLI và đăng nhập ([cách cài Codex](#cài-openai-codex)).
+Cần Python 3.9+. Lệnh bên dưới cài luôn Claude Code nếu máy chưa có nó hay Codex CLI
+([cài Codex](#cài-openai-codex) bằng tay), và trang chào mừng của Studio giúp bạn đăng nhập.
 
 **macOS và Linux, một lệnh (nên dùng).** Mở Terminal, dán dòng này rồi nhấn Enter:
 
@@ -414,9 +424,13 @@ mở nó ra mạng ngoài. Với Codex không có hook và không có cầu nố
 chạy trong sandbox riêng, tắt mạng, và các bước duyệt chỉ là hướng dẫn. Chi tiết và xử lý sự cố:
 [`studio/README.md`](studio/README.md).
 
-Trong lúc Panda làm việc, Studio hiện tiến độ trực tiếp: đang ở bước nào và bao nhiêu phần trăm
-(lấy từ `STATUS.md` của bài nói, hoặc danh sách việc của agent), thời gian đã chạy và việc đang làm
-ngay lúc đó, ví dụ đang ghi file nào và đã viết được bao nhiêu.
+Trang đầu tiên là trang chào mừng: giới thiệu tác giả, cách dùng Studio trong 5 bước và kiểm tra
+Claude Code, Codex ngay lúc đó, kèm nút **Cài** và **Đăng nhập**; khi đã có AI sẵn sàng, Studio
+chuyển sang trang tổng quan. Khi Panda cần bạn quyết định (cấu trúc, từng phần dàn ý), cửa sổ bật
+lên hiện đủ thông tin để quyết định, ví dụ bảng các slide của phần đó, và mỗi câu trả lời chỉ cần
+một cú bấm. Trong lúc Panda làm việc, Studio hiện bước đang làm, phần trăm hoàn thành và thời gian
+còn lại (lấy từ `STATUS.md` của bài nói, từ các file trong thư mục bài nói, hoặc danh sách việc
+của agent), thời gian đã chạy và việc đang làm ngay lúc đó.
 
 ## Gói ChatGPT và Codex
 

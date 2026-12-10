@@ -27,6 +27,35 @@ STATUS = """# STATUS
 
 
 class ProgressTest(unittest.TestCase):
+    def test_status_md_without_numbers_or_as_a_list_is_read(self):
+        table = "| Stage | Skill | Status |\n|---|---|---|\n| Interview | deck-grilling | **done** |\n" \
+                "| Plan | deck-planning | doing 2/5 |\n| Build | pptx | todo |\n"
+        rows = progress.parse_status(table)
+        self.assertEqual([(r["n"], r["name"], r["state"]) for r in rows],
+                         [(1, "Interview", "done"), (2, "Plan", "doing"), (3, "Build", "todo")])
+        self.assertEqual((rows[1]["count"], rows[1]["total"]), (2, 5))
+        listed = "# Status\n- Brief: xong\n- Dàn ý — đang làm 1/4\n- [ ] Dựng slide\n- [x] Template\n"
+        self.assertEqual([(r["name"], r["state"]) for r in progress.parse_status(listed)],
+                         [("Brief", "done"), ("Dàn ý", "doing"), ("Dựng slide", "todo"), ("Template", "done")])
+
+    def test_without_a_readable_status_md_the_talk_folder_files_give_the_stage(self):
+        with tempfile.TemporaryDirectory() as d:
+            talk = Path(d) / "seminar" / "classic-revision"
+            talk.mkdir(parents=True)
+            (talk / "brief.md").write_text("brief", encoding="utf-8")
+            (talk / "STATUS.md").write_text("Working on the plan.", encoding="utf-8")
+            snap = progress.Tracker(d).snapshot(d)
+            self.assertEqual(snap["stage"]["name"], "Plan")
+            self.assertEqual(snap["stages"][0]["state"], "done")
+            self.assertIsNotNone(snap["percent"])
+            self.assertIsNotNone(snap["eta"])
+            (talk / "plan.md").write_text("plan", encoding="utf-8")
+            (talk / "evidence").mkdir()
+            (talk / "evidence" / "claims.json").write_text("[]", encoding="utf-8")
+            snap = progress.Tracker(d).snapshot(d)
+            self.assertEqual(snap["stage"]["name"], "Evidence")
+            self.assertEqual([s["state"] for s in snap["stages"][:3]], ["done", "done", "doing"])
+
     def test_tool_calls_are_described_without_contents(self):
         with tempfile.TemporaryDirectory() as d:
             t = progress.Tracker(d)

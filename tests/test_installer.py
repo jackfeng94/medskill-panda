@@ -23,7 +23,8 @@ def archive(path: Path, version="9.9.9", extra=None):
     files = {".claude-plugin/plugin.json": json.dumps({"name": "medskill-panda", "version": version}),
              "studio/server.py": "print('studio')\n", "start-studio.sh": "#!/bin/sh\necho start\n",
              "Start Medskill Panda.command": "#!/bin/bash\necho start\n",
-             "studio/install_pdf.py": (ROOT / "studio" / "install_pdf.py").read_text(encoding="utf-8")}
+             "studio/install_pdf.py": (ROOT / "studio" / "install_pdf.py").read_text(encoding="utf-8"),
+             "studio/install_cli.py": (ROOT / "studio" / "install_cli.py").read_text(encoding="utf-8")}
     files.update(extra or {})
     with zipfile.ZipFile(path, "w") as z:
         for name, text in files.items():
@@ -44,7 +45,8 @@ class InstallerTest(unittest.TestCase):
 
     def run_installer(self, zip_path: Path):
         env = dict(os.environ, HOME=str(self.home), MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri(),
-                   MEDSKILL_PANDA_NO_START="1", MEDSKILL_PANDA_NO_PDF="1")
+                   MEDSKILL_PANDA_NO_START="1", MEDSKILL_PANDA_NO_PDF="1",
+                   MEDSKILL_PANDA_NO_CLAUDE="1")
         return subprocess.run(["sh", str(INSTALLER)], env=env, capture_output=True, text=True,
                               encoding="utf-8", errors="replace", timeout=60)
 
@@ -58,6 +60,7 @@ class InstallerTest(unittest.TestCase):
         self.assertTrue(os.access(dest / "Start Medskill Panda.command", os.X_OK))
         self.assertIn("Installed Medskill Panda 1.0.0", r.stdout)
         self.assertIn("Skipping PyMuPDF", r.stdout)   # the installer hands over to studio/install_pdf.py
+        self.assertIn("Skipping Claude Code", r.stdout)   # and to studio/install_cli.py
         (dest / "stale.txt").write_text("old", encoding="utf-8")
         archive(z, "1.1.0")
         r = self.run_installer(z)
@@ -99,7 +102,7 @@ class PowerShellInstallerTest(unittest.TestCase):
 
     def run_installer(self, zip_path: Path):
         env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home), MEDSKILL_PANDA_NO_START="1",
-                   MEDSKILL_PANDA_NO_PDF="1", MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri())
+                   MEDSKILL_PANDA_NO_PDF="1", MEDSKILL_PANDA_NO_CLAUDE="1", MEDSKILL_PANDA_ZIP_URL=zip_path.resolve().as_uri())
         script = f"Get-Content -Raw -LiteralPath '{PS_INSTALLER}' | Invoke-Expression"
         r = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", script], env=env, capture_output=True,
                            text=True, encoding="utf-8", errors="replace", timeout=120)
@@ -111,6 +114,7 @@ class PowerShellInstallerTest(unittest.TestCase):
         out = self.run_installer(z)
         self.assertIn("Installed Medskill Panda 1.0.0", out)
         self.assertIn("Skipping PyMuPDF", out)
+        self.assertIn("Skipping Claude Code", out)
         dest = self.home / "medskill-panda"
         (dest / "stale.txt").write_text("old", encoding="utf-8")
         archive(z, "1.1.0")
@@ -236,3 +240,47 @@ class UpdaterTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.mod.apply(root, fetch=lambda url, timeout: z.read_bytes())
         self.assertIn("1.2.0", (root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+
+
+class InstallCliTest(unittest.TestCase):
+    """studio/install_cli.py: Claude Code or Codex with the vendors' own installers."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util, sys
+        sys.path.insert(0, str(ROOT / "studio"))
+        spec = importlib.util.spec_from_file_location("install_cli", ROOT / "studio" / "install_cli.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_only_the_official_install_commands_are_run(self):
+        self.assertEqual(self.mod.argv("claude", nt=True)[-1], "irm https://claude.ai/install.ps1 | iex")
+        self.assertEqual(self.mod.argv("claude", nt=False)[-1], "curl -fsSL https://claude.ai/install.sh | bash")
+        self.assertIn("chatgpt.com/codex/install.sh", self.mod.argv("codex", nt=False)[-1])
+        with self.assertRaises(ValueError):
+            self.mod.start("rm -rf /")
+
+    def test_a_background_install_reports_its_output_and_result(self):
+        import io, time
+        class Proc:
+            stdout = io.StringIO("Downloading...\nInstalled\n")
+            def wait(self):
+                return 0
+        self.mod.JOBS.clear()
+        with mock.patch.object(self.mod, "find", return_value="/home/u/.local/bin/claude"):
+            self.mod.start("claude", popen=lambda *a, **k: Proc())
+            for _ in range(50):
+                if not self.mod.status("claude")["running"]:
+                    break
+                time.sleep(0.02)
+        r = self.mod.status("claude")
+        self.assertTrue(r["ok"])
+        self.assertTrue(r["log"].endswith("Installed"))
+
+    def test_the_installer_leaves_an_existing_ai_cli_alone(self):
+        calls = []
+        with mock.patch.object(self.mod, "find", side_effect=lambda t: "/usr/bin/codex" if t == "codex" else None), \
+                mock.patch.object(self.mod.subprocess, "call", side_effect=lambda *a: calls.append(a) or 0), \
+                mock.patch.dict(os.environ, {"MEDSKILL_PANDA_NO_CLAUDE": ""}):
+            self.assertEqual(self.mod.main(), 0)
+        self.assertEqual(calls, [])
