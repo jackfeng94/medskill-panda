@@ -414,7 +414,7 @@ Claude Code, đăng nhập một lần (mục 4 và 5), sau đó bạn làm vi�
 
    Trình duyệt mở một trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
 3. Bấm **Dự án mới**, thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh),
-   chọn workflow, ngôn ngữ và định dạng ở cột phải, đánh dấu ô đồng ý xử lý dữ liệu, gõ yêu cầu
+   chọn workflow, ngôn ngữ và định dạng ở cột phải, gõ yêu cầu
    rồi bấm **Gửi cho Agent**.
 4. Panda trả lời trong khung chat. Khi cần dùng công cụ (ghi file, chạy script), một hộp hiện
    đúng yêu cầu đó: bấm **Cho phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là

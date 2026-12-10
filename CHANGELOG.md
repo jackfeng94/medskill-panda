@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Studio bỏ ô tick xác nhận dữ liệu** trước khi gửi cho Agent. Không cần đánh dấu nữa; dưới khung
+  soạn chỉ còn một dòng nhắc ngắn: chỉ dùng tài liệu đã khử định danh bệnh nhân. README và hướng
+  dẫn bỏ bước "đánh dấu ô đồng ý".
+- **README: thêm hướng dẫn cài OpenAI Codex** (mục "Cài OpenAI Codex" trong phần ChatGPT và
+  Codex): lệnh cài cho macOS/Linux, Windows, Homebrew, npm; đăng nhập bằng ChatGPT hoặc khoá API;
+  cách kiểm tra và xử lý khi Windows không nhận ra lệnh `codex`. Phần Studio dẫn tới mục này.
 - **Studio: theo dõi tiến độ trực tiếp.** Thanh trạng thái không còn chỉ ghi "Agent đang chạy":
   giờ hiện bước hiện tại (ví dụ "Bước 6/8: Build"), phần trăm, đồng hồ thời gian đã chạy, việc đang
   làm ngay lúc đó ("Đang soạn crs-talk/build/deck.json · 6.9 KB", "Đang chạy lệnh: …", "Đang tra
