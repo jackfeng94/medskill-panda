@@ -10,7 +10,8 @@
 # Run the same command again to update.
 #
 # Options (environment variables): MEDSKILL_PANDA_DIR (install folder), MEDSKILL_PANDA_REF (branch,
-# default main), MEDSKILL_PANDA_NO_START=1 (install only), MEDSKILL_PANDA_ZIP_URL (another archive).
+# default main), MEDSKILL_PANDA_NO_START=1 (install only),
+# MEDSKILL_PANDA_NO_PDF=1 (skip PyMuPDF), MEDSKILL_PANDA_ZIP_URL (another archive).
 set -eu
 
 REPO="jackfeng94/medskill-panda"
@@ -67,6 +68,9 @@ mv "$NEW" "$DEST"
 rm -rf "$DEST.previous"
 VERSION=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$DEST/.claude-plugin/plugin.json" | head -n 1)
 say "Installed Medskill Panda ${VERSION:-} in $DEST"
+# PyMuPDF lets the agent crop figures and tables out of source PDFs. Installed for this Python, in the
+# user's own site-packages; a failure is not fatal (Studio's Setup page has an "Install now" button).
+"$PY" -B "$DEST/studio/install_pdf.py" || true
 
 case "$(uname -s)" in
   Darwin)

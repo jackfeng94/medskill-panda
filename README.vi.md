@@ -17,7 +17,7 @@ hoặc song ngữ. Dùng trong Claude Code, trên một trang web chạy ngay tr
 [![version 2.1.1](https://img.shields.io/badge/version-2.1.1-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 110](https://img.shields.io/badge/unit%20tests-126-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-132-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hook)
 
 **Chưa quen terminal hay Claude Code? Bắt đầu từ [hướng dẫn từng bước](docs/HUONG-DAN.md).**
@@ -134,6 +134,10 @@ Lệnh này tải Studio về `~/medskill-panda`, thêm ứng dụng **Medskill 
 (macOS) hoặc menu ứng dụng (Linux) rồi mở luôn. macOS không hiện cảnh báo "Apple không thể xác
 minh", vì không có gì được tải qua trình duyệt. Lần sau mở từ Launchpad hoặc Spotlight. Chạy lại
 đúng dòng đó để cập nhật; các dự án của bạn (`~/Medskill Panda Projects`) được giữ nguyên.
+
+Lệnh cũng cài luôn PyMuPDF để agent cắt hình và bảng từ file PDF của bạn. Khi đã cài, trang
+**Cài đặt & kết nối** hiện nút **Cập nhật** mỗi khi có bản mới: bấm một lần là Studio tự tải về và
+khởi động lại. Nếu máy chưa có PyMuPDF, cùng trang đó có nút **Cài ngay**.
 
 **Windows, một lệnh.** Mở PowerShell (menu Start → gõ "PowerShell"), dán dòng này rồi nhấn
 Enter:

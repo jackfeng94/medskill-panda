@@ -11,6 +11,8 @@ import connect
 import local_llm
 import progress
 import asking
+import install_pdf
+import updater
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
@@ -18,8 +20,11 @@ BAMBOO=ROOT/'skills/presentation-bamboo'
 HOME=Path(os.environ.get('PANDA_STUDIO_HOME',str(Path.home()/'Medskill Panda Projects'))).expanduser().resolve()
 STATE=HOME/'_studio'; PROJECTS=HOME/'projects'
 VERSION=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding="utf-8"))['version']
-TOKEN=secrets.token_urlsafe(32)
-LOCK=threading.RLock(); RUNS={}; HTTP_ORIGIN=''
+# After an update Studio restarts itself on the same port with the same token, so the open page keeps working.
+TOKEN=os.environ.pop('PANDA_STUDIO_TOKEN','') or secrets.token_urlsafe(32)
+SERVER=None; RESTART=False
+LOCK=threading.RLock(); RUNS={}
+PDF_LOCK=threading.Lock(); HTTP_ORIGIN=''
 FILE_TYPES={'.pdf','.docx','.doc','.pptx','.xlsx','.xls','.csv','.tsv','.txt','.md','.json','.png','.jpg','.jpeg','.svg','.tif','.tiff','.bib','.tex','.html','.zip','.r','.py','.ipynb','.fasta','.fa','.fastq','.gz','.xml','.ris','.webp'}
 UPLOAD_TYPES=FILE_TYPES- {'.py','.r','.ipynb','.html','.svg','.zip','.gz'}
 MAX_UPLOAD=25*1024*1024
@@ -248,6 +253,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/bamboo':return self.respond(200,(BAMBOO/'assets/medskill-panda-bamboo.html').read_bytes(),'text/html; charset=utf-8')
             if not self.auth():return self.fail(403,'Unauthorized local request')
             if path=='/api/catalog':return self.respond(200,CATALOG)
+            if path=='/api/update':return self.respond(200,updater.check(ROOT,VERSION))
             if path=='/api/status':
                 return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools()})
             if path=='/api/codex-models':return self.respond(200,connect.codex_models())
@@ -333,6 +339,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if target=='codex':return self.respond(200,connect.check_codex(codex_provider.find_cli()))
                 if target=='local':return self.respond(200,local_llm.list_models(str(d.get('server','ollama')),str(d.get('url',''))))
                 raise ValueError('Unknown check')
+            if path=='/api/update':
+                # Fixed source (this project's GitHub main branch); nothing from the request is used.
+                global RESTART
+                if any(r.status=='running' for r in list(RUNS.values())):raise ValueError('Stop the running task before updating.')
+                r=updater.apply(ROOT)
+                if r['ok'] and r['version'] and r['version']!=VERSION:
+                    RESTART=True;threading.Timer(.8,SERVER.shutdown).start()
+                r['restart']=RESTART;return self.respond(200,r)
+            if path=='/api/install-pdf':
+                # Fixed command: pip installs PyMuPDF for the Python running Studio (user site). Nothing from the request is used.
+                with PDF_LOCK:r=install_pdf.install()
+                r['pdf']=connect.pdf_tools();return self.respond(200,r)
             if path=='/api/fix-path':
                 # Windows: put the folder of the detected CLI on the user PATH so terminals find it.
                 target=d.get('target')
@@ -380,9 +398,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except Exception as e:self.fail(400,e)
 
 def main():
-    global HTTP_ORIGIN
+    global HTTP_ORIGIN,SERVER
     ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=0);ap.add_argument('--no-browser',action='store_true');args=ap.parse_args()
-    server=http.server.ThreadingHTTPServer(('127.0.0.1',args.port),Handler);HTTP_ORIGIN=f'http://127.0.0.1:{server.server_port}'
+    server=SERVER=http.server.ThreadingHTTPServer(('127.0.0.1',args.port),Handler);HTTP_ORIGIN=f'http://127.0.0.1:{server.server_port}'
     print('Medskill Panda Studio '+VERSION+'\n'+HTTP_ORIGIN+'\nLocal projects: '+str(HOME)+'\nPress Ctrl+C to stop.',flush=True)
     if not args.no_browser:threading.Timer(.4,lambda:webbrowser.open(HTTP_ORIGIN)).start()
     try:server.serve_forever()
@@ -391,4 +409,8 @@ def main():
         for r in list(RUNS.values()):
             if r.status=='running':r.cancel()
         server.server_close()
+    if RESTART:
+        print('Updated. Restarting Studio...',flush=True)
+        os.environ['PANDA_STUDIO_TOKEN']=TOKEN
+        updater.restart([sys.executable,'-B',str(Path(__file__).resolve()),'--port',str(server.server_port),'--no-browser'])
 if __name__=='__main__':main()
