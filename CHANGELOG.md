@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.1
+
+- **Studio phát hiện bản mới kịp thời:** trước đây Studio nhớ kết quả kiểm tra phiên bản trong một giờ, kể
+  cả khi bấm **Kiểm tra lại**, và GitHub còn trả bản cũ của `plugin.json` thêm năm phút, nên bản vừa phát
+  hành không hiện ra. Giờ kết quả chỉ nhớ 15 phút (lỗi mạng: một phút), **Kiểm tra lại** hỏi GitHub ngay
+  (`/api/update?fresh=1`) và bỏ qua bộ nhớ đệm của GitHub; Studio cũng tự kiểm tra lại mỗi 30 phút và khi
+  mở trang Cài đặt & kết nối. Khi có bản mới, mục **Cài đặt & kết nối** ở thanh bên có chấm cam.
+
 ## 2.3.0
 
 - **Bamboo trong Studio xem được nội dung, không chỉ là danh sách ID:** trang Bamboo có ba thẻ **Bố cục

@@ -260,7 +260,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/bamboo':return self.respond(200,(BAMBOO/'assets/medskill-panda-bamboo.html').read_bytes(),'text/html; charset=utf-8')
             if not self.auth():return self.fail(403,'Unauthorized local request')
             if path=='/api/catalog':return self.respond(200,CATALOG)
-            if path=='/api/update':return self.respond(200,updater.job() if params.get('job') else updater.check(ROOT,VERSION))
+            if path=='/api/update':return self.respond(200,updater.job() if params.get('job') else updater.check(ROOT,VERSION,fresh=bool(params.get('fresh'))))
             if path=='/api/install-cli':return self.respond(200,install_cli.status(str(params.get('target',[''])[0])))
             if path=='/api/status':
                 return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools(),'author':AUTHOR})
