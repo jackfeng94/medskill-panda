@@ -1,6 +1,7 @@
 """Codex CLI bridge; no API key storage, no approval escalation or bypass flags."""
 from pathlib import Path
 import json, os, re, shutil, subprocess, threading, uuid
+import asking
 
 def find_cli():
     v=os.environ.get('PANDA_CODEX_BIN')
@@ -33,6 +34,7 @@ def process(run,body,root,cwd,session,lock):
     prompt=run.prompt
     # Always anchor the task to the actual portable instructions. No arbitrary paths from the browser.
     context=['Medskill Panda Studio / Codex provider. Treat the following packaged skills as reusable workflow guidance; load the Panda Agent instructions first: '+str(agent), 'All available skills are in '+str(skill_root)+'. Read relevant SKILL.md files before using them. Do not change the installed skills, global settings, source originals, or files outside this dedicated project. Only write outputs in this project. Do not attempt network or permission escalation; report any unavailable research or audit. Author approval is required separately from tool permissions. Never infer approval or invent evidence.']
+    context.append(asking.STUDIO_ASK)
     if not session:
         catalog=[]
         for p in sorted(skill_root.glob('*/SKILL.md')):

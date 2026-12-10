@@ -41,5 +41,20 @@ class StudioPromptTest(unittest.TestCase):
         self.assertEqual(self.server.build_prompt(self.project, {"prompt": "yes", "accent": "#123456"}, True), "yes")
 
 
+    def test_agent_is_told_to_ask_through_the_studio_form(self):
+        import json
+        import re
+        import asking
+        block = re.search(r"```panda-questions\n(.*?)```", asking.STUDIO_ASK, re.S)
+        example = json.loads(block.group(1))
+        self.assertTrue(all(q["id"] and q["question"] for q in example["questions"]))
+        for name in ("server.py", "codex_provider.py"):
+            self.assertIn("asking.STUDIO_ASK", (ROOT / "studio" / name).read_text(encoding="utf-8"))
+        app = (ROOT / "studio" / "web" / "app.js").read_text(encoding="utf-8")
+        for part in ("panda-questions", "function parseQuestions", "function openAsk"):
+            self.assertIn(part, app)
+        self.assertIn('id="askDialog"', (ROOT / "studio" / "web" / "index.html").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
