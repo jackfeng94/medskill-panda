@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "medskill-panda",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "description": "Biomedical research workflows, scientific writing, evidence synthesis, and Bamboo slide and poster design.",
   "author": {
     "name": "Nguyen-Minh-Tan Phung",

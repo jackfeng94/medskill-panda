@@ -10,7 +10,7 @@
     {
       "name": "medskill-panda",
       "description": "Slide y khoa có kiểm chứng + viết khoa học (bài báo, tổng quan, đề cương, poster, trích dẫn, báo cáo lâm sàng).",
-      "version": "2.3.1",
+      "version": "2.3.2",
       "source": "./",
       "author": {
         "name": "Nguyen-Minh-Tan Phung",
