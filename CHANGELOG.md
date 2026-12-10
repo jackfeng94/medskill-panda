@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Liên kết blog của tác giả:** thẻ tác giả trên trang chào mừng của Studio có thêm liên kết **Blog** tới
+  https://bstan.vn bên cạnh GitHub; phần giấy phép trong hai README cũng ghi blog.
+
 ## 2.2.1
 
 - **Nút Cập nhật lớn trong Cài đặt & kết nối:** dòng chữ nhỏ "có bản mới… Cập nhật" trong mục Plugin
