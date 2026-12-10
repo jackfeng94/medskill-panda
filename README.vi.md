@@ -585,5 +585,5 @@ CI chạy trên mỗi lần push. Thay đổi giữa các phiên bản ở [`CHA
 
 ## Giấy phép
 
-MIT, © Nguyen-Minh-Tan Phung ([@jackfeng94](https://github.com/jackfeng94)). Các thành phần
+MIT, © Nguyen-Minh-Tan Phung ([@jackfeng94](https://github.com/jackfeng94), blog: [bstan.vn](https://bstan.vn)). Các thành phần
 bên thứ ba và giấy phép của chúng: xem [`NOTICE.md`](NOTICE.md).

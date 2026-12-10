@@ -597,5 +597,5 @@ apart. CI runs on every push. Changes between versions are in [`CHANGELOG.md`](C
 
 ## Licence
 
-MIT, © Nguyen-Minh-Tan Phung ([@jackfeng94](https://github.com/jackfeng94)). Third-party
+MIT, © Nguyen-Minh-Tan Phung ([@jackfeng94](https://github.com/jackfeng94), blog: [bstan.vn](https://bstan.vn)). Third-party
 components and their licences: see [`NOTICE.md`](NOTICE.md).
