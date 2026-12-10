@@ -1,7 +1,16 @@
 # Changelog
 
-## Unreleased
+## 2.3.0
 
+- **Bamboo trong Studio xem được nội dung, không chỉ là danh sách ID:** trang Bamboo có ba thẻ **Bố cục
+  slide**, **Poster** và **Style**. Bấm một bố cục sẽ mở khung chi tiết bên phải: vẽ lại từng slide trong
+  chuỗi (hoặc poster ngang/dọc) với tên từng vùng nội dung, phần "Nội dung cần có", số slide, biến thể và
+  style gợi ý; đổi style ngay trong khung để xem trước; nút **Dùng trong Agent** điền sẵn bố cục và style,
+  nút **Sao chép ID**. Thẻ Style cho xem bảng màu, cách dùng và slide ví dụ của 7 style, rồi dùng style đó
+  trong Agent hoặc duyệt bố cục với style đó.
+- **Hình xem trước rõ hơn:** mỗi vùng được vẽ theo loại nội dung (biểu đồ cột, đường cong sống còn, ROC,
+  forest plot, bảng, heatmap, hình ảnh, sơ đồ, timeline…) và theo kiểu tiêu đề của style (kẻ ngang, thanh
+  bên, tối giản). Hộp **Chọn bố cục** trong Agent cũng dùng hình mới. Tên nhóm hiện theo ngôn ngữ giao diện.
 - **Liên kết blog của tác giả:** thẻ tác giả trên trang chào mừng của Studio có thêm liên kết **Blog** tới
   https://bstan.vn bên cạnh GitHub; phần giấy phép trong hai README cũng ghi blog.
 
