@@ -418,7 +418,9 @@ minh", vì không có gì được tải qua trình duyệt. Lần sau mở từ
 
 Lệnh cũng cài luôn PyMuPDF để agent cắt hình và bảng từ file PDF của bạn. Khi đã cài, trang
 **Cài đặt & kết nối** hiện nút **Cập nhật** mỗi khi có bản mới: bấm một lần là Studio tự tải về và
-khởi động lại. Nếu máy chưa có PyMuPDF, cùng trang đó có nút **Cài ngay**.
+khởi động lại. Nếu máy chưa có PyMuPDF, cùng trang đó có nút **Cài ngay**. Trang này cũng liệt kê
+các công cụ bổ trợ mà một số bước cần (Node.js, LibreOffice, Pandoc, LaTeX, Git, thư viện Python),
+mỗi công cụ còn thiếu có nút **Cài**.
 
 **Windows, một lệnh.** Mở PowerShell (menu Start → gõ "PowerShell"), dán dòng này rồi nhấn
 Enter:

@@ -100,9 +100,18 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
   its time. `studio/progress.py` does the bookkeeping; it shows file names and command
   descriptions, never file contents.
 - **PDF tools.** Setup & connection shows whether PyMuPDF is installed in the Python running Studio
-  (it crops the figures and tables of source PDFs onto slides) and copies the install command when
-  it is not. Studio installs nothing; when a run needs PyMuPDF, Panda asks first, and the install
-  command still goes through the tool permission prompt.
+  (it crops the figures and tables of source PDFs onto slides); **Install now** runs
+  `studio/install_pdf.py`, and **Copy command** gives the same pip line.
+- **Helper tools.** The same page lists the programs some skills need (`studio/install_tools.py`):
+  Python packages (python-pptx, python-docx, pypdf, openpyxl, requests, markitdown, matplotlib,
+  pillow), Node.js, pptxgenjs, LibreOffice, Pandoc, LaTeX and Git. Each install command is fixed in
+  the `TOOLS` table; the page only names the tool (`POST /api/install-tool`). Studio runs it when no
+  administrator password is needed: winget on Windows, Homebrew on macOS, `pip --user`, and
+  `npm install --prefix ~/Medskill Panda Projects/_studio/tools` for pptxgenjs. Otherwise (apt on
+  Linux, BasicTeX on macOS) it shows the command to copy and the download page. Programs installed
+  while Studio runs are often not on its PATH yet: Studio also looks in the installers' folders and
+  adds them, and `NODE_PATH` for pptxgenjs, to the agent's environment. Anything else a skill needs
+  is proposed by the agent and goes through the tool permission prompt.
 - **Questions in a pop-up.** When Panda needs a decision (brief questions, plan approval, a choice
   between options) it ends its message with a fenced `panda-questions` JSON block (the format is in
   `studio/asking.py`, added to the agent's instructions for Claude Code and Codex). When the run ends,

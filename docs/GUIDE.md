@@ -422,6 +422,8 @@ Run the same line again to update; your projects (`~/Medskill Panda Projects`) a
 The command also installs PyMuPDF, which lets the agent crop figures and tables out of your PDFs.
 Once Studio is installed, **Setup** shows **Update** when a newer version is out: one click
 downloads it and restarts Studio. If PyMuPDF is missing, the same page has **Install now**.
+The same page lists the helper tools some steps need (Node.js, LibreOffice, Pandoc, LaTeX, Git,
+Python packages) with an **Install** button for each one that is missing.
 
 **Windows, one command.** Open PowerShell (Start menu → type "PowerShell"), paste this line and
 press Enter:

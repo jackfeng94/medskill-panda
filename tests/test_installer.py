@@ -319,6 +319,85 @@ class UpdaterTest(unittest.TestCase):
         self.assertIn("1.2.0", (root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
 
 
+class InstallToolsTest(unittest.TestCase):
+    """studio/install_tools.py: the helper programs on Studio's Setup page."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util, sys
+        sys.path.insert(0, str(ROOT / "studio"))
+        spec = importlib.util.spec_from_file_location("install_tools", ROOT / "studio" / "install_tools.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_each_system_gets_a_fixed_command_and_admin_installs_are_only_shown(self):
+        on = {"winget": "C:/winget.exe", "brew": "/opt/homebrew/bin/brew"}
+        which = lambda name: on.get(name)
+        nt = self.mod.plan("libreoffice", which, "nt")
+        self.assertTrue(nt["auto"])
+        self.assertEqual(nt["argv"][:5], ["C:/winget.exe", "install", "-e", "--id", "TheDocumentFoundation.LibreOffice"])
+        mac = self.mod.plan("pandoc", which, "mac")
+        self.assertEqual(mac["argv"], ["/opt/homebrew/bin/brew", "install", "pandoc"])
+        self.assertEqual(self.mod.plan("libreoffice", which, "mac")["argv"][1:], ["install", "--cask", "libreoffice"])
+        latex = self.mod.plan("latex", which, "mac")          # BasicTeX asks for an admin password
+        self.assertFalse(latex["auto"])
+        self.assertEqual(latex["command"], "brew install --cask basictex")
+        linux = self.mod.plan("node", which, "linux")         # apt needs sudo: copy-and-run only
+        self.assertFalse(linux["auto"])
+        self.assertTrue(linux["command"].startswith("sudo apt install -y "))
+        none = self.mod.plan("node", lambda n: None, "nt")    # no winget: the command and the download page
+        self.assertFalse(none["auto"])
+        self.assertTrue(none["command"].startswith("winget install") and none["url"].startswith("https://"))
+        pip = self.mod.plan("python", which, "linux")
+        self.assertEqual(pip["argv"][1:4], ["-m", "pip", "install"])
+        with self.assertRaises(ValueError):
+            self.mod.start("rm -rf /")
+
+    def test_a_background_tool_install_reports_its_output_and_result(self):
+        import io, time
+        class Proc:
+            stdout = io.StringIO("Found Pandoc\nSuccessfully installed\n")
+            def wait(self):
+                return 0
+        self.mod.JOBS.clear()
+        found = iter([None, None, "/opt/homebrew/bin/pandoc"])
+        plan = {"auto": True, "argv": ["brew", "install", "pandoc"], "command": "brew install pandoc", "url": ""}
+        with mock.patch.object(self.mod, "find", side_effect=lambda *a, **k: next(found, "/opt/homebrew/bin/pandoc")), \
+                mock.patch.object(self.mod, "plan", return_value=plan):
+            self.mod.start("pandoc", popen=lambda *a, **k: Proc())
+            for _ in range(100):
+                if not self.mod.JOBS["pandoc"]["running"]:
+                    break
+                time.sleep(0.02)
+        r = self.mod._job_state("pandoc")
+        self.assertTrue(r["ok"])
+        self.assertTrue(r["log"].endswith("Successfully installed"))
+        with mock.patch.object(self.mod, "find", return_value=None), \
+                mock.patch.object(self.mod, "plan", return_value={**plan, "auto": False}):
+            with self.assertRaises(ValueError):
+                self.mod.start("latex")
+
+    def test_the_agent_reaches_tools_installed_off_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            prefix = Path(td) / "tools"
+            pkg = prefix / "node_modules" / "pptxgenjs"
+            pkg.mkdir(parents=True)
+            (pkg / "package.json").write_text('{"version": "3.12.0"}', encoding="utf-8")
+            soffice = Path(td) / "LibreOffice" / "soffice"
+            soffice.parent.mkdir()
+            soffice.write_text("", encoding="utf-8")
+            old = self.mod.PREFIX
+            self.mod.PREFIX = prefix
+            try:
+                self.assertEqual(self.mod.find("pptxgenjs"), "pptxgenjs 3.12.0")
+                with mock.patch.object(self.mod, "find", side_effect=lambda t, *a: str(soffice) if t == "libreoffice" else None):
+                    env = self.mod.child_env({"PATH": os.pathsep.join(["/usr/bin", "/bin"])})
+            finally:
+                self.mod.PREFIX = old
+        self.assertIn(str(soffice.parent), env["PATH"].split(os.pathsep)[2:])
+        self.assertTrue(env["NODE_PATH"].startswith(str(prefix / "node_modules")))
+
+
 class InstallCliTest(unittest.TestCase):
     """studio/install_cli.py: Claude Code or Codex with the vendors' own installers."""
 

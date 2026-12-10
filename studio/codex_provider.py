@@ -1,7 +1,7 @@
 """Codex CLI bridge; no API key storage, no approval escalation or bypass flags."""
 from pathlib import Path
 import json, os, re, shutil, subprocess, threading, uuid
-import asking
+import asking, install_tools
 
 def find_cli():
     v=os.environ.get('PANDA_CODEX_BIN')
@@ -43,7 +43,7 @@ def process(run,body,root,cwd,session,lock):
         context.append('Skill catalog:\n'+'\n'.join(catalog))
     prompt='\n\n'.join(context+['User turn / task context:\n'+prompt])
     run.event('status','Starting Codex CLI: workspace-write sandbox, no permission escalation. Use native Terminal for blocked tools.')
-    env=os.environ.copy();env.pop('CLAUDECODE',None)
+    env=install_tools.child_env(os.environ.copy());env.pop('CLAUDECODE',None)
     model=check_model(body.get('codex_model'))
     if model:run.event('status','Codex model: '+model)
     proc=subprocess.Popen(arguments(cli,session,model),cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace',bufsize=1,env=env)
