@@ -329,7 +329,25 @@ number, for instance). The plugin leaves it visible on purpose instead of invent
 
 *A sample manuscript: English and Vietnamese abstracts, a table from the data, and the `[MISSING]` gap the audit points out.*
 
-### 9.4. From paper to talk or poster
+### 9.4. Check against the journal's guidelines before submitting
+
+When the draft is close to final, compare it with the author guidelines of the journal you are
+aiming for. Attach the guidelines (PDF or text) or give their web address:
+
+```text
+/medskill-panda:submission-check paper.docx guidelines.pdf
+```
+
+In Studio, choose **Check before submitting** on the overview page. The plugin measures what can
+be measured (abstract length and headings, keywords, word count, declarations, figure and table
+citations, reference style, line and page numbers in Word), turns each rule of the guidelines into
+a check that quotes the rule word for word, and ties every "met" to evidence in the manuscript.
+What cannot be checked from the files (figure resolution, the cover letter) is listed as such.
+You get `submission/readiness.html` (and a PDF): what to fix first, a revision checklist and every
+check. The figure on the report measures how closely the manuscript follows the guidelines, not
+the chance of acceptance.
+
+### 9.5. From paper to talk or poster
 
 When the paper is drafted, turn it into slides or a poster that use **the same numbers**:
 

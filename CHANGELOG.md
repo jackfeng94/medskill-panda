@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.6.0
+
+- **Kiểm tra trước khi nộp tạp chí (skill mới `submission-readiness`, lệnh
+  `/medskill-panda:submission-check`):** đối chiếu bản thảo (Word, Markdown, LaTeX, PDF) với hướng dẫn
+  tác giả của tạp chí theo từng yêu cầu. Script đo những gì đo được: số chữ và các mục của tóm tắt, từ
+  khoá, số chữ phần chính, các phần IMRaD, từng mục cam kết (đạo đức, đồng ý, xung đột lợi ích, tài trợ,
+  đóng góp tác giả, chia sẻ dữ liệu, đăng ký thử nghiệm…), hình và bảng được trích dẫn có chú thích và
+  đúng thứ tự không, kiểu tài liệu tham khảo, chỗ còn để trống, và với file Word là giãn dòng, số dòng,
+  số trang. Mỗi điều kiểm tra phải trích nguyên văn hướng dẫn, mỗi kết luận "đạt" phải có bằng chứng
+  trong bản thảo; script từ chối câu trích không tìm thấy và số liệu mâu thuẫn với kết luận.
+- **Báo cáo sẵn sàng nộp:** HTML in được (kèm PDF khi máy có Chrome, Edge hoặc Chromium) và bản tóm tắt
+  Markdown: kết luận chung, số điều đạt, đạt một phần, chưa đạt, chưa kiểm chứng được, mức tuân thủ,
+  năm việc cần sửa trước, danh sách việc cần sửa theo mức độ (chặn việc nộp, quan trọng, nhỏ) và toàn bộ
+  điều kiểm tra kèm bằng chứng. Mức tuân thủ đo mức bản thảo theo đúng hướng dẫn, không phải khả năng
+  được nhận đăng.
+- **Studio:** thêm thẻ công việc **Kiểm tra trước khi nộp** ở trang tổng quan.
+
 ## 2.5.0
 
 - **Cài công cụ bổ trợ ngay trong Studio:** trang **Cài đặt & kết nối** có thêm mục "Công cụ bổ trợ

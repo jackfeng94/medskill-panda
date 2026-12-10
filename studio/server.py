@@ -73,7 +73,7 @@ def catalog():
     groups={
         'Presentation & Bamboo':'medical-deck presentation-bamboo deck-grilling deck-planning template-matching medical-figures pptx-deck-building html-deck-building audit-deck grill-deck evidence-audit slop-audit beamer-deck-building pptx-posters latex-posters',
         'Research & evidence':'literature-review evidence-research research-lookup scientific-critical-thinking hypothesis-generation parallel-web',
-        'Writing & publication':'scientific-writing citation-management peer-review research-grants venue-templates',
+        'Writing & publication':'scientific-writing submission-readiness citation-management peer-review research-grants venue-templates',
         'Clinical research':'clinical-reports clinical-decision-support treatment-plans',
         'Figures & documents':'medical-figures scientific-schematics infographics generate-image docx pdf pptx xlsx markitdown'}
     mapping={k:g for g,ids in groups.items() for k in ids.split()}

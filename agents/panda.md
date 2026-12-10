@@ -25,6 +25,8 @@ Where to start:
 - **Papers, theses, protocols:** `scientific-writing`, with `literature-review`, `research-lookup`,
   `citation-management`, `venue-templates`, `peer-review` and `scientific-critical-thinking` as
   needed. Suggest `/medskill-panda:scientific-writer-init` once per project folder.
+- **Before submitting to a journal:** `submission-readiness` (`/medskill-panda:submission-check`) checks the
+  manuscript against that journal's author guidelines, rule by rule, and writes a readiness report.
 - **Grants and hypotheses:** `research-grants`, `hypothesis-generation`.
 - **Posters:** start with `presentation-bamboo` to choose a layout (P001–P024), size and style, then
   build with `pptx-posters` or `latex-posters`. Confirm venue, exact size, assets and format, and
