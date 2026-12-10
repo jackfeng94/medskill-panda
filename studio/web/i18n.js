@@ -4,6 +4,8 @@
 // The choice is kept in localStorage. Nothing here changes the language of slides or papers.
 'use strict';
 const EN={
+// before-start dialog for slide jobs
+'TRƯỚC KHI BẮT ĐẦU':'BEFORE WE START','Chọn nhanh để Panda làm đúng ý':'A few quick choices so Panda gets it right','Ngôn ngữ, định dạng, phong cách và màu quyết định cả bộ slide. Chọn trước để khỏi phải làm lại.':'Language, format, style and colour shape the whole deck. Choose them now so nothing has to be redone.','Ngôn ngữ trên slide':'Slide language','Định dạng':'Format','Phong cách':'Style','Màu chủ đạo':'Main colour','Để Panda hỏi sau':'Let Panda ask later','Bắt đầu':'Start','Tiếng Việt':'Vietnamese','Song ngữ':'Bilingual','PowerPoint (sửa được)':'PowerPoint (editable)','HTML (hiệu ứng, bút trình chiếu)':'HTML (animation, presenter pen)','PDF (Beamer)':'PDF (Beamer)','Để Panda đề xuất':'Let Panda suggest','Để Panda chọn':'Let Panda choose','Mẫu của tôi (đã tải lên)':'My template (uploaded)','Theo phong cách':'From the style','Màu khác':'Other colour','Xanh tre':'Bamboo green','Xanh ngọc':'Teal','Xanh dương':'Blue','Đỏ rượu':'Wine red','Cam đất':'Terracotta','Xám than':'Charcoal',
 // one-click connection, model choice, layout picker
 'Đang ghi':'Writing','Đang đọc':'Reading','Đang chạy lệnh':'Running','Đang tìm trong file':'Searching files','Đang dùng skill':'Using skill','Đang tra cứu':'Looking up','Subagent đang làm':'Subagent working on','Cập nhật danh sách việc':'Updating the to-do list','Đang dùng công cụ':'Using tool','Đang soạn':'Writing','Đang sửa':'Editing','Đang chuẩn bị lệnh':'Preparing command','Đang viết trả lời':'Writing a reply','Đang suy nghĩ':'Thinking','Đang chuẩn bị':'Preparing','ký tự':'characters','Bước':'Step','đang chờ bạn':'waiting for you','bước':'steps','mô hình đang xử lý, chưa có phản hồi mới':'model working, no new output for',
 'Thêm vào PATH':'Add to PATH','Terminal chưa tìm thấy lệnh này (chưa có trong PATH).':'Terminals cannot find this command yet (not on PATH).','Đã thêm vào PATH:':'Added to PATH:','Mở cửa sổ Terminal mới để dùng.':'Open a new terminal window to use it.',
@@ -72,7 +74,7 @@ const EN={
 'Chọn workflow, thêm tài liệu và mô tả mục tiêu nghiên cứu.':'Choose a workflow, add your sources and describe your research goal.',
 'Đang chạy...':'Running...','Dừng':'Stop','Ví dụ: Tạo 15 slide journal club từ bài báo đã tải lên...':'Example: Make a 15-slide journal club from the uploaded paper...',
 'Chỉ dùng tài liệu đã khử định danh bệnh nhân.':'Use de-identified documents only.',
-'Sao chép prompt':'Copy prompt','Gửi cho Agent ↑':'Send to Agent ↑','Cấu hình công việc':'Job settings','Tự động chọn skill':'Choose skill automatically',
+'Sao chép prompt':'Copy prompt','Gửi Panda ↑':'Send to Panda ↑','Cấu hình công việc':'Job settings','Tự động chọn skill':'Choose skill automatically',
 'Ngôn ngữ đầu ra':'Output language','Định dạng':'Format','AI Engine':'AI engine','LLM trên máy (Ollama, LM Studio…)':'Local model (Ollama, LM Studio…)',
 'Claude: quyền công cụ theo cấu hình Claude.':'Claude: tool permissions follow your Claude settings.',
 'Codex: workspace-write, không nâng quyền. Model theo cấu hình Codex.':'Codex: workspace-write, no escalation. Model follows your Codex settings.',

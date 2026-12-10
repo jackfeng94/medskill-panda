@@ -419,7 +419,8 @@ you work in the browser.
    Your browser opens a page at `127.0.0.1`. Keep the terminal window open while you work.
 3. The screens open in Vietnamese; click **EN** at the top right for English. Click **New
    project**, add your source files (PDF, DOCX, PPTX, CSV, images; de-identified), choose the
-   workflow, language and format on the right, type your request and click **Send to Agent**.
+   workflow, language and format on the right, type your request and click **Send to Panda**.
+   For slides and posters, Studio first asks the slide language, format, style and main colour.
 4. Panda answers in the chat. When it needs a tool (writing a file, running a script), a box
    shows the exact request: click **Allow once** or **Deny**. Allowing a tool does not approve the
    content; you still approve the brief and the plan in the chat.

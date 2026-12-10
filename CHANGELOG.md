@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Studio: nút gửi đổi thành "Gửi Panda"** (tiếng Anh "Send to Panda").
+- **Studio: nền mang chất Bamboo hơn.** Khối giới thiệu ở trang Tổng quan có hình thân tre, đốt và
+  lá vẽ phẳng; nền trang có thân tre rất nhạt dọc mép phải. Không dùng gradient hay bóng đổ.
+- **Studio hỏi trước khi làm slide.** Ở lượt đầu của một việc làm slide hoặc poster, một cửa sổ nhỏ
+  hỏi ngôn ngữ trên slide, định dạng (PowerPoint, HTML, PDF Beamer), phong cách Bamboo (hoặc mẫu
+  của bạn đã tải lên) và màu chủ đạo (theo phong cách, 6 màu có sẵn hoặc màu tự chọn). Lựa chọn
+  được gửi kèm cho Panda cùng lời dặn không hỏi lại; bấm "Để Panda hỏi sau" để bỏ qua.
+  `deck-grilling` giờ cũng hỏi phong cách và màu ngay vòng đầu khi chưa có mẫu.
 - **Studio bỏ ô tick xác nhận dữ liệu** trước khi gửi cho Agent. Không cần đánh dấu nữa; dưới khung
   soạn chỉ còn một dòng nhắc ngắn: chỉ dùng tài liệu đã khử định danh bệnh nhân. README và hướng
   dẫn bỏ bước "đánh dấu ô đồng ý".
