@@ -363,7 +363,7 @@ Một trang web chạy ngay trên máy của bạn, giao diện tiếng Việt h
 trong thư mục này và điều khiển Claude Code (hoặc Codex) thay bạn.
 
 <div align="center">
-<img src="assets/studio.vi.232c698e.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần cấu hình công việc và tài liệu nguồn; bên dưới là trang tổng quan, một yêu cầu cho phép dùng công cụ, câu hỏi brief và trang Bamboo" width="100%">
+<img src="assets/studio.vi.13863ce0.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần cấu hình công việc và tài liệu nguồn; bên dưới là trang tổng quan có hình tre, một yêu cầu cấp quyền kèm tiến độ trực tiếp, cửa sổ hỏi trước (ngôn ngữ, định dạng, phong cách, màu) và trang Bamboo" width="100%">
 </div>
 
 Cách cài và mở: xem [từng bước](#2-medskill-panda-studio-trên-trình-duyệt-không-cần-gõ-lệnh).

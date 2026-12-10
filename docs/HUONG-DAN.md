@@ -429,7 +429,7 @@ llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-cod
 **AI Engine** chọn **LLM trên máy (Ollama, LM Studio…)** và bấm **Tải danh sách**. Mô hình trên máy
 chậm hơn và dễ sai hơn ở việc dài: đọc kỹ kế hoạch và báo cáo kiểm tra. Chi tiết trong README.
 
-![Medskill Panda Studio](../assets/studio.vi.232c698e.png)
+![Medskill Panda Studio](../assets/studio.vi.13863ce0.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
 cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn

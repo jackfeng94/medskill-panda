@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Ảnh Studio trong README chụp lại** theo giao diện mới: nút "Gửi Panda", hình tre ở trang Tổng
+  quan, cửa sổ hỏi ngôn ngữ/định dạng/phong cách/màu, yêu cầu cấp quyền kèm thanh tiến độ trực tiếp,
+  và không còn ô tick xác nhận.
 - **Studio: nút gửi đổi thành "Gửi Panda"** (tiếng Anh "Send to Panda").
 - **Studio: nền mang chất Bamboo hơn.** Khối giới thiệu ở trang Tổng quan có hình thân tre, đốt và
   lá vẽ phẳng; nền trang có thân tre rất nhạt dọc mép phải. Không dùng gradient hay bóng đổ.
