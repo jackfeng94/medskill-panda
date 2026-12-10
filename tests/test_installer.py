@@ -227,6 +227,24 @@ class UpdaterTest(unittest.TestCase):
         self.assertEqual(kept, ["keep.bat"])
         self.assertEqual(list(root.rglob("*.panda-update")), [])
 
+    def test_a_background_update_reports_its_phases(self):
+        import time
+        root = self.dir / "panda"
+        (root / ".claude-plugin").mkdir(parents=True)
+        (root / ".claude-plugin" / "plugin.json").write_text('{"version": "1.0.0"}', encoding="utf-8")
+        z = self.dir / "new.zip"
+        archive(z, "1.4.0")
+        done = []
+        self.mod.start(root, done.append, fetch=lambda url, timeout: z.read_bytes())
+        for _ in range(200):
+            if done:
+                break
+            time.sleep(0.02)
+        job = self.mod.job()
+        self.assertEqual(job["phase"], "done")
+        self.assertEqual(job["result"]["version"], "1.4.0")
+        self.assertEqual(done[0]["version"], "1.4.0")
+
     def test_download_update_end_to_end_and_unsafe_archives_are_refused(self):
         root = self.dir / "panda"
         (root / ".claude-plugin").mkdir(parents=True)

@@ -260,7 +260,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/bamboo':return self.respond(200,(BAMBOO/'assets/medskill-panda-bamboo.html').read_bytes(),'text/html; charset=utf-8')
             if not self.auth():return self.fail(403,'Unauthorized local request')
             if path=='/api/catalog':return self.respond(200,CATALOG)
-            if path=='/api/update':return self.respond(200,updater.check(ROOT,VERSION))
+            if path=='/api/update':return self.respond(200,updater.job() if params.get('job') else updater.check(ROOT,VERSION))
             if path=='/api/install-cli':return self.respond(200,install_cli.status(str(params.get('target',[''])[0])))
             if path=='/api/status':
                 return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools(),'author':AUTHOR})
@@ -350,12 +350,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 raise ValueError('Unknown check')
             if path=='/api/update':
                 # Fixed source (this project's GitHub main branch); nothing from the request is used.
-                global RESTART
+                # Runs in the background; the page follows it with GET /api/update?job=1.
                 if any(r.status=='running' for r in list(RUNS.values())):raise ValueError('Stop the running task before updating.')
-                r=updater.apply(ROOT)
-                if r['ok'] and r['version'] and r['version']!=VERSION:
-                    RESTART=True;threading.Timer(.8,SERVER.shutdown).start()
-                r['restart']=RESTART;return self.respond(200,r)
+                def done(r):
+                    global RESTART
+                    if r['ok'] and r['version'] and r['version']!=VERSION:
+                        RESTART=True;threading.Timer(.8,SERVER.shutdown).start()
+                return self.respond(200,updater.start(ROOT,done))
             if path=='/api/install-pdf':
                 # Fixed command: pip installs PyMuPDF for the Python running Studio (user site). Nothing from the request is used.
                 with PDF_LOCK:r=install_pdf.install()

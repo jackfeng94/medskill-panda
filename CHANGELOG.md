@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.1
+
+- **Nút Cập nhật lớn trong Cài đặt & kết nối:** dòng chữ nhỏ "có bản mới… Cập nhật" trong mục Plugin
+  được thay bằng nút **Cập nhật lên vX** cạnh **Kiểm tra lại**, kèm một khung báo bản mới. Khi cập nhật,
+  khung hiện tiến độ tải (MB), bước cài và khởi động lại; Studio tự tải lại trang khi bản mới đã chạy.
+  Cập nhật chạy nền (`/api/update?job=1` để xem tiến độ), không còn treo yêu cầu trong lúc tải.
+- **Trang Cài đặt & kết nối sắp xếp lại:** cột trái "Studio trên máy này" (phiên bản, Python, PyMuPDF,
+  thư mục dự án kèm nút Sao chép), cột phải "Kết nối AI" có nút **Cài** Claude Code / Codex ngay cạnh
+  khi máy chưa có, và lời giải thích ngắn gọn hơn.
+
 ## 2.2.0
 
 - **Studio là cách dùng chính, cài đủ bằng một lệnh:** lệnh cài (`install.sh`, `install.ps1`) giờ cài

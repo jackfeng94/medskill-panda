@@ -31,10 +31,21 @@ def parse(version):
     return tuple(out)
 
 
-def _get(url, timeout):
+def _get(url, timeout, report=None):
     req = urllib.request.Request(url, headers={'User-Agent': 'medskill-panda-studio'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        if report is None:
+            return r.read()
+        total = int(r.headers.get('Content-Length') or 0) or None
+        chunks, got = [], 0
+        while True:
+            chunk = r.read(256 * 1024)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            got += len(chunk)
+            report('download', got, total)
+        return b''.join(chunks)
 
 
 def check(root, current, fetch=None, max_age=3600):
@@ -111,9 +122,11 @@ def sync(src, dst, keep=()):
     return kept
 
 
-def apply(root, url=ZIP_URL, fetch=None, git=None):
-    """Update root in place. Returns {ok, version, method, kept, log}."""
+def apply(root, url=ZIP_URL, fetch=None, git=None, report=None):
+    """Update root in place. Returns {ok, version, method, kept, log}. report(phase, done, total)
+    is told about the download and the copy, for the progress line on the Setup page."""
     root = Path(root)
+    report = report or (lambda *a: None)
     with _LOCK:
         if (root / '.git').exists():
             cmd = [git or shutil.which('git') or 'git', '-C', str(root), 'pull', '--ff-only']
@@ -125,12 +138,44 @@ def apply(root, url=ZIP_URL, fetch=None, git=None):
             return {'ok': ok, 'version': _version(root), 'method': 'git', 'kept': [], 'log': log}
         with tempfile.TemporaryDirectory(prefix='medskill-panda-update-') as tmp:
             zip_path = Path(tmp) / 'panda.zip'
-            zip_path.write_bytes((fetch or _get)(url, 300))
+            report('download', 0, None)
+            zip_path.write_bytes(fetch(url, 300) if fetch else _get(url, 300, report))
+            report('install', 0, None)
             new = _unpack(zip_path, Path(tmp) / 'x')
             keep = {WINDOWS_LAUNCHER} if os.name == 'nt' else set()
             kept = sync(new, root, keep)
         _CACHE.clear()
         return {'ok': True, 'version': _version(root), 'method': 'download', 'kept': kept, 'log': ''}
+
+
+JOB = {'phase': None}
+
+
+def start(root, on_done, fetch=None):
+    """Run apply() in the background; job() says where it is. on_done(result) runs when it ends."""
+    with _LOCK:
+        if JOB.get('phase') in ('start', 'download', 'install'):
+            return job()
+        JOB.clear()
+        JOB.update(phase='start', done=0, total=None, result=None, error=None, at=time.time())
+
+    def report(phase, done, total):
+        JOB.update(phase=phase, done=done, total=total)
+
+    def work():
+        try:
+            r = apply(root, fetch=fetch, report=report)
+        except Exception as e:
+            r = {'ok': False, 'version': None, 'method': 'download', 'kept': [], 'log': str(e)[:500]}
+        JOB.update(phase='done' if r['ok'] else 'failed', result=r)
+        on_done(r)
+
+    threading.Thread(target=work, daemon=True).start()
+    return job()
+
+
+def job():
+    return {k: JOB.get(k) for k in ('phase', 'done', 'total', 'result')}
 
 
 def _version(root):
