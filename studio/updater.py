@@ -48,16 +48,23 @@ def _get(url, timeout, report=None):
         return b''.join(chunks)
 
 
-def check(root, current, fetch=None, max_age=3600):
-    """{current, latest, available, method, error}. The GitHub answer is kept for an hour."""
+def check(root, current, fetch=None, max_age=900, fresh=False):
+    """{current, latest, available, method, error}.
+
+    The GitHub answer is kept for 15 minutes (a failed check for one minute); fresh=True, sent by the
+    Check again button, asks GitHub straight away. raw.githubusercontent.com caches a file for five
+    minutes, so the request carries a changing query string to get the file as it is on main now."""
     root = Path(root)
     method = 'git' if (root / '.git').exists() else 'download'
     now = time.time()
-    if fetch is None and _CACHE.get('at', 0) > now - max_age:
+    if fetch is None and not fresh and _CACHE.get('at', 0) > now - (60 if _CACHE.get('error') else max_age):
         latest, error = _CACHE['latest'], _CACHE['error']
     else:
+        url = VERSION_URL
+        if url.startswith('https://raw.githubusercontent.com/'):
+            url += ('&' if '?' in url else '?') + 't=%d' % now
         try:
-            latest, error = json.loads((fetch or _get)(VERSION_URL, 10).decode('utf-8'))['version'], None
+            latest, error = json.loads((fetch or _get)(url, 10).decode('utf-8'))['version'], None
         except Exception as e:   # offline, rate-limited, proxy: the button just stays hidden
             latest, error = None, str(e)[:200]
         if fetch is None:

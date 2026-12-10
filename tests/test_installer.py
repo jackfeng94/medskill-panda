@@ -210,6 +210,25 @@ class UpdaterTest(unittest.TestCase):
         self.assertFalse(r["available"])
         self.assertIn("no network", r["error"])
 
+    def test_the_version_check_is_cached_but_check_again_asks_github(self):
+        calls = []
+        def get(url, timeout):
+            calls.append(url)
+            return json.dumps({"version": "9.0.0"}).encode()
+        old_get, old_url = self.mod._get, self.mod.VERSION_URL
+        self.mod._get, self.mod.VERSION_URL = get, "https://raw.githubusercontent.com/o/r/main/plugin.json"
+        self.mod._CACHE.clear()
+        try:
+            self.assertTrue(self.mod.check(self.dir, "2.0.0")["available"])
+            self.mod.check(self.dir, "2.0.0")
+            self.assertEqual(len(calls), 1)
+            self.assertTrue(self.mod.check(self.dir, "2.0.0", fresh=True)["available"])
+            self.assertEqual(len(calls), 2)
+            self.assertIn("?t=", calls[0])   # past the five-minute cache of raw.githubusercontent.com
+        finally:
+            self.mod._get, self.mod.VERSION_URL = old_get, old_url
+            self.mod._CACHE.clear()
+
     def test_update_replaces_the_folder_and_keeps_git_and_kept_files(self):
         root = self.dir / "panda"
         (root / ".claude-plugin").mkdir(parents=True)
