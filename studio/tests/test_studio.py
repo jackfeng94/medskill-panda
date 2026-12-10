@@ -4,12 +4,14 @@ import base64, json, os, re, subprocess, sys, tempfile, time, urllib.request, ur
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 MOCK=r'''#!/usr/bin/env python3
+import sys as _s, traceback as _t
+_s.excepthook=lambda *e:(open(_s.argv[0]+'.log','a',encoding='utf-8').write(''.join(_t.format_exception(*e))),_s.__excepthook__(*e))
 import json, os, subprocess, sys
 from pathlib import Path
 args=sys.argv[1:]
 def opt(name):return args[args.index(name)+1] if name in args else None
 sid=opt('--resume') or opt('--session-id')
-prompt=sys.stdin.read()
+prompt=sys.stdin.buffer.read().decode('utf-8')  # Studio writes UTF-8; Windows would decode as cp1252
 def emit(x):print(json.dumps(x),flush=True)
 emit({'type':'system','subtype':'init','session_id':sid})
 if 'FAIL_TEST' in prompt:
@@ -29,6 +31,12 @@ if a=='allow':Path('outputs/test.txt').write_text('[TEST] synthetic output, not 
 emit({'type':'result','subtype':'success','result':'[TEST] decision: '+a,'session_id':sid})
 '''
 
+def mock_log():
+    """What the mock CLI wrote when it crashed (shown in assertion messages)."""
+    try:return open(MOCK_LOG[0],encoding='utf-8').read()
+    except OSError:return ''
+MOCK_LOG=['']
+
 def windows_wrapper(script):
     """Windows cannot run a script with a #! line: wrap it in a .cmd that starts it with this Python."""
     if os.name!='nt':return script
@@ -36,7 +44,7 @@ def windows_wrapper(script):
 
 def main():
     with tempfile.TemporaryDirectory() as td:
-        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755);mock=windows_wrapper(mock)
+        tmp=Path(td);mock=tmp/'mock-claude';mock.write_text(MOCK, encoding="utf-8");mock.chmod(0o755);MOCK_LOG[0]=str(mock)+'.log';mock=windows_wrapper(mock)
         env={**os.environ,'PANDA_STUDIO_HOME':str(tmp/'workspace'),'PANDA_CLAUDE_BIN':str(mock)}
         server=subprocess.Popen([sys.executable,'-B',str(ROOT/'studio/server.py'),'--no-browser'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env, encoding="utf-8", errors="replace")
         try:
@@ -61,7 +69,7 @@ def main():
             def run(prompt):return call('/api/run',{'pid':pid,'prompt':prompt,'skill':'medical-deck','language':'English','format':'PPTX','scenario':'S002','theme':'academic'})['id']
             rid=run('TEST first run');pending=wait(rid,lambda d:d['pending'])['pending'][0]
             call('/api/decision',{'run':rid,'id':pending['id'],'decision':'allow'});r=wait(rid,lambda d:d['status']!='running');assert r['status']=='completed',r
-            time.sleep(.2);d=call('/api/project/'+pid);assert d['session'] and any(f['path']=='outputs/test.txt' for f in d['files']);session=d['session']
+            time.sleep(.2);d=call('/api/project/'+pid);assert d['session'] and any(f['path']=='outputs/test.txt' for f in d['files']),(d,mock_log());session=d['session']
             req=urllib.request.Request(origin+'/api/file?pid='+pid+'&path=outputs%2Ftest.txt',headers={'X-Panda-Token':token})
             with urllib.request.urlopen(req) as r:assert r.read().startswith(b'[TEST]')
             try:
