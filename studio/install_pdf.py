@@ -28,11 +28,11 @@ def in_venv():
     return sys.prefix != getattr(sys, 'base_prefix', sys.prefix)
 
 
-def pip_command(extra=()):
+def pip_command(extra=(), packages=(PACKAGE,)):
     cmd = [sys.executable or 'python', '-m', 'pip', 'install', '--disable-pip-version-check', '--no-input', '--progress-bar', 'off']
     if not in_venv():
         cmd.append('--user')
-    return cmd + list(extra) + [PACKAGE]
+    return cmd + list(extra) + list(packages)
 
 
 def _run(cmd, timeout):
@@ -49,28 +49,39 @@ def _tail(text, lines=12):
     return '\n'.join([l for l in text.strip().splitlines() if l.strip()][-lines:])
 
 
-def install(timeout=900, run=None):
-    """Install PyMuPDF if it is missing. Returns {ok, version, already, command, log}."""
+def pip_install(packages, timeout=900, run=None):
+    """pip install into the user site (or the active virtual environment), with the fallbacks for a
+    missing pip and an "externally managed" Python. Returns (returncode, command, output)."""
     run = run or _run
-    have = version()
-    if have:
-        return {'ok': True, 'version': have, 'already': True, 'command': '', 'log': ''}
-    cmd = pip_command()
+    cmd = pip_command(packages=packages)
     rc, out = run(cmd, timeout)
     if rc != 0 and 'No module named pip' in out:
         run([sys.executable, '-m', 'ensurepip', '--upgrade'] + ([] if in_venv() else ['--user']), timeout)
         rc, out = run(cmd, timeout)
     if rc != 0 and 'externally-managed' in out:
-        cmd = pip_command(['--break-system-packages'])
+        cmd = pip_command(['--break-system-packages'], packages)
         rc, out = run(cmd, timeout)
     if rc == 0:
-        # A user site folder made just now is not on sys.path yet; add it so Studio sees the new package.
-        try:
-            user_site = site.getusersitepackages()
-            if os.path.isdir(user_site) and user_site not in sys.path:
-                site.addsitedir(user_site)
-        except Exception:
-            pass
+        add_user_site()
+    return rc, cmd, out
+
+
+def add_user_site():
+    """A user site folder made just now is not on sys.path yet; add it so Studio sees new packages."""
+    try:
+        user_site = site.getusersitepackages()
+        if os.path.isdir(user_site) and user_site not in sys.path:
+            site.addsitedir(user_site)
+    except Exception:
+        pass
+
+
+def install(timeout=900, run=None):
+    """Install PyMuPDF if it is missing. Returns {ok, version, already, command, log}."""
+    have = version()
+    if have:
+        return {'ok': True, 'version': have, 'already': True, 'command': '', 'log': ''}
+    rc, cmd, out = pip_install([PACKAGE], timeout, run)
     now = version()
     return {'ok': bool(now), 'version': now, 'already': False, 'command': ' '.join(cmd), 'log': _tail(out)}
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.5.0
+
+- **Cài công cụ bổ trợ ngay trong Studio:** trang **Cài đặt & kết nối** có thêm mục "Công cụ bổ trợ
+  cho skill", cho biết máy đã có Node.js, pptxgenjs, LibreOffice, Pandoc, LaTeX, Git và các thư viện
+  Python mà skill dùng (python-pptx, python-docx, pypdf, openpyxl, requests, markitdown, matplotlib,
+  pillow) hay chưa. Nút **Cài** chạy trình cài chính thức khi không cần mật khẩu quản trị: winget trên
+  Windows, Homebrew trên macOS, pip và npm cho riêng tài khoản của bạn. Khi cần quyền quản trị (apt trên
+  Linux, BasicTeX trên macOS), Studio đưa lệnh để sao chép và trang tải. Lệnh cài được cố định trong
+  `studio/install_tools.py`; trang web chỉ gửi tên công cụ. Công cụ vừa cài mà chưa có trong PATH vẫn
+  được agent tìm thấy, vì Studio thêm thư mục của nó (và `NODE_PATH` cho pptxgenjs) khi chạy Claude Code
+  hoặc Codex.
+- **README gọn lại, tập trung vào Studio:** cài Studio, dùng Studio trong 5 bước, trang Cài đặt & kết
+  nối, nên hỏi gì; các cách dùng khác (Claude Code, ChatGPT và Codex, ứng dụng Bamboo) và danh sách skill
+  rút còn một mục ngắn. Phần chi tiết vẫn nằm trong hướng dẫn từng bước và `studio/README.md`.
+
 ## 2.4.0
 
 - **Tự phát hành trên GitHub:** khi phiên bản mới vào nhánh `main`, workflow `release` tự tạo bản phát

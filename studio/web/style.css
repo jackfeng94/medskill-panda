@@ -60,3 +60,4 @@ dialog.layout-dialog{width:min(1100px,96vw);max-height:92vh}.layout-dialog .dial
 .sidebar .has-update::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#c2560f;margin-left:8px;vertical-align:middle}
 .update-notes{margin-top:8px;font-size:13px}.update-notes summary{cursor:pointer;color:var(--green);font-weight:600}.update-notes ul{margin:8px 0;padding-left:18px;line-height:1.55;max-height:260px;overflow:auto}.update-notes li{margin-bottom:6px}.update-notes p{margin:8px 0}.update-notes a{font-size:12.5px;color:var(--green)}
 .update-notes strong{display:inline;font-size:inherit}.update-notes code{font-size:12px;background:var(--green2);padding:0 3px}
+.tools-panel{grid-column:1/-1}.tools-panel>p{margin:0 0 6px}#tools .w-row small{overflow-wrap:anywhere}#tools .row-actions{flex-wrap:wrap;justify-content:flex-end}

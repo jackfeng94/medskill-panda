@@ -14,12 +14,14 @@ import asking
 import install_pdf
 import updater
 import install_cli
+import install_tools
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
 BAMBOO=ROOT/'skills/presentation-bamboo'
 HOME=Path(os.environ.get('PANDA_STUDIO_HOME',str(Path.home()/'Medskill Panda Projects'))).expanduser().resolve()
 STATE=HOME/'_studio'; PROJECTS=HOME/'projects'
+install_tools.PREFIX=STATE/'tools'   # npm packages the skills use (pptxgenjs) live here
 MANIFEST=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding="utf-8"));VERSION=MANIFEST['version']
 # Shown on the welcome page: the author's name and profile link (never the e-mail address).
 AUTHOR={'name':str((MANIFEST.get('author') or {}).get('name',''))[:80],'url':str((MANIFEST.get('author') or {}).get('url',''))[:200]}
@@ -154,7 +156,7 @@ def run_worker(run,body):
         else:opts=['--mcp-config',json.dumps(config),'--append-system-prompt',agent]
         args=[cli,'--print','--output-format','stream-json','--verbose','--include-partial-messages','--plugin-dir',str(ROOT),'--permission-mode','default','--permission-prompt-tool','mcp__panda_permission__approve',*opts,'--max-turns','50','--disallowedTools','AskUserQuestion']
         args+=['--resume',session] if session else ['--session-id',sid]
-        env=os.environ.copy();env.pop('CLAUDECODE',None)
+        env=install_tools.child_env(os.environ.copy());env.pop('CLAUDECODE',None)
         if d.get('provider')=='local':
             # Same Claude Code run, but every model request goes to the local server.
             cfg=d.get('local') or {};lp=local_llm.resolve(cfg.get('server',''),cfg.get('url',''));lm=local_llm.check_model(cfg.get('model',''))
@@ -280,6 +282,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/api/catalog':return self.respond(200,CATALOG)
             if path=='/api/update':return self.respond(200,updater.job() if params.get('job') else updater.check(ROOT,VERSION,fresh=bool(params.get('fresh'))))
             if path=='/api/install-cli':return self.respond(200,install_cli.status(str(params.get('target',[''])[0])))
+            if path=='/api/tools':return self.respond(200,install_tools.status())
             if path=='/api/status':
                 return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools(),'author':AUTHOR})
             if path=='/api/codex-models':return self.respond(200,connect.codex_models())
@@ -379,6 +382,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 # Fixed command: pip installs PyMuPDF for the Python running Studio (user site). Nothing from the request is used.
                 with PDF_LOCK:r=install_pdf.install()
                 r['pdf']=connect.pdf_tools();return self.respond(200,r)
+            if path=='/api/install-tool':
+                # One of the fixed commands in install_tools.TOOLS; the request only names the tool.
+                return self.respond(200,install_tools.start(str(d.get('target') or '')))
             if path=='/api/fix-path':
                 # Windows: put the folder of the detected CLI on the user PATH so terminals find it.
                 target=d.get('target')
