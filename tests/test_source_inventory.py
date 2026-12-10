@@ -95,7 +95,7 @@ class InventoryTest(unittest.TestCase):
         with mock.patch.object(inv, "_fitz", return_value=None):
             data = inv.inventory([self.dir], self.dir / "out")
         self.assertEqual([(i["id"], i["image"]) for i in data["items"]], [("F1", None), ("T1", None)])
-        self.assertTrue(any("PyMuPDF" in n for n in data["notes"]))
+        self.assertTrue(any("PyMuPDF" in n and inv.install_command() in n for n in data["notes"]))
 
     @unittest.skipUnless(HAS["docx"], "needs python-docx")
     def test_docx_pictures_and_tables_follow_their_captions(self):
@@ -116,6 +116,14 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(ids["F1"]["image"], "F1.png")
         self.assertEqual(json.loads((self.dir / "out" / "T1.json").read_text(encoding="utf-8"))["rows"],
                          [["Polyp score", "-2.1"]])
+
+    def test_studio_reports_pdf_tools_and_the_install_command(self):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import connect
+        tools = connect.pdf_tools()
+        self.assertEqual(tools["pymupdf"] is not None, HAS["fitz"])
+        self.assertTrue(tools["install"].endswith("-m pip install pymupdf"))
+        self.assertEqual(tools["install"], inv.install_command())
 
     def test_several_sources_are_numbered_in_order(self):
         png(self.dir / "a.png")

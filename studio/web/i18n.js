@@ -4,6 +4,8 @@
 // The choice is kept in localStorage. Nothing here changes the language of slides or papers.
 'use strict';
 const EN={
+// PDF tools on the setup page
+'PyMuPDF (cắt hình từ PDF)':'PyMuPDF (crops PDF figures)','Đã cài':'Installed','Chưa cài':'Not installed','chỉ liệt kê được chú thích':'captions only','Sao chép lệnh cài':'Copy install command',
 // Time left in the run bar
 'còn ~{m}':'~{m} left','bước này còn ~{m}':'this step ~{m} left','phút':'min','giờ':'h',
 // Panda's questions as a form

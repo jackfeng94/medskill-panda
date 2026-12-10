@@ -97,6 +97,10 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
   written. After 45 s without news the bar says the model is still working. Each log line carries
   its time. `studio/progress.py` does the bookkeeping; it shows file names and command
   descriptions, never file contents.
+- **PDF tools.** Setup & connection shows whether PyMuPDF is installed in the Python running Studio
+  (it crops the figures and tables of source PDFs onto slides) and copies the install command when
+  it is not. Studio installs nothing; when a run needs PyMuPDF, Panda asks first, and the install
+  command still goes through the tool permission prompt.
 - **Questions in a pop-up.** When Panda needs a decision (brief questions, plan approval, a choice
   between options) it ends its message with a fenced `panda-questions` JSON block (the format is in
   `studio/asking.py`, added to the agent's instructions for Claude Code and Codex). When the run ends,
