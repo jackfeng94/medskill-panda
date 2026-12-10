@@ -1,0 +1,31 @@
+Fictional Journal of Rhinology: instructions for authors (example for Medskill Panda; not a real journal)
+
+Research articles
+Research articles report original clinical or laboratory research. The main text should not exceed 3500 words, excluding the abstract, references, tables and figure legends.
+
+Title page
+The title page must list the full title, the names and affiliations of all authors, and the corresponding author's e-mail address.
+
+Abstract
+The abstract must not exceed 250 words and must be structured with the headings Background, Methods, Results and Conclusions. Randomised trials must give the trial registration number at the end of the abstract.
+
+Keywords
+Provide three to ten keywords that represent the main content of the article.
+
+Main text
+Organise the main text under the headings Introduction, Methods, Results, Discussion and Conclusions.
+
+Declarations
+All manuscripts must contain a Declarations section with the following headings: Ethics approval and consent to participate; Consent for publication; Availability of data and materials; Competing interests; Funding; Authors' contributions; Acknowledgements.
+
+Reporting
+Randomised trials must follow the CONSORT 2025 statement and submit a completed checklist as an additional file.
+
+Figures and tables
+Cite every figure and table in the text in consecutive order. Each figure needs a legend. Supply each figure as a separate file at a resolution of at least 300 dpi.
+
+References
+Number references consecutively in the order cited, using square brackets, in the Vancouver style.
+
+Formatting
+Manuscripts must be double-spaced, with line numbers and page numbers.

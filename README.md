@@ -12,10 +12,10 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.5.0](https://img.shields.io/badge/version-2.5.0-4a5a6a)](CHANGELOG.md)
-[![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
+[![version 2.6.0](https://img.shields.io/badge/version-2.6.0-4a5a6a)](CHANGELOG.md)
+[![skills-38-](https://img.shields.io/badge/skills-38-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 144](https://img.shields.io/badge/unit%20tests-144-11607a)](tests/)
+[![unit tests 151](https://img.shields.io/badge/unit%20tests-151-11607a)](tests/)
 
 <img src="assets/studio.12731b0a.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page with bamboo artwork, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the Bamboo page" width="100%">
 
@@ -118,6 +118,9 @@ troubleshooting: [`studio/README.md`](studio/README.md).
   `out/` closed until you approve `plan.md`.
 - **No "AI slides".** Eyebrow labels, "click for next" cues, placeholders and other tells of
   machine-made slides are caught when the file is saved.
+- **Ready to submit?** **Check before submitting** compares the manuscript with the journal's
+  author guidelines rule by rule: every rule quoted, every verdict tied to evidence in the
+  manuscript, then what to fix first and a revision checklist (HTML and PDF).
 - **Three formats.** HTML (one offline file with a laser pointer), PowerPoint in your own template
   with editable charts, and LaTeX Beamer.
 - **Local and international.** Vietnamese number format (`0,58`), Ministry of Health guidance and
@@ -141,6 +144,7 @@ troubleshooting: [`studio/README.md`](studio/README.md).
 | See where each talk stands | `/medskill-panda:status` |
 | Set up a writing project | `/medskill-panda:scientific-writer-init` |
 | Check a Word, LaTeX or Markdown manuscript | `/medskill-panda:audit-manuscript paper.docx` |
+| Check a manuscript against a journal's author guidelines before submitting | `/medskill-panda:submission-check paper.docx guidelines.pdf` |
 | Turn your paper into a talk or poster with the same numbers | `/medskill-panda:paper-to-deck` |
 
 In Studio, type the request in the chat. The `/medskill-panda:…` commands work in Claude Code.
@@ -171,12 +175,12 @@ catalogue. See [`openai/mcp/README.md`](openai/mcp/README.md).
 
 ## Skills
 
-37 skills. Panda (`agents/panda.md`) picks them for you; `medical-deck` is the entry point for slides.
+38 skills. Panda (`agents/panda.md`) picks them for you; `medical-deck` is the entry point for slides.
 
 | Group | Skills |
 |-------|--------|
 | Presentations | `medical-deck` · `deck-grilling` · `deck-planning` · `presentation-bamboo` · `evidence-research` · `medical-figures` · `template-matching` · `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` · `slop-audit` · `evidence-audit` · `grill-deck` · `audit-deck` |
-| Writing and research | `scientific-writing` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
+| Writing and research | `scientific-writing` · `submission-readiness` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
 | Clinical (research or de-identified data only) | `clinical-reports` · `clinical-decision-support` · `treatment-plans` |
 | Figures and posters | `scientific-schematics` · `infographics` · `generate-image` · `latex-posters` · `pptx-posters` |
 | Files and web | `docx` · `pdf` · `pptx` · `xlsx` · `markitdown` · `parallel-web` |

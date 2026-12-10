@@ -327,7 +327,25 @@ Chỗ nào ghi `[MISSING: …]` là thông tin **chỉ bạn mới điền đư�
 
 *Bản thảo mẫu: tóm tắt tiếng Anh và tiếng Việt, bảng từ dữ liệu, và chỗ `[MISSING]` mà bộ kiểm tra chỉ ra.*
 
-### 9.4. Từ bài báo ra slide hoặc poster
+### 9.4. Đối chiếu với hướng dẫn của tạp chí trước khi nộp
+
+Khi bản thảo đã gần xong, đối chiếu nó với hướng dẫn tác giả của tạp chí định nộp. Đính kèm hướng
+dẫn (PDF hoặc văn bản) hoặc đưa địa chỉ trang web:
+
+```text
+/medskill-panda:submission-check paper.docx guidelines.pdf
+```
+
+Trong Studio, chọn **Kiểm tra trước khi nộp** ở trang tổng quan. Plugin đo những gì đo được (độ dài
+và các mục của tóm tắt, từ khoá, số chữ, các mục cam kết, việc trích dẫn hình và bảng, kiểu tài liệu
+tham khảo, số dòng và số trang trong Word), biến mỗi yêu cầu của hướng dẫn thành một điều kiểm tra có
+trích nguyên văn, và mỗi kết luận "đạt" đều gắn với bằng chứng trong bản thảo. Những gì không kiểm
+được từ các file đang có (độ phân giải hình, thư gửi ban biên tập) được ghi rõ là chưa kiểm chứng.
+Kết quả là `submission/readiness.html` (kèm PDF): việc cần sửa trước, danh sách kiểm tra và toàn bộ
+điều kiểm tra. Con số trên báo cáo đo mức bản thảo theo đúng hướng dẫn, không phải khả năng được
+nhận đăng.
+
+### 9.5. Từ bài báo ra slide hoặc poster
 
 Khi bài báo đã viết xong, chuyển nó thành slide hoặc poster dùng **cùng số liệu**:
 

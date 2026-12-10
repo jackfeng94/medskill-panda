@@ -1,0 +1,14 @@
+name: submission-readiness
+description: Use when a manuscript is about to be submitted to a journal and someone
+  wants to know what still breaks the journal's author guidelines - word limits, abstract
+  structure, keywords, declarations, trial registration, reporting checklist, figures,
+  references, formatting. Checks the draft against the guidelines the user supplies
+  or names, quotes each rule word for word, ties every verdict to evidence in the
+  manuscript, and writes a readiness report (HTML, Markdown, optional PDF) with what
+  to fix first and a revision checklist.
+license: MIT
+compatibility: The script needs Python 3.8+ and the standard library; reading a PDF
+  manuscript needs PyMuPDF or pypdf; --pdf needs Chrome, Edge or Chromium.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

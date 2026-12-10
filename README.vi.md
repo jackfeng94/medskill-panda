@@ -12,10 +12,10 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.5.0](https://img.shields.io/badge/version-2.5.0-4a5a6a)](CHANGELOG.md)
-[![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#các-skill)
+[![version 2.6.0](https://img.shields.io/badge/version-2.6.0-4a5a6a)](CHANGELOG.md)
+[![skills-38-](https://img.shields.io/badge/skills-38-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 144](https://img.shields.io/badge/unit%20tests-144-11607a)](tests/)
+[![unit tests 151](https://img.shields.io/badge/unit%20tests-151-11607a)](tests/)
 
 <img src="assets/studio.vi.13863ce0.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan có hình tre, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang Bamboo" width="100%">
 
@@ -114,6 +114,9 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
   cho đến khi bạn đồng ý `plan.md`.
 - **Không "slide AI".** Nhãn eyebrow, gợi ý "bấm tiếp", placeholder và các dấu hiệu slide do máy
   làm bị phát hiện ngay lúc lưu.
+- **Đã sẵn sàng nộp chưa?** **Kiểm tra trước khi nộp** đối chiếu bản thảo với hướng dẫn tác giả
+  của tạp chí theo từng yêu cầu: trích nguyên văn yêu cầu, mỗi kết luận gắn với bằng chứng trong bản
+  thảo, rồi đưa ra việc cần sửa trước và danh sách kiểm tra (HTML và PDF).
 - **Ba định dạng.** HTML (một file chạy offline, có bút laser), PowerPoint trong template của bạn
   với biểu đồ sửa được, và LaTeX Beamer.
 - **Hợp với Việt Nam.** Định dạng số `0,58`, phác đồ Bộ Y tế và Dược thư Quốc gia, hoặc bất kỳ
@@ -137,6 +140,7 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
 | Xem từng bài nói đang ở bước nào | `/medskill-panda:status` |
 | Thiết lập dự án viết bài | `/medskill-panda:scientific-writer-init` |
 | Kiểm tra bản thảo Word, LaTeX hoặc Markdown | `/medskill-panda:audit-manuscript paper.docx` |
+| Đối chiếu bản thảo với hướng dẫn tác giả của tạp chí trước khi nộp | `/medskill-panda:submission-check paper.docx guidelines.pdf` |
 | Chuyển bài báo thành bài nói hoặc poster, giữ nguyên số liệu | `/medskill-panda:paper-to-deck` |
 
 Trong Studio, gõ yêu cầu vào khung chat. Các lệnh `/medskill-panda:…` dùng trong Claude Code.
@@ -167,12 +171,12 @@ cục. Xem [`openai/mcp/README.md`](openai/mcp/README.md).
 
 ## Các skill
 
-37 skill. Panda (`agents/panda.md`) tự chọn cho bạn; `medical-deck` là điểm bắt đầu cho slide.
+38 skill. Panda (`agents/panda.md`) tự chọn cho bạn; `medical-deck` là điểm bắt đầu cho slide.
 
 | Nhóm | Skill |
 |------|-------|
 | Trình bày | `medical-deck` · `deck-grilling` · `deck-planning` · `presentation-bamboo` · `evidence-research` · `medical-figures` · `template-matching` · `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` · `slop-audit` · `evidence-audit` · `grill-deck` · `audit-deck` |
-| Viết và nghiên cứu | `scientific-writing` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
+| Viết và nghiên cứu | `scientific-writing` · `submission-readiness` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
 | Lâm sàng (chỉ dữ liệu nghiên cứu hoặc đã bỏ định danh) | `clinical-reports` · `clinical-decision-support` · `treatment-plans` |
 | Hình và poster | `scientific-schematics` · `infographics` · `generate-image` · `latex-posters` · `pptx-posters` |
 | File và web | `docx` · `pdf` · `pptx` · `xlsx` · `markitdown` · `parallel-web` |
