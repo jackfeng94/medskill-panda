@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.1
 
 - **Cài Studio bằng một lệnh trên macOS và Linux.** `install.sh`:
   `curl -fsSL https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.sh | sh`
