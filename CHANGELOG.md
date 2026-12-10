@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2
+
+- **Số slide ở góc phải chân trang trong hình xem trước Bamboo:** mỗi slide vẽ trong Studio (thẻ bố cục,
+  khung chi tiết từng slide, slide ví dụ của style) có số thứ tự ở góc phải chân trang, khớp với deck
+  PPTX và HTML vốn đã đánh số ở vị trí này.
+
 ## 2.3.1
 
 - **Studio phát hiện bản mới kịp thời:** trước đây Studio nhớ kết quả kiểm tra phiên bản trong một giờ, kể
