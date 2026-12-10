@@ -369,7 +369,7 @@ A local page in your browser, in Vietnamese or English, for people who would rat
 computer, uses the plugin in this folder, and drives Claude Code (or Codex) for you.
 
 <div align="center">
-<img src="assets/studio.90c1bb71.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request, the brief questions and the Bamboo page" width="100%">
+<img src="assets/studio.12731b0a.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page with bamboo artwork, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the Bamboo page" width="100%">
 </div>
 
 How to install and start it: [step by step](#2-medskill-panda-studio-browser-no-terminal-work).
