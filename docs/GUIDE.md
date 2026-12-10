@@ -407,6 +407,30 @@ plugin's copy: updates replace it.
 need Python 3.9+ and Claude Code installed and signed in once (sections 4 and 5), but after that
 you work in the browser.
 
+**macOS and Linux, one command (recommended).** Open Terminal, paste this line and press Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.sh | sh
+```
+
+It downloads Studio into `~/medskill-panda`, adds **Medskill Panda Studio** to your Applications
+(macOS) or applications menu (Linux) and opens it. macOS shows no "Apple could not verify" warning,
+because nothing was downloaded through the browser. Next time open it from Launchpad or Spotlight.
+Run the same line again to update; your projects (`~/Medskill Panda Projects`) are kept.
+
+**Windows, one command.** Open PowerShell (Start menu → type "PowerShell"), paste this line and
+press Enter:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/jackfeng94/medskill-panda/main/install.ps1 | iex"
+```
+
+It installs into `%USERPROFILE%\medskill-panda`, adds **Medskill Panda Studio** to the Start menu and
+the desktop and starts it; the launcher offers to install Python and Git for Windows if they are
+missing. Run it again to update.
+
+**By hand (without a terminal):**
+
 1. Download the plugin folder: on the GitHub page, **Code → Download ZIP**, then unzip it. Do not
    run it from inside the ZIP.
 2. Double-click `Start Medskill Panda.command` (macOS) or `Start Medskill Panda.bat` (Windows).
