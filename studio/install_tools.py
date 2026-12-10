@@ -2,7 +2,8 @@
 
 Claude Code or Codex is enough to plan and write. Some steps need more on the computer:
 Node.js and pptxgenjs (Bamboo frames, PowerPoint drafts), LibreOffice (renders PPTX and DOCX to
-PDF and images for the checks), Pandoc (Markdown and Word), LaTeX (Beamer, LaTeX posters), Git
+PDF and images for the checks), Pandoc (Markdown and Word), LaTeX (Beamer, LaTeX posters), Tesseract
+(reads text burned into clinical images, to cover patient identifiers), Git
 (Claude Code's Bash tool on Windows) and a few Python packages (python-pptx, python-docx, pypdf…).
 
 Every install command is fixed in TOOLS: the browser only names a tool. Studio runs it when the
@@ -37,6 +38,13 @@ TOOLS = {
               'nt': [r'%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe', r'%ProgramFiles%\MiKTeX\miktex\bin\x64\xelatex.exe'],
               'mac': ['/Library/TeX/texbin/xelatex'], 'winget': 'MiKTeX.MiKTeX', 'cask_admin': 'basictex',
               'apt': 'texlive-xetex texlive-latex-extra latexmk', 'url': 'https://www.latex-project.org/get/'},
+    # OCR for image-deidentify. tesseract-lang (macOS) and tesseract-ocr-vie (Linux) add Vietnamese;
+    # on Windows the UB Mannheim build includes English, and Vietnamese is chosen in its installer.
+    'tesseract': {'bins': ('tesseract',), 'nt': [r'%ProgramFiles%\Tesseract-OCR\tesseract.exe',
+                                                 r'%LOCALAPPDATA%\Programs\Tesseract-OCR\tesseract.exe'],
+                  'mac': ['/opt/homebrew/bin/tesseract', '/usr/local/bin/tesseract'],
+                  'winget': 'UB-Mannheim.TesseractOCR', 'brew': 'tesseract tesseract-lang',
+                  'apt': 'tesseract-ocr tesseract-ocr-vie', 'url': 'https://tesseract-ocr.github.io/tessdoc/Installation.html'},
     'git': {'bins': ('git',), 'nt': [r'%ProgramFiles%\Git\cmd\git.exe'], 'winget': 'Git.Git', 'xcode': True,
             'apt': 'git', 'url': 'https://git-scm.com/downloads'},
 }
@@ -123,7 +131,7 @@ def plan(tool, which=shutil.which, plat=None):
         b = brew(which)
         if spec.get('cask_admin'):
             return {'auto': False, 'argv': None, 'command': 'brew install --cask ' + spec['cask_admin'], 'url': url}
-        rest = ['install', '--cask', spec['cask']] if spec.get('cask') else ['install', spec['brew']] if spec.get('brew') else None
+        rest = ['install', '--cask', spec['cask']] if spec.get('cask') else ['install'] + spec['brew'].split() if spec.get('brew') else None
         if rest:
             return {'auto': bool(b), 'argv': [b] + rest if b else None, 'command': _quote(['brew'] + rest), 'url': url}
     if plat == 'linux' and spec.get('apt'):

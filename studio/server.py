@@ -30,7 +30,7 @@ TOKEN=os.environ.pop('PANDA_STUDIO_TOKEN','') or secrets.token_urlsafe(32)
 SERVER=None; RESTART=False
 LOCK=threading.RLock(); RUNS={}
 PDF_LOCK=threading.Lock(); HTTP_ORIGIN=''
-FILE_TYPES={'.pdf','.docx','.doc','.pptx','.xlsx','.xls','.csv','.tsv','.txt','.md','.json','.png','.jpg','.jpeg','.svg','.tif','.tiff','.bib','.tex','.html','.zip','.r','.py','.ipynb','.fasta','.fa','.fastq','.gz','.xml','.ris','.webp'}
+FILE_TYPES={'.pdf','.sav','.dcm','.docx','.doc','.pptx','.xlsx','.xls','.csv','.tsv','.txt','.md','.json','.png','.jpg','.jpeg','.svg','.tif','.tiff','.bib','.tex','.html','.zip','.r','.py','.ipynb','.fasta','.fa','.fastq','.gz','.xml','.ris','.webp'}
 UPLOAD_TYPES=FILE_TYPES- {'.py','.r','.ipynb','.html','.svg','.zip','.gz'}
 MAX_UPLOAD=25*1024*1024
 
@@ -71,10 +71,10 @@ def find_cli():
 
 def catalog():
     groups={
-        'Presentation & Bamboo':'medical-deck presentation-bamboo deck-grilling deck-planning template-matching medical-figures pptx-deck-building html-deck-building audit-deck grill-deck evidence-audit slop-audit beamer-deck-building pptx-posters latex-posters',
+        'Presentation & Bamboo':'medical-deck deck-makeover case-presentation teaching-materials presentation-bamboo deck-grilling deck-planning template-matching medical-figures pptx-deck-building html-deck-building audit-deck grill-deck evidence-audit slop-audit beamer-deck-building pptx-posters latex-posters',
         'Research & evidence':'literature-review evidence-research research-lookup scientific-critical-thinking hypothesis-generation parallel-web',
-        'Writing & publication':'scientific-writing submission-readiness citation-management peer-review research-grants venue-templates',
-        'Clinical research':'clinical-reports clinical-decision-support treatment-plans',
+        'Writing & publication':'scientific-writing submission-readiness thesis-format citation-management peer-review research-grants venue-templates',
+        'Clinical research':'research-protocol data-analysis image-deidentify clinical-reports clinical-decision-support treatment-plans',
         'Figures & documents':'medical-figures scientific-schematics infographics generate-image docx pdf pptx xlsx markitdown'}
     mapping={k:g for g,ids in groups.items() for k in ids.split()}
     skills=[]

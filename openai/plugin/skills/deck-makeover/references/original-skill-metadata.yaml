@@ -1,0 +1,14 @@
+name: deck-makeover
+description: Use when someone has an existing PowerPoint (an old lecture, a crowded
+  hospital meeting deck, slides from a colleague) and wants it redone - cleaner, in
+  the hospital or university template, fewer words per slide, readable figures, speaker
+  notes - without losing or changing its content. Takes stock of every slide (text,
+  tables, charts, pictures, notes, numbers), maps old slides to new ones for approval,
+  rebuilds an editable PPTX through pptx-deck-building, and proves that every number
+  of the old deck is still there.
+license: MIT
+compatibility: Python 3.8+ with python-pptx and Pillow; the rebuild uses pptx-deck-building's
+  scripts.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

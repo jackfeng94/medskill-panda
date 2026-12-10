@@ -1,0 +1,67 @@
+---
+name: teaching-materials
+description: Use when someone teaches from slides - a lecture for medical students, residents, nurses or a CME session - and wants teaching materials from it - multiple-choice questions (single best answer, clinical vignettes) with answers, explanations and the slide each comes from, a question bank for Moodle or another LMS (GIFT, Aiken), a printable test with an answer key, or a one-to-two-page handout. Every question is tied to words on a slide and checked for the usual item-writing faults before it is exported.
+license: MIT
+compatibility: Python 3.8+; python-docx for Word output; reading .pptx uses python-pptx (evidence-audit's deck_text.py).
+metadata:
+  version: "1.0"
+  skill-author: Nguyen-Minh-Tan Phung
+---
+
+# Teaching materials from a lecture
+
+Questions and handouts that test and repeat what the lecture actually taught.
+
+## Rules that do not bend
+
+1. **Only what the lecture teaches.** Each question names its slide and copies the words
+   it tests (`source_quote`); the script refuses a quote that is not on that slide or in
+   its notes. A fact that is not in the lecture is not asked, even if it is true.
+2. **One best answer.** One option is right; the others are plausible and wrong for a
+   reason the explanation can state. No "all of the above", "none of the above" or "A and B".
+3. **Test thinking, not only recall.** Most questions for clinicians are short vignettes
+   (a patient, a finding, a decision); keep recall questions for definitions that matter.
+4. **No real patients in vignettes.** Ages, sexes and findings are made up for the question.
+5. **The teacher reviews.** Exam questions are drafts until the teacher has read them.
+
+## Workflow
+
+1. **Ask** for the lecture file, the learners (students, residents, nurses), the number of
+   questions, the mix (recall / apply), the language, and the output (printed test, LMS
+   import, handout).
+2. **Read the lecture** and list its learning points with their slides. Write
+   `teaching/questions.json` (see `assets/example/questions.json`): `id`, `slide`, `stem`
+   (vignette, then a clear question), `options` (4, similar length and grammar), `answer`
+   (a letter), `explanation` (why the answer is right and the main distractor wrong),
+   `source_quote` (copied from the slide), `level` (`remember`, `understand`, `apply`,
+   `analyse`), `topic`. Cover the learning points evenly.
+3. **Check** (from this skill's directory) until there are no errors, and fix the warnings
+   that apply (negative stems in capitals, a right answer that gives itself away by length,
+   answers bunched on one letter, recall only):
+
+   ```bash
+   python3 scripts/quiz.py check teaching/questions.json --source lecture.pptx
+   ```
+
+4. **Export:**
+
+   ```bash
+   python3 scripts/quiz.py export teaching/questions.json --format docx --out teaching/quiz.docx --shuffle 1
+   python3 scripts/quiz.py export teaching/questions.json --format gift --out teaching/quiz.gift.txt
+   python3 scripts/quiz.py export teaching/questions.json --format aiken --out teaching/quiz.aiken.txt
+   ```
+
+   The Word file has the questions and, after a page break, the answer key with
+   explanations and slide numbers (`--no-key` for the students' copy). GIFT imports into
+   Moodle (Question bank → Import → GIFT), Aiken into Moodle and most other systems.
+5. **Handout:** write `teaching/handout.md` (1–2 pages: what to remember, the key
+   algorithm or table, the numbers that matter, each from the lecture), then:
+
+   ```bash
+   python3 scripts/quiz.py handout teaching/handout.md --out teaching/handout.docx
+   ```
+
+## Related skills
+
+`medical-deck` and `deck-makeover` make the lecture; `evidence-audit` checks the lecture's
+numbers before questions are written from them; `docx` for a handout with a custom layout.

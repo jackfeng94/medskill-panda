@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Libraries the scripts and tests use (PDF, PPTX, DOCX, HTTP)
-        run: python -m pip install --quiet pypdf python-pptx python-docx reportlab requests pyyaml
+        run: python -m pip install --quiet pypdf python-pptx python-docx openpyxl reportlab requests pyyaml
       - name: Run tests
         env:
           PYTHONDONTWRITEBYTECODE: "1"
@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Libraries the scripts and tests use (PDF, PPTX, DOCX, HTTP)
-        run: python -m pip install --quiet pypdf python-pptx python-docx reportlab requests pyyaml
+        run: python -m pip install --quiet pypdf python-pptx python-docx openpyxl reportlab requests pyyaml
       - name: Run tests
         env:
           PYTHONDONTWRITEBYTECODE: "1"

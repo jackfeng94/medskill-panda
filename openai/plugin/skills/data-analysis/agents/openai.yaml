@@ -1,0 +1,4 @@
+interface:
+  display_name: Data Analysis
+  short_description: Use when someone has the data of their own clinical study (an
+    Excel, CSV or SPSS file) and

@@ -1,5 +1,51 @@
 # Changelog
 
+## 2.7.0
+
+Bảy skill mới cho việc thường ngày của bác sĩ, mỗi skill có lệnh riêng và thẻ công việc trong Studio.
+
+- **Làm lại slide cũ (`deck-makeover`, `/medskill-panda:makeover`):** liệt kê từng slide của file
+  PowerPoint cũ (chữ, bảng, biểu đồ kèm số liệu, hình, ghi chú, mọi con số) và chỗ khó đọc (quá nhiều
+  chữ, chữ dưới 18 pt, hình bị kéo méo, thiếu ghi chú, quá nhiều màu); lập bảng đối chiếu slide cũ →
+  mới để người dùng duyệt; dựng lại bằng `pptx-deck-building`. Lệnh `compare` so hai file và báo mọi
+  con số của bộ cũ không còn trong bộ mới (hiểu `3,5` và `3.5`, `1.234` và `1234` là một), trừ số đã
+  ghi lý do bỏ.
+- **Che thông tin người bệnh trên ảnh (`image-deidentify`, `/medskill-panda:deidentify`):** đọc chữ in
+  trên phim, ảnh nội soi, ảnh chụp màn hình HIS bằng Tesseract OCR (tiếng Việt và tiếng Anh), đánh dấu
+  nhãn (Họ tên, Mã BN, Số BA, Ngày sinh, BHYT, PID, MRN, DOB…), ngày tháng, mã số dài, số điện thoại,
+  tên viết hoa kiểu PACS; liệt kê EXIF và DICOM header. Che bằng ô đen đặc, bỏ metadata, ghi bản sạch
+  của ảnh, thư mục, `.pptx` hoặc `.docx`, rồi quét lại. Trang `review.html` để người dùng tự xem từng ảnh;
+  báo cáo không bao giờ gọi ảnh là "an toàn". Không có Tesseract thì mọi ảnh là "không kiểm tra được".
+- **Báo cáo ca lâm sàng (`case-presentation`, `/medskill-panda:case-report`):** từ tóm tắt bệnh án đã
+  ẩn danh ra `case.json` theo trình tự quen thuộc, kiểm tra định danh, ngày tháng cụ thể (phải dùng N1,
+  "3 tháng trước"), tuổi trên 89, ảnh chưa qua bước che thông tin, tình trạng đồng ý; dựng bộ slide
+  PowerPoint có bảng xét nghiệm theo ngày, dòng thời gian sửa được, chẩn đoán phân biệt, bài học, ghi
+  chú trên mọi slide; đạt `check_spec.py --recipe case`.
+- **Đề cương và cỡ mẫu (`research-protocol`, `/medskill-panda:protocol`):** `sample_size.py` tính cỡ
+  mẫu cho một tỷ lệ, một trung bình, hai tỷ lệ (có hoặc không hiệu chỉnh liên tục), hai trung bình,
+  tương quan, giá trị chẩn đoán (Buderer) và sống còn (Schoenfeld), có hệ số thiết kế, mất mẫu, quần
+  thể hữu hạn, kèm công thức, nguồn công thức và cảnh báo khi giá trị giả định chưa có nguồn.
+  `variables.py` biến một bảng biến số thành từ điển biến, phiếu thu thập Word và file Excel nhập liệu
+  có danh sách chọn và kiểm tra khoảng giá trị. Kèm dàn ý đề cương theo cách các trường ở Việt Nam hay
+  dùng.
+- **Phân tích số liệu (`data-analysis`, `/medskill-panda:analyze-data`):** đọc Excel, CSV, SPSS; kiểm
+  tra số liệu (ngoài khoảng, mã lạ, mã phiếu trùng, thiếu); bảng 1 theo nhóm với phép kiểm phù hợp
+  (t Welch hoặc Mann-Whitney, ANOVA hoặc Kruskal-Wallis, khi bình phương hoặc Fisher), RR, OR, hiệu
+  số nguy cơ hoặc hiệu số trung bình kèm KTC 95%. Phép kiểm viết bằng thư viện chuẩn, không cần scipy
+  hay SPSS; làm tròn kiểu 0,5 lên; dấu phẩy thập phân trong bản tiếng Việt. Mọi con số ghi vào
+  `values.json`.
+- **Kiểm tra trình bày luận văn (`thesis-format`, `/medskill-panda:thesis-check`):** đo file Word
+  (khổ giấy, lề từng phần, phông, cỡ chữ, giãn dòng, thụt đầu dòng, căn lề, số cấp đề mục, tên bảng và
+  hình: đánh số theo chương, trên hay dưới, có được nhắc trong văn bản; số trang, độ dài, thứ tự tài
+  liệu tham khảo) rồi đối chiếu với quy định của trường do người dùng đưa, mỗi quy định trích nguyên văn.
+- **Câu hỏi trắc nghiệm và tài liệu phát tay (`teaching-materials`, `/medskill-panda:quiz`):** mỗi câu
+  gắn với slide và đoạn chữ được hỏi; script từ chối câu có đáp án không nằm trong bài giảng, phương án
+  "tất cả đều đúng", phương án trùng, và báo câu hỏi phủ định chưa viết hoa, đáp án lộ vì dài, đáp án
+  dồn một chữ cái. Xuất Word (kèm đáp án), Moodle GIFT, Aiken; tài liệu phát tay Word từ Markdown.
+- **Studio:** bảy thẻ công việc mới trên trang chủ; Tesseract OCR trong mục Công cụ bổ trợ (winget,
+  Homebrew, hoặc lệnh apt để sao chép); nhận thêm file `.sav` và `.dcm`. Panda agent biết chuyển việc
+  sang các skill mới.
+
 ## 2.6.0
 
 - **Kiểm tra trước khi nộp tạp chí (skill mới `submission-readiness`, lệnh

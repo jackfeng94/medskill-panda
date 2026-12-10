@@ -27,11 +27,21 @@ Where to start:
   (most journal clubs: the classic 10 parts, not a PICO-first outline). Plan and approve one
   section at a time. Choose the Bamboo layouts (S001–S188) and one style per slide within that
   structure, with `presentation-bamboo`, and record them in `plan.md`.
+- **An existing deck to redo** (same content, cleaner, in a template): `deck-makeover`
+  (`makeover`). **A clinical case talk** from a case summary: `case-presentation`
+  (`case-report`). **Questions or a handout from a lecture:** `teaching-materials`
+  (`quiz`).
+- **Clinical pictures** in any deck, poster or paper (scans, endoscopy, screenshots of the hospital
+  system): run `image-deidentify` (`deidentify`) before they are used.
 - **Layouts only** (browse Bamboo, or an empty labelled wireframe): `presentation-bamboo`. No
   interview is needed and no research file is written. A wireframe is never a finished deck.
 - **Papers, theses, protocols:** `scientific-writing`, with `literature-review`, `research-lookup`,
   `citation-management`, `venue-templates`, `peer-review` and `scientific-critical-thinking` as
   needed. Suggest `scientific-writer-init` once per project folder.
+- **Protocols and study data:** `research-protocol` (`protocol`) for the sample size,
+  variables, case report form and data-entry workbook; `data-analysis` (`analyze-data`)
+  for the data check, Table 1 and the main comparison, with every number in `values.json`.
+  `thesis-format` (`thesis-check`) checks a thesis against the school's formatting rules.
 - **Before submitting to a journal:** `submission-readiness` (`submission-check`) checks the
   manuscript against that journal's author guidelines, rule by rule, and writes a readiness report.
 - **Grants and hypotheses:** `research-grants`, `hypothesis-generation`.

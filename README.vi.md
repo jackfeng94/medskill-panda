@@ -12,10 +12,10 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.6.0](https://img.shields.io/badge/version-2.6.0-4a5a6a)](CHANGELOG.md)
-[![skills-38-](https://img.shields.io/badge/skills-38-11607a)](#các-skill)
+[![version 2.7.0](https://img.shields.io/badge/version-2.7.0-4a5a6a)](CHANGELOG.md)
+[![skills-45-](https://img.shields.io/badge/skills-45-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 151](https://img.shields.io/badge/unit%20tests-151-11607a)](tests/)
+[![unit tests 172](https://img.shields.io/badge/unit%20tests-172-11607a)](tests/)
 
 <img src="assets/studio.vi.13863ce0.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan có hình tre, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang Bamboo" width="100%">
 
@@ -93,7 +93,8 @@ Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên p
   sửa lỗi "claude is not recognized".
 - **Công cụ bổ trợ cho skill.** Một số bước cần thêm chương trình: Node.js và pptxgenjs (khung
   Bamboo, bản nháp PowerPoint), LibreOffice (xuất PDF và ảnh slide để kiểm tra), Pandoc (Markdown và
-  Word), LaTeX (Beamer, poster LaTeX), Git (Claude Code trên Windows) và các thư viện Python mà skill
+  Word), LaTeX (Beamer, poster LaTeX), Tesseract (đọc chữ trên ảnh lâm sàng để che thông tin người
+  bệnh), Git (Claude Code trên Windows) và các thư viện Python mà skill
   dùng. Studio cho biết máy đã có gì và cài phần còn thiếu bằng trình cài chính thức: winget trên
   Windows, Homebrew trên macOS, pip và npm cho riêng tài khoản của bạn. Khi việc cài cần mật khẩu
   quản trị (Linux, LaTeX trên macOS), Studio đưa lệnh để sao chép và trang tải.
@@ -117,6 +118,11 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
 - **Đã sẵn sàng nộp chưa?** **Kiểm tra trước khi nộp** đối chiếu bản thảo với hướng dẫn tác giả
   của tạp chí theo từng yêu cầu: trích nguyên văn yêu cầu, mỗi kết luận gắn với bằng chứng trong bản
   thảo, rồi đưa ra việc cần sửa trước và danh sách kiểm tra (HTML và PDF).
+- **Cả việc thường ngày.** Làm lại slide cũ mà không mất con số nào, che họ tên và mã bệnh nhân in
+  trên phim và ảnh chụp màn hình, làm slide báo cáo ca bệnh từ tóm tắt bệnh án, viết đề cương với
+  cỡ mẫu có nguồn, phiếu thu thập và file nhập liệu, phân tích số liệu ra bảng 1 và chỉ số hiệu quả,
+  kiểm tra trình bày luận văn theo quy định của trường, và soạn câu hỏi trắc nghiệm cùng tài liệu
+  phát tay từ bài giảng.
 - **Ba định dạng.** HTML (một file chạy offline, có bút laser), PowerPoint trong template của bạn
   với biểu đồ sửa được, và LaTeX Beamer.
 - **Hợp với Việt Nam.** Định dạng số `0,58`, phác đồ Bộ Y tế và Dược thư Quốc gia, hoặc bất kỳ
@@ -142,6 +148,13 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
 | Kiểm tra bản thảo Word, LaTeX hoặc Markdown | `/medskill-panda:audit-manuscript paper.docx` |
 | Đối chiếu bản thảo với hướng dẫn tác giả của tạp chí trước khi nộp | `/medskill-panda:submission-check paper.docx guidelines.pdf` |
 | Chuyển bài báo thành bài nói hoặc poster, giữ nguyên số liệu | `/medskill-panda:paper-to-deck` |
+| Làm lại slide cũ theo template bệnh viện, giữ nguyên mọi con số | `/medskill-panda:makeover old.pptx template.pptx` |
+| Che họ tên, mã bệnh nhân in trên ảnh | `/medskill-panda:deidentify deck.pptx` |
+| Làm slide báo cáo ca lâm sàng từ tóm tắt bệnh án đã ẩn danh | `/medskill-panda:case-report case.docx` |
+| Viết đề cương: cỡ mẫu, biến số, phiếu thu thập | `/medskill-panda:protocol` |
+| Phân tích số liệu: kiểm tra số liệu, bảng 1, RR hoặc OR kèm KTC 95% | `/medskill-panda:analyze-data data.xlsx` |
+| Kiểm tra trình bày luận văn theo quy định của trường | `/medskill-panda:thesis-check thesis.docx regulation.pdf` |
+| Câu hỏi trắc nghiệm và tài liệu phát tay từ bài giảng | `/medskill-panda:quiz lecture.pptx 20` |
 
 Trong Studio, gõ yêu cầu vào khung chat. Các lệnh `/medskill-panda:…` dùng trong Claude Code.
 
@@ -176,6 +189,8 @@ cục. Xem [`openai/mcp/README.md`](openai/mcp/README.md).
 | Nhóm | Skill |
 |------|-------|
 | Trình bày | `medical-deck` · `deck-grilling` · `deck-planning` · `presentation-bamboo` · `evidence-research` · `medical-figures` · `template-matching` · `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` · `slop-audit` · `evidence-audit` · `grill-deck` · `audit-deck` |
+| Việc thường ngày | `deck-makeover` · `case-presentation` · `teaching-materials` · `image-deidentify` |
+| Đề tài và luận văn | `research-protocol` · `data-analysis` · `thesis-format` |
 | Viết và nghiên cứu | `scientific-writing` · `submission-readiness` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
 | Lâm sàng (chỉ dữ liệu nghiên cứu hoặc đã bỏ định danh) | `clinical-reports` · `clinical-decision-support` · `treatment-plans` |
 | Hình và poster | `scientific-schematics` · `infographics` · `generate-image` · `latex-posters` · `pptx-posters` |

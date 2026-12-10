@@ -1,0 +1,16 @@
+name: research-protocol
+description: Use when someone is writing a research protocol - a master's, residency
+  (BSNT, CKI, CKII) or PhD thesis proposal (đề cương luận văn), an institutional research
+  project (đề tài cấp cơ sở), or a submission to an ethics committee - or needs one
+  part of it - the sample size with its formula and source, the variable table, the
+  case report form, the data-entry spreadsheet, dummy result tables, or the consent
+  form. Calculates sample size for the common designs (one proportion or mean, two
+  groups, correlation, diagnostic accuracy, survival) with every assumption cited,
+  and turns one variable list into a codebook, a Word case report form and an Excel
+  data-entry workbook with drop-down lists and range checks.
+license: MIT
+compatibility: Python 3.8+ (standard library) for sample_size.py; variables.py build
+  needs python-docx and openpyxl.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

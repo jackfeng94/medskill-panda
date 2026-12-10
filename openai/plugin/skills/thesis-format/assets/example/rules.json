@@ -1,0 +1,22 @@
+{
+  "source": "Quy định trình bày luận văn (ví dụ minh hoạ, assets/example/regulation.txt)",
+  "language": "vi",
+  "rules": [
+    {"id": "R1", "area": "Khổ giấy", "rule": "Khổ A4", "quote": "Luận văn in trên giấy khổ A4 (210 x 297 mm), một mặt.", "kind": "page_size", "size": "A4"},
+    {"id": "R2", "area": "Lề", "rule": "Lề trên 2, dưới 2, trái 3, phải 2 cm", "quote": "Lề trên 2,0 cm; lề dưới 2,0 cm; lề trái 3,0 cm; lề phải 2,0 cm.", "kind": "margins_cm", "top": 2.0, "bottom": 2.0, "left": 3.0, "right": 2.0},
+    {"id": "R3", "area": "Phông chữ", "rule": "Times New Roman", "quote": "Dùng phông chữ Times New Roman, cỡ chữ 13 hoặc 14.", "kind": "font", "family": "Times New Roman"},
+    {"id": "R4", "area": "Cỡ chữ", "rule": "Cỡ chữ 13–14", "quote": "Dùng phông chữ Times New Roman, cỡ chữ 13 hoặc 14.", "kind": "font_size_pt", "min": 13, "max": 14},
+    {"id": "R5", "area": "Giãn dòng", "rule": "Giãn dòng 1,5 lines", "quote": "Dãn dòng đặt ở chế độ 1,5 lines.", "kind": "line_spacing", "min": 1.5, "max": 1.5},
+    {"id": "R6", "area": "Thụt đầu dòng", "rule": "Lùi đầu đoạn 1 cm", "quote": "Đầu mỗi đoạn văn lùi vào 1 cm; căn đều hai bên.", "kind": "first_line_indent_cm", "min": 1.0, "max": 1.0},
+    {"id": "R7", "area": "Căn lề", "rule": "Căn đều hai bên", "quote": "Đầu mỗi đoạn văn lùi vào 1 cm; căn đều hai bên.", "kind": "alignment", "value": "justify"},
+    {"id": "R8", "area": "Số trang", "rule": "Có số trang ở chân trang", "quote": "Số trang đánh ở giữa, phía dưới mỗi trang giấy.", "kind": "page_numbers"},
+    {"id": "R9", "area": "Đề mục", "rule": "Đánh số tiểu mục tối đa 4 cấp", "quote": "Các tiểu mục được đánh số thành nhóm chữ số, nhiều nhất gồm bốn chữ số.", "kind": "heading_depth", "max": 4},
+    {"id": "R10", "area": "Bảng, hình", "rule": "Đánh số bảng, hình theo chương", "quote": "Bảng và hình được đánh số gắn với số chương, ví dụ Bảng 3.2 là bảng thứ hai của Chương 3.", "kind": "caption_numbering", "pattern": "chapter"},
+    {"id": "R11", "area": "Bảng, hình", "rule": "Tên bảng phía trên bảng", "quote": "Tên bảng ghi phía trên bảng; tên hình ghi phía dưới hình.", "kind": "table_caption_position", "value": "above"},
+    {"id": "R12", "area": "Bảng, hình", "rule": "Tên hình phía dưới hình", "quote": "Tên bảng ghi phía trên bảng; tên hình ghi phía dưới hình.", "kind": "figure_caption_position", "value": "below"},
+    {"id": "R13", "area": "Bảng, hình", "rule": "Bảng, hình được nhắc trong văn bản", "quote": "Mọi bảng, hình phải được nhắc đến trong văn bản trước khi xuất hiện.", "kind": "captions_cited"},
+    {"id": "R14", "area": "Độ dài", "rule": "Không quá 100 trang (không kể phụ lục)", "quote": "Luận văn dài không quá 100 trang, không kể phụ lục.", "kind": "max_pages", "max": 100},
+    {"id": "R15", "area": "Tài liệu tham khảo", "rule": "Tiếng Việt trước, nước ngoài sau", "quote": "Tài liệu tham khảo xếp theo từng ngôn ngữ: tiếng Việt trước, sau đó đến tài liệu tiếng nước ngoài.", "kind": "references_order", "value": "vi-first"},
+    {"id": "R16", "area": "Số trang", "rule": "Số trang ở giữa chân trang", "quote": "Số trang đánh ở giữa, phía dưới mỗi trang giấy.", "kind": "manual", "how": "Mở chân trang, xem số trang có căn giữa không."}
+  ]
+}

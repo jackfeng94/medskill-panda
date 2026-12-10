@@ -1,0 +1,4 @@
+interface:
+  display_name: Image Deidentify
+  short_description: Use before any clinical picture is shown or shared - CT/MRI/X-ray
+    frames, endoscopy or ult
