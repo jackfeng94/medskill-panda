@@ -14,10 +14,10 @@ English, Vietnamese or both. Use it in Claude Code, in a local browser page, or 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-c0392b)](#1-claude-code)
 [![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-skills-4a5a6a)](#3-chatgpt-and-codex)
-[![version 2.2.0](https://img.shields.io/badge/version-2.2.0-4a5a6a)](CHANGELOG.md)
+[![version 2.2.1](https://img.shields.io/badge/version-2.2.1-4a5a6a)](CHANGELOG.md)
 [![skills-37-](https://img.shields.io/badge/skills-37-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 110](https://img.shields.io/badge/unit%20tests-137-11607a)](tests/)
+[![unit tests 110](https://img.shields.io/badge/unit%20tests-138-11607a)](tests/)
 [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a5a6a)](#hooks)
 
 **Fastest start: Medskill Panda Studio, one command.** It installs Studio, PyMuPDF and (if no AI
