@@ -12,7 +12,7 @@ a=sys.argv[1:];p=sys.stdin.buffer.read().decode('utf-8');sid=a[a.index('resume')
 assert '--sandbox' in a and a[a.index('--sandbox')+1]=='workspace-write'
 assert '--ask-for-approval' in a and a[a.index('--ask-for-approval')+1]=='never'
 assert 'sandbox_workspace_write.network_access=false' in a
-assert 'panda-agent/SKILL.md' in p
+assert 'panda-agent/SKILL.md' in p.replace(chr(92),'/')
 assert not any('dangerously' in x for x in a)
 def emit(x):print(json.dumps(x),flush=True)
 emit({'type':'thread.started','thread_id':sid})
