@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.1
 
 - **Ảnh Studio trong README chụp lại** theo giao diện mới: nút "Gửi Panda", hình tre ở trang Tổng
   quan, cửa sổ hỏi ngôn ngữ/định dạng/phong cách/màu, yêu cầu cấp quyền kèm thanh tiến độ trực tiếp,
