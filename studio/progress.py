@@ -1,9 +1,15 @@
 """Live progress for a Studio run: what the agent is doing now and how far along it is.
 
 Three sources, best first:
-- the talk folder's STATUS.md (medical-deck writes one row per stage: todo / doing / done / blocked),
+- the talk folder's STATUS.md (medical-deck writes one row per stage: todo / doing / done / blocked,
+  and `doing 4/12` while it works through a list),
 - the agent's own to-do list (TodoWrite or TaskCreate/TaskUpdate tool calls in the stream),
 - otherwise only the step count, elapsed time and the last action.
+
+Percent and time left are estimates. Stages are weighted by how long they usually take (TYPICAL);
+within a stage the `n/m` count, or failing that the to-do list, says how far it is. Time left for
+the current stage comes from its own pace once it has a count, otherwise from its typical length;
+later stages use their typical length, scaled by how fast this run has been so far.
 """
 from __future__ import annotations
 
@@ -16,7 +22,28 @@ ROW = re.compile(r"^\s*\|\s*(\d{1,2})\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|")
 DONE = re.compile(r"\bdone\b|xong|hoàn\s+thành|đã\s+(?:được\s+)?duyệt", re.I)
 DOING = re.compile(r"\bdoing\b|in\s+progress|đang", re.I)
 BLOCKED = re.compile(r"\bblocked\b|bị\s+chặn|chờ\s+(?:duyệt|bạn|người)", re.I)
+COUNT = re.compile(r"(\d{1,4})\s*/\s*(\d{1,4})")
 MAX_TEXT = 140
+# Typical seconds per stage, by words in its name; the first match wins.
+TYPICAL = [
+    (re.compile(r"interview|grill|phỏng\s*vấn", re.I), 90),
+    (re.compile(r"brief", re.I), 60),
+    (re.compile(r"template|mẫu", re.I), 180),
+    (re.compile(r"plan|kế\s*hoạch|dàn\s*ý", re.I), 300),
+    (re.compile(r"evidence|research|bằng\s*chứng|tài\s*liệu", re.I), 600),
+    (re.compile(r"figure|hình", re.I), 480),
+    (re.compile(r"build|dựng|tạo\s*slide", re.I), 720),
+    (re.compile(r"audit|check|kiểm\s*tra|rà\s*soát", re.I), 360),
+    (re.compile(r"deliver|bàn\s*giao|giao", re.I), 60),
+]
+DEFAULT_STAGE = 240
+
+
+def typical(name):
+    for rx, sec in TYPICAL:
+        if rx.search(name or ""):
+            return sec
+    return DEFAULT_STAGE
 
 
 def _short(text, n=MAX_TEXT):
@@ -72,6 +99,9 @@ class Tracker:
         self.todos = {}   # id or content -> {"content", "status"}
         self.recent = []  # last few actions, newest last
         self.composing = None  # the block being written right now (partial messages)
+        self.stage_start = {}  # stage name -> when this run first saw it in progress
+        self.stage_took = {}   # stage name -> seconds it took in this run
+        self.first_percent = None
 
     def tool(self, name, inp):
         d = describe_tool(name, inp, self.root)
@@ -133,23 +163,75 @@ class Tracker:
                "idle": int(now - self.last_at) if self.last_at else int(now - self.started),
                "recent": self.recent[-5:], "percent": None,
                "composing": {k: v for k, v in self.composing.items() if k != "head"} if self.composing else None, "stage": None, "stages": [], "todos": []}
+        todos = list(self.todos.values())
+        todo_frac = None
+        if todos:
+            out["todos"] = todos[:12]
+            done = sum(t["status"] == "completed" for t in todos)
+            doing = sum(t["status"] == "in_progress" for t in todos)
+            todo_frac = (done + 0.5 * doing) / len(todos)
         stages = talk_stages(project_dir)
         if stages:
-            done = sum(s["state"] == "done" for s in stages)
-            doing = sum(s["state"] == "doing" for s in stages)
             out["stages"] = stages
-            out["percent"] = round(100 * (done + 0.5 * doing) / len(stages))
+            self._stage_clock(stages, now)
             cur = next((s for s in stages if s["state"] in ("doing", "blocked")), None) or \
                 next((s for s in stages if s["state"] == "todo"), None)
             out["stage"] = cur
-        if self.todos:
-            todos = list(self.todos.values())
-            out["todos"] = todos[:12]
-            if out["percent"] is None:
-                done = sum(t["status"] == "completed" for t in todos)
-                doing = sum(t["status"] == "in_progress" for t in todos)
-                out["percent"] = round(100 * (done + 0.5 * doing) / len(todos))
+            total = sum(typical(s["name"]) for s in stages)
+            got = 0.0
+            for s in stages:
+                f = 1.0 if s["state"] == "done" else self._fraction(s, todo_frac) if s is cur else 0.0
+                got += typical(s["name"]) * f
+            out["percent"] = min(99, round(100 * got / total)) if cur else 100
+            if cur:
+                cur["percent"] = round(100 * self._fraction(cur, todo_frac))
+                out["stage_eta"], out["eta"] = self._eta(stages, cur, todo_frac, now)
+        elif todo_frac is not None:
+            out["percent"] = round(100 * todo_frac)
+            out["eta"] = self._rate_eta(out["percent"], now)
         return out
+
+    def _stage_clock(self, stages, now):
+        for s in stages:
+            if s["state"] in ("doing", "blocked") and s["name"] not in self.stage_start:
+                self.stage_start[s["name"]] = now
+            elif s["state"] == "done" and s["name"] in self.stage_start and s["name"] not in self.stage_took:
+                self.stage_took[s["name"]] = now - self.stage_start[s["name"]]
+
+    @staticmethod
+    def _fraction(stage, todo_frac):
+        if stage.get("total"):
+            return min(1.0, stage["count"] / stage["total"])
+        if stage["state"] == "doing" and todo_frac is not None:
+            return todo_frac
+        return 0.3 if stage["state"] == "doing" else 0.0
+
+    def _eta(self, stages, cur, todo_frac, now):
+        """(seconds left in the current stage, seconds left overall); None while it waits for the user."""
+        if cur["state"] == "blocked":
+            return None, None
+        frac = self._fraction(cur, todo_frac)
+        spent = now - self.stage_start.get(cur["name"], now)
+        base = typical(cur["name"])
+        if cur.get("total") and frac > 0 and spent >= 15:
+            left = spent * (1 - frac) / frac
+        else:
+            left = max(base * (1 - frac) - spent, 0.2 * base)
+        # Later stages at their typical length, scaled by this run's pace on finished stages.
+        pace = 1.0
+        took = [(sec, typical(n)) for n, sec in self.stage_took.items()]
+        if took:
+            pace = min(3.0, max(0.5, sum(a for a, _ in took) / sum(b for _, b in took)))
+        later = sum(typical(s["name"]) for s in stages if s["state"] == "todo" and s is not cur)
+        return int(left), int(left + pace * later)
+
+    def _rate_eta(self, percent, now):
+        if self.first_percent is None:
+            self.first_percent = percent
+        gained, spent = percent - self.first_percent, now - self.started
+        if gained >= 5 and spent >= 60 and percent < 100:
+            return int(spent * (100 - percent) / gained)
+        return None
 
 
 def talk_stages(project_dir, max_depth=3):
@@ -185,5 +267,9 @@ def talk_stages(project_dir, max_depth=3):
         state = m.group(3)
         st = "done" if DONE.search(state) and not DOING.search(state) else \
             "blocked" if BLOCKED.search(state) else "doing" if DOING.search(state) else "todo"
-        stages.append({"n": int(m.group(1)), "name": _short(m.group(2), 40), "state": st})
+        row = {"n": int(m.group(1)), "name": _short(m.group(2), 40), "state": st}
+        c = COUNT.search(state)
+        if c and st in ("doing", "blocked") and 0 < int(c.group(2)) and int(c.group(1)) <= int(c.group(2)):
+            row["count"], row["total"] = int(c.group(1)), int(c.group(2))
+        stages.append(row)
     return stages[:12]

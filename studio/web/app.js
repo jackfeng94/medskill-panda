@@ -153,9 +153,11 @@ const COMPOSE={Write:'Đang soạn',Edit:'Đang sửa',MultiEdit:'Đang sửa',B
 function fmtTime(s){s=Math.max(0,s|0);let m=Math.floor(s/60),h=Math.floor(m/60);return (h?h+':'+String(m%60).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0');}
 function fmtSize(n){return n<1000?n+' '+t('ký tự'):(n/1000).toFixed(1)+' KB';}
 function tickClock(){$('runClock').textContent=fmtTime(clock.base+(Date.now()-clock.at)/1000);}
+// Time left, rounded the way a person would say it: "<1 min", "~4 min", "~1 h 20 min".
+function left(sec,key){let m=Math.round(sec/60),v=sec<60?'<1 '+t('phút'):m<90?m+' '+t('phút'):Math.floor(m/60)+' '+t('giờ')+(m%60>=10?' '+Math.round(m%60/10)*10+' '+t('phút'):'');return t(key).replace(sec<60?'~{m}':'{m}',v);}
 function renderProgress(r){let p=r.progress||{},state;clock.base=p.elapsed||0;clock.at=Date.now();tickClock();
- if(r.pending.length)state=t('Đang chờ bạn cấp quyền...');else if(p.stage)state=t('Bước')+' '+p.stage.n+'/'+p.stages.length+': '+p.stage.name+(p.stage.state==='blocked'?' · '+t('đang chờ bạn'):'');else state=t('Agent đang xử lý...');
- $('runState').textContent=state;let pct=p.percent;$('runMeter').classList.toggle('busy',pct==null);$('runFill').style.width=(pct==null?30:Math.max(3,pct))+'%';$('runPct').textContent=pct==null?(p.steps?p.steps+' '+t('bước'):''):pct+'%';
+ if(r.pending.length)state=t('Đang chờ bạn cấp quyền...');else if(p.stage){let g=p.stage;state=t('Bước')+' '+g.n+'/'+p.stages.length+': '+g.name+(g.total?' ('+g.count+'/'+g.total+')':'')+(g.state==='blocked'?' · '+t('đang chờ bạn'):p.stage_eta!=null?' · '+left(p.stage_eta,'bước này còn ~{m}'):'');}else state=t('Agent đang xử lý...');
+ $('runState').textContent=state;let pct=p.percent;$('runMeter').classList.toggle('busy',pct==null);$('runFill').style.width=(pct==null?30:Math.max(3,pct))+'%';$('runPct').textContent=pct==null?(p.steps?p.steps+' '+t('bước'):''):pct+'%'+(p.eta!=null&&!r.pending.length?' · '+left(p.eta,'còn ~{m}'):'');
  let now='';if(p.composing){let c=p.composing;now=t(COMPOSE[c.tool]||'Đang chuẩn bị')+(c.target?' '+c.target:(COMPOSE[c.tool]?'':' '+c.tool))+(c.chars>200?' · '+fmtSize(c.chars):'');}else if(p.last){now=t(ACT[p.last.kind]||'Đang dùng công cụ')+(p.last.target?' '+p.last.target:'');}
  if(p.idle>45&&!r.pending.length)now+=(now?' · ':'')+t('mô hình đang xử lý, chưa có phản hồi mới')+' '+fmtTime(p.idle);
  $('runNow').textContent=now;

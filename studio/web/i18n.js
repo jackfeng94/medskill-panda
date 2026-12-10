@@ -4,6 +4,8 @@
 // The choice is kept in localStorage. Nothing here changes the language of slides or papers.
 'use strict';
 const EN={
+// Time left in the run bar
+'còn ~{m}':'~{m} left','bước này còn ~{m}':'this step ~{m} left','phút':'min','giờ':'h',
 // Panda's questions as a form
 'PANDA CẦN BẠN QUYẾT ĐỊNH':'PANDA NEEDS YOUR DECISION','Panda cần bạn trả lời':'Panda needs your answers','Chọn đề xuất của Panda hoặc ghi câu trả lời riêng. Các câu trả lời được gửi lại thành một tin nhắn.':'Pick Panda\'s recommendation or write your own answer. The answers go back as one message.','Đồng ý tất cả đề xuất':'Accept all recommendations','Trả lời trong khung chat':'Answer in the chat','Gửi câu trả lời ↑':'Send answers ↑','Trả lời các câu hỏi':'Answer the questions','Đề xuất':'Recommended','Khác…':'Other…','Ghi câu trả lời khác':'Write another answer','Câu trả lời của bạn':'Your answer','Đã điền sẵn đề xuất của Panda.':'Panda\'s recommendation is filled in.','Chưa trả lời:':'Not answered yet:',
 // before-start dialog for slide jobs

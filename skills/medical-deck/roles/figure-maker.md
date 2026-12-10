@@ -14,7 +14,9 @@ Inputs:
 
 - Approved plan: `{{talk}}/plan.md`. The "Visual" column says what each slide needs.
 - Evidence: `{{talk}}/evidence/claims.json`. Every number you draw comes from here.
-- Sources: `{{talk}}/sources/`
+- Sources: `{{talk}}/sources/`; their figures and tables, already listed and cropped:
+  `{{talk}}/figures/source/inventory.md` (`F2`, `T1`…). The plan's "Source" column names the ones
+  to use: start from those crops and table rows, never redraw them from memory.
 - Theme: `{{talk}}/theme/theme.json` ({{or "no template: use the default palette"}})
 - Output format: {{HTML | PPTX}}. PPTX needs static SVG/PNG. HTML may animate.
 

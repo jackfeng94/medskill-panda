@@ -41,7 +41,8 @@ same masters, backgrounds and layouts.
    | Lifted KM curve, forest plot, illustration | `figure` or `figure-text` (PNG at 300 dpi) |
    | One to three headline numbers | `big-number` |
    | Recommendations, criteria | `table` |
-   | Clinical question (PICO), study at a glance | `pico` |
+   | Clinical question (PICO, PECO, PIRD… by design), study at a glance | `pico` |
+   | A figure or table from the source paper | `figure`, `figure-text`, `table` with `from_source` (`F2`, `T1`) |
    | Parts of the talk; where we are | `agenda`, `section` |
    | Strengths vs limitations, old vs new | `two-column` |
    | Bottom line, the sentence to remember | `key-message` |
@@ -60,10 +61,14 @@ same masters, backgrounds and layouts.
 3. Check the spec against the talk type, then build:
 
    ```bash
-   python scripts/check_spec.py <talk>/build/deck.json --recipe journal-club
+   python scripts/check_spec.py <talk>/build/deck.json --recipe <structure>
    ```
 
-   Add whatever component it reports missing (from the plan and claims, never invented).
+   `<structure>` is the recipe of the structure in `plan.md` (`jc-classic`, `journal-club`,
+   `research`, `basic-science`… see `deck-planning/structures.md`). Give every slide the `section`
+   it belongs to in the plan and, for slides that show the paper's own figures and tables,
+   `from_source`; the check then confirms each section has the slides the user approved.
+   Add whatever it reports missing (from the plan and claims, never invented).
 
    ```bash
    python scripts/pptx_from_spec.py <talk>/build/deck.json <talk>/out/<name>.pptx
@@ -88,7 +93,12 @@ same masters, backgrounds and layouts.
 ## A complete journal-club deck from one paper (PDF)
 
 When the source is a single article PDF, `medical-deck` runs as usual (interview, plan approval,
-evidence) and the plan follows `deck-planning/recipes.md` → Journal club. The finished deck holds:
+evidence) and the plan follows the structure chosen in `deck-planning/structures.md`. The
+`jc-classic` structure (Title page, Why this paper?, Background, Materials and methods, Results,
+Summary of results, Discussion, Strengths and limitations, Conclusion, Critique) is the usual
+choice; the appraisal-heavy `journal-club` structure below is one of the alternatives. Results
+slides show the paper's own figures and tables from `figures/source/` (`source_inventory.py`),
+each with `from_source` and a one-line credit. The appraisal structure holds:
 
 | # | Component | Spec type | Content comes from |
 |---|-----------|-----------|--------------------|
@@ -105,7 +115,7 @@ evidence) and the plan follows `deck-planning/recipes.md` → Journal club. The 
 | 11 | Closing | `closing` | brief |
 
 Every number on these slides is a value of a claim in `evidence/claims.json` with the page and
-quote from the PDF. `check_spec.py --recipe journal-club` confirms the components are present;
+quote from the PDF. `check_spec.py --recipe journal-club` (or `jc-classic`) confirms the components are present;
 `check_pptx.py` and `slop-audit` check the built file. `examples/demo-crs/make_pptx.py` builds such
 a deck (from simulated data) and CI runs every check on it.
 

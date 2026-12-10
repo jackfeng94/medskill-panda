@@ -44,7 +44,9 @@ depends on another question still open belongs to a later round.
 
 The first round almost always contains these, unless the user already stated them:
 deck type and purpose, audience, duration, language, **output format**, **template**,
-sources, presenter and event. When there is no template, the same round asks for the **style
+sources, presenter and event. Ask also whether the department or venue requires an outline
+(e.g. a 10-part journal-club structure); the structure itself is chosen at the plan stage from
+the source (`deck-planning/structures.md`), so do not ask for it here. When there is no template, the same round asks for the **style
 and main colour** (one question: a Bamboo style, with its accent colour, or a colour the user
 names), so nothing is built in a look the user did not want. The full tree is in
 `question-tree.md`. When the request says these were already chosen (Medskill Panda Studio asks
@@ -76,6 +78,7 @@ The frontier is empty and the user has confirmed this summary. Write it to
 - Template: <file path> | none (palette chosen: …)
 - Presenter (exact name and title as printed):
 - Sources supplied: <files> | to be researched (databases allowed: …)
+- Required outline: <the department's or venue's section list, if any> | none (structure chosen at the plan stage)
 - Core message (one sentence the audience should remember):
 - Must include / must avoid:
 - Figures: reuse originals? motion graphics? (level) · AI image account: ChatGPT | Gemini | both | none

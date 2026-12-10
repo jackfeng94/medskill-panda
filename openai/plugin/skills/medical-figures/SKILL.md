@@ -19,7 +19,9 @@ that keeps it exact:
 
 | Need | Route | Reference |
 |------|-------|-----------|
-| A figure that exists in the source PDF (KM, forest plot, CONSORT) | **Lift the vectors**, recolour to the theme; never redraw a curve | `reuse-from-pdf.md` |
+| What the sources hold | **Inventory first**: every figure and table of the supplied PDF, DOCX or PPTX with page, caption, a crop and table rows (`F2`, `T1`); the plan names them | `scripts/source_inventory.py` |
+| A figure that exists in the source PDF (KM, forest plot, CONSORT) | **Lift the vectors**, recolour to the theme; never redraw a curve. For PPTX the inventory crop (or `pdf_figures.py raster`) is the image | `reuse-from-pdf.md` |
+| A table from the source | **Reuse its rows**: `figures/source/T1.json` → a `table` slide (keep the rows the message needs), or the crop as a picture | `scripts/source_inventory.py` |
 | A diagram the paper describes but doesn't draw well (trial schema, flow, timeline, algorithm) | **Rebuild as SVG** from claims only | `diagrams.md` |
 | A comparison of numbers (rates, subgroup effects) | **Chart** from claims: dot/dumbbell, bars, forest | `diagrams.md` |
 | Anatomy, organs, cells, molecules, devices | **Libraries first**: Servier Medical Art at full resolution, Bioicons, NIH BioArt. **Then AI** (ChatGPT or Gemini, whichever account the user has), checked against a reference. Never hand-coded organs | `illustrations.md`, `ai-images.md` |
@@ -66,6 +68,10 @@ that keeps it exact:
 
 ## Script
 
+- `scripts/source_inventory.py` (PyMuPDF for PDF crops; DOCX/PPTX with the standard library):
+  `source_inventory.py <talk>/../sources -o <talk>/figures/source` lists and crops every figure and
+  table, writes `inventory.md`/`.json` and `T<n>.json` rows. Look at each crop; re-crop with
+  `pdf_figures.py raster` when it is off.
 - `scripts/pdf_figures.py` (PyMuPDF): `list`, `extract`, `raster`, `colors`, `split`.
 - `scripts/label_figure.py` (Pillow): image + label spec → SVG with non-overlapping labels.
 - `scripts/bioicons.py` (standard library): search and fetch Bioicons with credits.

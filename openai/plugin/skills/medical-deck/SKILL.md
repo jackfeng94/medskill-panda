@@ -31,7 +31,7 @@ stage shorter; it never removes one.
 |---|-------|---------------|------------------------------|------|
 | 1 | Interview | deck-grilling | `brief.md` | user confirms the brief |
 | 2 | Template (if one was given) | template-matching | `theme/theme.json`, thumbnails | — |
-| 3 | Plan | deck-planning | `plan.md` | **user approves the plan** |
+| 3 | Plan | deck-planning | `figures/source/` inventory, `plan.md` by sections | **user approves each section** |
 | 4 | Evidence | evidence-research | `evidence/references.json`, `evidence/claims.json` | no claim without a source |
 | 5 | Figures | medical-figures | `figures/`, `figures/manifest.json` | provenance recorded |
 | 6 | Build | html-deck-building, pptx-deck-building or beamer-deck-building | `build/`, `out/` | renders without overflow |
@@ -48,7 +48,23 @@ Once the user confirms the brief, create the talk folder: `./<short-slug>/` in t
 directory, holding `brief.md` and a `STATUS.md` that lists the stages, each marked `todo`,
 `doing`, `done` or `blocked`. Update
 it as you go; it is how a later session resumes. Write `done, approved` on the Plan row
-only after the user says yes to `plan.md`: do not create `build/` or `out/` before the explicit approval.
+only after the user has approved every section of `plan.md`: on Claude Code a hook keeps
+`build/` and `out/` closed until then.
+
+While a stage that works through a list is running, write its count after `doing`:
+`doing 3/6` (sections approved), `doing 14/22` (claims sourced), `doing 4/7` (figures made),
+`doing 9/14` (slides built). Update it every few items. Studio reads it to show the percentage
+and the time left for the stage.
+
+**Structure and sources (stage 3).** Read the sources before planning: run
+`medical-figures/scripts/source_inventory.py` on the supplied papers so the plan can name the
+paper's own figures and tables (`F2`, `T1`) for the slides that discuss them. Then choose the
+deck's structure with `deck-planning/structures.md` from what the user asked for, the talk type
+and the paper's design. No structure is fixed: a journal club is usually the classic 10 parts
+(Title page, Why this paper?, Background, Methods, Results, Summary of results, Discussion,
+Strengths and limitations, Conclusion, Critique), not a PICO-first appraisal unless the user
+wants one. Ask for the structure and its sections first, then plan and approve the slides one
+section at a time (deck-planning → "Section by section").
 
 When the talk presents the user's own manuscript written with scientific-writing, use the
 `paper-to-deck` route: `scripts/manuscript_to_evidence.py` imports the paper's
@@ -104,6 +120,9 @@ describe a deck as checked if stage 7 did not run.
 |---------|---------|
 | "I'll assume PPTX, they can tell me if not" | Format and template are the user's decisions. Ask (deck-grilling). |
 | "The usual journal-club flow is fine" | The purpose (report, critique, change practice) changes the structure. Ask. |
+| "Every journal club starts with a PICO slide" | The framework follows the design (PECO, PIRD…), and the classic outline has none of its own. |
+| "I'll summarise Figure 2 in bullets" | The paper's figure or table is the evidence. Crop it from `figures/source/` and credit it. |
+| "Here is the whole 15-slide plan, approve?" | One section at a time; the user reads 3 slides, not 15. |
 | "The request already says topic, format and slide count" | Audience, duration, template, sources and presenter are still open. Ask, then wait. |
 | "I'll ask the questions and start researching meanwhile" | The turn that asks ends there. Work done before the answers is built on guesses. |
 | "They're in a hurry, skip the questions" | One round of numbered questions with recommended answers takes a minute. Ask it. |

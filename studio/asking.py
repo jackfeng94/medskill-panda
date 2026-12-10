@@ -21,6 +21,8 @@ panda-questions that holds the same questions as JSON:
 
 Rules: use the user's language; 1 to 8 questions; 2 to 6 short options when the answer is a choice,
 no options when it is free text; "recommended" is your recommended answer; "multi": true only when
-several options can be chosen. For plan approval use the options "Approve the plan" and "Change
-something" (in the user's language). Studio sends the answers back as one message. Use the block only
+several options can be chosen. For the deck structure, offer the candidate structures as options
+with the recommended one first. For the plan, which is approved one section at a time, use the
+options "Approve this section", "Change something" and "Approve this and the remaining sections"
+(in the user's language). Studio sends the answers back as one message. Use the block only
 for questions to the user, never for anything else, and never more than one block per message."""

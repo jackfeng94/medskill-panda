@@ -87,8 +87,12 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
 - **Live progress.** While a run is going, the bar above the chat shows the current step and a
   percentage, the elapsed time, what the agent is doing now ("Writing crs-talk/build/deck.json ·
   6.9 KB", "Running: Build the deck") and the stage list with ✓ done, ● in progress, ! waiting for
-  you. The percentage comes from the talk folder's `STATUS.md` (one row per stage); without one,
-  from the agent's own to-do list; without either, only the steps and the clock are shown. Claude
+  you. The percentage comes from the talk folder's `STATUS.md` (one row per stage, each weighted by
+  how long that stage usually takes, and `doing 14/22` while a stage works through a list);
+  without one, from the agent's own to-do list; without either, only the steps and the clock are
+  shown. The bar also estimates the time left for the current step and for the whole run: from
+  the step's own pace once it has a count, otherwise from its typical length, with later steps
+  scaled by how fast this run has been. No estimate is shown while Panda waits for you. Claude
   Code runs with `--include-partial-messages`, so a long file shows up while it is still being
   written. After 45 s without news the bar says the model is still working. Each log line carries
   its time. `studio/progress.py` does the bookkeeping; it shows file names and command
