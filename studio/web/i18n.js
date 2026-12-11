@@ -89,8 +89,8 @@ const EN={
 'Chào bạn, tôi là Panda.':'Hello, I am Panda.','Chọn loại công việc ở bên phải, tải tài liệu nguồn và mô tả mục tiêu của bạn.':'Choose the kind of work on the right, add your sources and describe your goal.',
 'Chọn workflow, thêm tài liệu và mô tả mục tiêu nghiên cứu.':'Choose a workflow, add your sources and describe your research goal.',
 'Đang chạy...':'Running...','Dừng':'Stop','Ví dụ: Tạo 15 slide journal club từ bài báo đã tải lên...':'Example: Make a 15-slide journal club from the uploaded paper...',
-'Chỉ dùng tài liệu đã khử định danh bệnh nhân.':'Use de-identified documents only.',
-'Sao chép prompt':'Copy prompt','Gửi Panda ↑':'Send to Panda ↑','Cấu hình công việc':'Job settings','Tự động chọn skill':'Choose skill automatically',
+
+'Gửi Panda ↑':'Send to Panda ↑','Cấu hình công việc':'Job settings','Tự động chọn skill':'Choose skill automatically',
 'Ngôn ngữ đầu ra':'Output language','Định dạng':'Format','AI Engine':'AI engine','LLM trên máy (Ollama, LM Studio…)':'Local model (Ollama, LM Studio…)',
 'Claude: quyền công cụ theo cấu hình Claude.':'Claude: tool permissions follow your Claude settings.',
 'Codex: workspace-write, không nâng quyền. Model theo cấu hình Codex.':'Codex: workspace-write, no escalation. Model follows your Codex settings.',
@@ -144,7 +144,7 @@ const EN={
 'Tạo dự án mới':'New project','Tên dự án':'Project name','Ví dụ: Nasal epithelial immunity':'Example: Nasal epithelial immunity','Hủy':'Cancel','Tạo dự án':'Create project',
 'Bạn':'You','Trạng thái':'Status','Phiên':'Session','có thể tiếp tục':'can be resumed','Sẵn sàng mở phiên mới':'Ready for a new session',
 'Hãy đợi hoặc dừng lượt chạy hiện tại trước khi đổi dự án.':'Wait for or stop the current run before switching projects.',
-'Nhập tên dự án.':'Enter a project name.','Đã sao chép.':'Copied.','Nhập nội dung yêu cầu trước.':'Type your request first.','Nhập nội dung yêu cầu.':'Type your request.',
+'Nhập tên dự án.':'Enter a project name.','Đã sao chép.':'Copied.','Nhập nội dung yêu cầu.':'Type your request.',
 'Chọn hoặc gõ tên model trên máy.':'Pick or type the local model name.',
 'Đang kết nối AI...':'Connecting to the AI...','Yêu cầu cấp quyền:':'Permission request:',
 'Xem toàn bộ tham số trước khi cho phép. Quyết định này không phải duyệt nội dung nghiên cứu. Yêu cầu tự từ chối nếu hết thời gian.':

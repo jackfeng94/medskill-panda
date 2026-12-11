@@ -659,7 +659,7 @@ server, then choose **Local model (Ollama, LM Studio…)** under **AI engine** a
 list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.5f886aa5.png)
+![Medskill Panda Studio](../assets/studio.6419751e.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
