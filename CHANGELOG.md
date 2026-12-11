@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.1
+
+- **Khung soạn tin gọn hơn:** bỏ dòng "Chỉ dùng tài liệu đã khử định danh bệnh nhân.", nút **Sao chép
+  prompt** và gợi ý phím tắt dưới ô nhập. Ctrl / ⌘ + Enter vẫn gửi tin. Ảnh Studio trong README chụp lại.
+
 ## 2.10.0
 
 Studio quản lý được dự án, và giao diện bớt giống một ứng dụng AI.

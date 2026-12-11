@@ -12,12 +12,12 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.10.0](https://img.shields.io/badge/version-2.10.0-4a5a6a)](CHANGELOG.md)
+[![version 2.10.1](https://img.shields.io/badge/version-2.10.1-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.5f886aa5.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
+<img src="assets/studio.6419751e.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
 
 </div>
 
