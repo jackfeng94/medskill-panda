@@ -12,12 +12,12 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.8.0](https://img.shields.io/badge/version-2.8.0-4a5a6a)](CHANGELOG.md)
+[![version 2.9.0](https://img.shields.io/badge/version-2.9.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 186](https://img.shields.io/badge/unit%20tests-186-11607a)](tests/)
+[![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.12731b0a.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page with bamboo artwork, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the Bamboo page" width="100%">
+<img src="assets/studio.02a74f1a.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page with bamboo artwork, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the Bamboo page" width="100%">
 
 </div>
 
@@ -79,10 +79,13 @@ New to all this? The [step-by-step guide](docs/GUIDE.md) covers every click.
 
 The interface opens in Vietnamese; click **EN** at the top right for English.
 
-**Bamboo** in the sidebar is a library of 188 slide layouts and 24 poster layouts in 7 styles.
-Open a layout to see each slide, change the style and send it to Panda with one click.
+**Bamboo** in the sidebar is the layout library, arranged so you rarely need to browse it. Pick the
+kind of talk (journal club, research report, lecture, clinical case, proposal, lab meeting) and what
+the slide has to say, and Panda suggests three layouts with the reason for each. To look around
+yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24 poster layouts and
+7 styles. Open one to see each slide, change the style and send it to Panda with one click.
 
-<img src="assets/bamboo.ea5601b4.png" alt="Bamboo layouts: the S085 five-slide journal club opened in the offline catalogue, with its slide frames and a ready prompt; below, the same slide in the Academic, Wet Lab and Dark styles, the P001 poster frame, and the Bamboo app inside a chat" width="100%">
+<img src="assets/bamboo.c612d6e6.png" alt="Bamboo layouts: the offline catalogue with Journal club and Clinical results chosen, and the three suggested layouts with their reasons; below, a slide in the Academic, Wet Lab and Dark styles, the P001 poster frame, and the Bamboo app inside a chat" width="100%">
 
 ## 3. Setup & connection page
 

@@ -254,8 +254,11 @@ Before building, it checks that none of these parts is missing.
 ### 7.9. Choose a layout first (Bamboo)
 
 While planning, the plugin picks a layout for each slide or section from the Bamboo catalogue
-(188 slide layouts, 24 poster layouts, 7 styles) and writes the choice into `plan.md`. You can
-also look first:
+and writes the choice into `plan.md`. The catalogue has 60 slide types grouped into 8 jobs (opening,
+design, process, clinical results, charts, diagnosis and models, images and experiments, omics),
+108 skeletons for a whole talk, 24 poster layouts and 7 styles. In Studio, **Bamboo → Suggestions**
+asks what you are presenting and what the slide has to say, then shows three layouts with the
+reason for each. You can also look first:
 
 ```text
 Show me Bamboo layouts for a five-slide journal club, wetlab style
@@ -580,7 +583,7 @@ plugin's copy: updates replace it.
 
 ## 12. Without a terminal: Studio, ChatGPT and Codex
 
-![Where Medskill Panda runs](../assets/platforms.de62236c.png)
+![Where Medskill Panda runs](../assets/platforms.dd3684aa.png)
 
 **Medskill Panda Studio** is a page in your browser that runs on your own computer. You need
 Python 3.9+; the command below also installs Claude Code when the computer has no AI program yet,
@@ -654,7 +657,7 @@ server, then choose **Local model (Ollama, LM Studio…)** under **AI engine** a
 list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.12731b0a.png)
+![Medskill Panda Studio](../assets/studio.02a74f1a.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
@@ -722,7 +725,7 @@ with what you did and the error message.
 | Claude Code | Anthropic's AI assistant that runs in the terminal and reads and writes files on your computer |
 | Plugin | An add-on installed into Claude Code; Medskill Panda is one |
 | Agent | A Claude with its own role and instructions; Panda is the plugin's agent that chooses the skills |
-| Bamboo | The catalogue of 188 slide and 24 poster layouts in 7 styles (`presentation-bamboo`) |
+| Bamboo | The layout catalogue: 60 slide types in 8 jobs, 108 talk skeletons, 24 poster layouts, 7 styles (`presentation-bamboo`) |
 | Studio | The local browser page for working with Panda without a terminal (`studio/server.py`) |
 | Skill | A specialised set of instructions in the plugin, e.g. `medical-deck`, `scientific-writing` |
 | `/…` command | A command typed at the Claude Code prompt, starting with `/` |

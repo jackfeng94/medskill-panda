@@ -253,9 +253,11 @@ có ghi chú người nói trên mọi slide. Trước khi dựng, plugin kiểm
 
 ### 7.9. Chọn bố cục trước (Bamboo)
 
-Lúc lập kế hoạch, plugin chọn cho mỗi slide hoặc mỗi mục một bố cục trong danh mục Bamboo
-(188 bố cục slide, 24 bố cục poster, 7 style) và ghi lựa chọn vào `plan.md`. Bạn cũng có thể
-xem trước:
+Lúc lập kế hoạch, plugin chọn cho mỗi slide hoặc mỗi mục một bố cục trong danh mục Bamboo và ghi
+lựa chọn vào `plan.md`. Danh mục có 60 kiểu slide chia theo 8 việc (mở đầu, thiết kế, quy trình, kết
+quả lâm sàng, biểu đồ, chẩn đoán và mô hình, hình ảnh và thí nghiệm, omics), 108 bộ khung cho cả
+bài, 24 bố cục poster và 7 style. Trong Studio, **Bamboo → Gợi ý** hỏi bạn đang trình bày gì và
+slide cần nói gì, rồi đưa ra ba bố cục kèm lý do. Bạn cũng có thể xem trước:
 
 ```text
 Cho xem bố cục Bamboo cho journal club 5 slide, style wetlab
@@ -575,7 +577,7 @@ mỗi lần cập nhật sẽ bị ghi đè.
 
 ## 12. Không dùng terminal: Studio, ChatGPT và Codex
 
-![Dùng Medskill Panda ở đâu](../assets/platforms.vi.8fdaa2c2.png)
+![Dùng Medskill Panda ở đâu](../assets/platforms.vi.1d6d53ec.png)
 
 **Medskill Panda Studio** là một trang web chạy ngay trên máy của bạn. Cần Python 3.9+; lệnh bên
 dưới cài luôn Claude Code nếu máy chưa có chương trình AI nào, và trang chào mừng của Studio kiểm tra
@@ -651,7 +653,7 @@ llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-cod
 **AI Engine** chọn **LLM trên máy (Ollama, LM Studio…)** và bấm **Tải danh sách**. Mô hình trên máy
 chậm hơn và dễ sai hơn ở việc dài: đọc kỹ kế hoạch và báo cáo kiểm tra. Chi tiết trong README.
 
-![Medskill Panda Studio](../assets/studio.vi.13863ce0.png)
+![Medskill Panda Studio](../assets/studio.vi.f745609c.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
 cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn
@@ -718,7 +720,7 @@ mô tả việc bạn làm và dán thông báo lỗi.
 | Claude Code | Trợ lý AI của Anthropic chạy trong terminal, đọc và ghi file trên máy bạn |
 | Plugin | Gói mở rộng cài thêm vào Claude Code; Medskill Panda là một plugin |
 | Agent | Một Claude có vai trò và hướng dẫn riêng; Panda là agent của plugin, tự chọn skill |
-| Bamboo | Danh mục 188 bố cục slide và 24 bố cục poster, 7 style (`presentation-bamboo`) |
+| Bamboo | Danh mục bố cục: 60 kiểu slide trong 8 việc, 108 bộ khung bài, 24 bố cục poster, 7 style (`presentation-bamboo`) |
 | Studio | Trang web chạy trên máy để làm việc với Panda mà không cần terminal (`studio/server.py`) |
 | Skill | Một bộ hướng dẫn chuyên biệt trong plugin, ví dụ `medical-deck`, `scientific-writing` |
 | Lệnh `/…` | Lệnh gõ trong Claude Code, bắt đầu bằng dấu `/` |

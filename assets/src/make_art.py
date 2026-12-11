@@ -194,8 +194,8 @@ PL = {
             ("Introduction", "Background cited to EPOS 2020 and the SNOT-22 validation; full IMRaD follows.")],
   st=("05", "Medskill Panda Studio", "The plugin in a browser page on your own computer. Add your sources, talk to Panda, allow each tool request once. Allowing a tool does not approve the content.",
       ["page on <code>127.0.0.1</code>", "<code>studio/server.py</code>", "Claude Code or Codex CLI", "files stay in your project folder"],
-      [("studio-home", "Overview"), ("studio-permission", "Allow a tool, live progress"), ("studio-brief", "Asks language, format, style, colour"), ("studio-bamboo", "Bamboo inside Studio")]),
-  bb=("06", "Bamboo layouts", "188 slide and 24 poster layouts, 7 styles, chosen in the plan. Each one is an empty, editable frame; the content comes from your sources.",
+      [("studio-home", "Overview"), ("studio-permission", "Allow a tool, live progress"), ("studio-brief", "Asks language, format, style, colour"), ("studio-bamboo", "Bamboo suggests three layouts")]),
+  bb=("06", "Bamboo layouts", "60 slide types in 8 jobs, 108 talk skeletons, 24 poster layouts, 7 styles. Pick the kind of talk and what the slide has to say, and Panda suggests three. Each one is an empty, editable frame; the content comes from your sources.",
       ["<code>.pptx</code> frames, HTML catalogue", "<code>presentation-bamboo</code>"],
       [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "P001 poster, Wet Lab"), ("bamboo-widget", "Bamboo app in a chat")]),
   c=("04", "Charts from data", "Eight chart types common in medical talks and papers, drawn from the same simulated data as SVG, with labels in the deck's language.",
@@ -226,8 +226,8 @@ PL = {
             ("Introduction", "Nền tảng có trích dẫn EPOS 2020 và nghiên cứu thẩm định SNOT-22; tiếp theo đủ IMRaD.")],
   st=("05", "Medskill Panda Studio", "Plugin trên một trang web chạy ngay trên máy bạn. Thêm tài liệu, trao đổi với Panda, cho phép từng lần dùng công cụ. Cho phép công cụ không phải là duyệt nội dung.",
       ["trang tại <code>127.0.0.1</code>", "<code>studio/server.py</code>", "Claude Code hoặc Codex CLI", "file nằm trong thư mục dự án"],
-      [("studio-home", "Tổng quan"), ("studio-permission", "Cấp quyền, tiến độ trực tiếp"), ("studio-brief", "Hỏi ngôn ngữ, định dạng, style, màu"), ("studio-bamboo", "Bamboo trong Studio")]),
-  bb=("06", "Bố cục Bamboo", "188 bố cục slide và 24 bố cục poster, 7 style, chọn ngay trong kế hoạch. Mỗi bố cục là khung trống sửa được; nội dung lấy từ tài liệu của bạn.",
+      [("studio-home", "Tổng quan"), ("studio-permission", "Cấp quyền, tiến độ trực tiếp"), ("studio-brief", "Hỏi ngôn ngữ, định dạng, style, màu"), ("studio-bamboo", "Bamboo gợi ý ba bố cục")]),
+  bb=("06", "Bố cục Bamboo", "60 kiểu slide trong 8 việc, 108 bộ khung bài, 24 bố cục poster, 7 style. Chọn loại bài và điều slide cần nói, Panda gợi ý ba bố cục. Mỗi bố cục là khung trống sửa được; nội dung lấy từ tài liệu của bạn.",
       ["khung <code>.pptx</code>, danh mục HTML", "<code>presentation-bamboo</code>"],
       [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "Poster P001, Wet Lab"), ("bamboo-widget", "Ứng dụng Bamboo trong chat")]),
   c=("04", "Biểu đồ từ dữ liệu", "Tám loại biểu đồ hay gặp trong slide và bài báo y khoa, vẽ từ cùng bộ dữ liệu mô phỏng, xuất SVG, nhãn theo ngôn ngữ của bài.",
@@ -296,7 +296,7 @@ def examples(L):
                      f'<img src="data:image/svg+xml;base64,{base64.b64encode(f.read_bytes()).decode()}"></div>'
                      for k, f in enumerate(sorted((DEMO / "out" / "charts" / L).glob("*.svg"))))
     gallery = f'<div class="plate" id="charts" style="--c:{COLORS["c"]}">{caption(L, "c")}<div class="cgrid">{charts}</div></div>'
-    return slides + pptx + ms + gallery + screen_plate(L, "st", "studio-answer", "studio") + screen_plate(L, "bb", "bamboo-detail", "bamboo") + study_plate(L) + tools_plate(L)
+    return slides + pptx + ms + gallery + screen_plate(L, "st", "studio-answer", "studio") + screen_plate(L, "bb", "bamboo-library", "bamboo") + study_plate(L) + tools_plate(L)
 
 
 def study_plate(L):

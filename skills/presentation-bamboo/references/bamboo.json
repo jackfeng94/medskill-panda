@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "scenarios": [
     {
       "id": "S001",
@@ -15,7 +15,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "design"
     },
     {
       "id": "S002",
@@ -34,7 +40,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S003",
@@ -51,7 +62,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S004",
@@ -72,7 +88,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S005",
@@ -89,7 +110,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S006",
@@ -106,7 +132,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S007",
@@ -123,7 +154,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S008",
@@ -139,7 +175,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S009",
@@ -155,7 +197,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S010",
@@ -172,7 +220,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S011",
@@ -190,7 +243,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S012",
@@ -207,7 +265,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S013",
@@ -224,7 +288,17 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S014",
@@ -240,7 +314,17 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S015",
@@ -256,7 +340,17 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S016",
@@ -273,7 +367,17 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S017",
@@ -290,7 +394,17 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S018",
@@ -306,7 +420,17 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S019",
@@ -322,7 +446,17 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S020",
@@ -339,7 +473,17 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S021",
@@ -355,7 +499,17 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S022",
@@ -371,7 +525,17 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research",
+        "teaching",
+        "case",
+        "proposal",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S023",
@@ -388,7 +552,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S024",
@@ -406,7 +575,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S025",
@@ -423,7 +597,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S026",
@@ -441,7 +620,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S027",
@@ -457,7 +641,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S028",
@@ -474,7 +664,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S029",
@@ -492,7 +688,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S030",
@@ -509,7 +710,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S031",
@@ -526,7 +733,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S032",
@@ -544,7 +757,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S033",
@@ -560,7 +778,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S034",
@@ -579,7 +803,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S035",
@@ -596,7 +825,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S036",
@@ -613,7 +848,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S037",
@@ -630,7 +871,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S038",
@@ -647,7 +894,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S039",
@@ -664,7 +917,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S040",
@@ -682,7 +941,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S041",
@@ -699,7 +963,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S042",
@@ -717,7 +987,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S043",
@@ -733,7 +1008,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "model"
     },
     {
       "id": "S044",
@@ -749,7 +1030,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "model"
     },
     {
       "id": "S045",
@@ -765,7 +1052,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "model"
     },
     {
       "id": "S046",
@@ -783,7 +1076,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S047",
@@ -801,7 +1099,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S048",
@@ -818,7 +1121,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S049",
@@ -835,7 +1144,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S050",
@@ -852,7 +1167,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S051",
@@ -869,7 +1189,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S052",
@@ -886,7 +1211,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club",
+        "research"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S053",
@@ -902,7 +1233,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S054",
@@ -921,7 +1258,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S055",
@@ -938,7 +1280,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S056",
@@ -955,7 +1303,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S057",
@@ -972,7 +1326,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S058",
@@ -988,7 +1348,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S059",
@@ -1005,7 +1371,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S060",
@@ -1022,7 +1394,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S061",
@@ -1039,7 +1417,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S062",
@@ -1056,7 +1440,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S063",
@@ -1073,7 +1463,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S064",
@@ -1090,7 +1486,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S065",
@@ -1107,7 +1509,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S066",
@@ -1124,7 +1532,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S067",
@@ -1141,7 +1555,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S068",
@@ -1158,7 +1578,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S069",
@@ -1175,7 +1601,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S070",
@@ -1193,7 +1624,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S071",
@@ -1210,7 +1646,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S072",
@@ -1227,7 +1668,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S073",
@@ -1245,7 +1692,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S074",
@@ -1262,7 +1714,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S075",
@@ -1279,7 +1736,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S076",
@@ -1297,7 +1759,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S077",
@@ -1315,7 +1782,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S078",
@@ -1333,7 +1805,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S079",
@@ -1350,7 +1827,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S080",
@@ -1368,7 +1851,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S081",
@@ -1385,7 +1873,13 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S082",
@@ -1403,7 +1897,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "lab"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S083",
@@ -1419,7 +1918,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "example",
+      "job": "design"
     },
     {
       "id": "S084",
@@ -1440,7 +1944,11 @@
         "A",
         "B"
       ],
-      "theme": "defense"
+      "theme": "defense",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S085",
@@ -1460,7 +1968,11 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S086",
@@ -1483,7 +1995,11 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "journal-club"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S087",
@@ -1500,7 +2016,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S088",
@@ -1516,7 +2037,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S089",
@@ -1533,7 +2059,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S090",
@@ -1550,7 +2081,11 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S091",
@@ -1567,7 +2102,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S092",
@@ -1584,7 +2124,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "proposal"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S093",
@@ -1600,7 +2145,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S094",
@@ -1617,7 +2167,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S095",
@@ -1633,7 +2188,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching",
+        "research"
+      ],
+      "kind": "example",
+      "job": "clinical"
     },
     {
       "id": "S096",
@@ -1650,7 +2211,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S097",
@@ -1667,7 +2233,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "charts"
     },
     {
       "id": "S098",
@@ -1683,7 +2254,12 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S099",
@@ -1700,7 +2276,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S100",
@@ -1717,7 +2298,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S101",
@@ -1734,7 +2320,12 @@
         "B",
         "C"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S102",
@@ -1750,7 +2341,13 @@
         "A",
         "B"
       ],
-      "theme": "academic"
+      "theme": "academic",
+      "talk": [
+        "research",
+        "teaching"
+      ],
+      "kind": "example",
+      "job": "open"
     },
     {
       "id": "S103",
@@ -1766,7 +2363,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "process"
     },
     {
       "id": "S104",
@@ -1782,7 +2385,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S105",
@@ -1799,7 +2408,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S106",
@@ -1819,7 +2433,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S107",
@@ -1835,7 +2454,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S108",
@@ -1851,7 +2476,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S109",
@@ -1868,7 +2499,13 @@
         "B",
         "C"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S110",
@@ -1884,7 +2521,13 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S111",
@@ -1901,7 +2544,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S112",
@@ -1917,7 +2565,13 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S113",
@@ -1935,7 +2589,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S114",
@@ -1953,7 +2612,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S115",
@@ -1970,7 +2634,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S116",
@@ -1989,7 +2658,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S117",
@@ -2005,7 +2679,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S118",
@@ -2021,7 +2701,13 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S119",
@@ -2038,7 +2724,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S120",
@@ -2055,7 +2746,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S121",
@@ -2072,7 +2768,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S122",
@@ -2090,7 +2791,12 @@
         "B",
         "C"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S123",
@@ -2107,7 +2813,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S124",
@@ -2126,7 +2837,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S125",
@@ -2144,7 +2860,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S126",
@@ -2163,7 +2884,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S127",
@@ -2182,7 +2908,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S128",
@@ -2200,7 +2931,12 @@
         "A",
         "B"
       ],
-      "theme": "omics"
+      "theme": "omics",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S129",
@@ -2217,7 +2953,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S130",
@@ -2235,7 +2976,12 @@
         "B",
         "C"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S131",
@@ -2254,7 +3000,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S132",
@@ -2271,7 +3022,13 @@
         "B",
         "C"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S133",
@@ -2289,7 +3046,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S134",
@@ -2306,7 +3068,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S135",
@@ -2322,7 +3089,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "model"
     },
     {
       "id": "S136",
@@ -2338,7 +3111,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "model"
     },
     {
       "id": "S137",
@@ -2354,7 +3133,13 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S138",
@@ -2371,7 +3156,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S139",
@@ -2389,7 +3179,12 @@
         "A",
         "B"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S140",
@@ -2407,7 +3202,12 @@
         "B",
         "C"
       ],
-      "theme": "drylab"
+      "theme": "drylab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S141",
@@ -2423,7 +3223,13 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "design"
     },
     {
       "id": "S142",
@@ -2440,7 +3246,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S143",
@@ -2457,7 +3268,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S144",
@@ -2475,7 +3291,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S145",
@@ -2492,7 +3313,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S146",
@@ -2510,7 +3336,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S147",
@@ -2527,7 +3358,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S148",
@@ -2544,7 +3380,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S149",
@@ -2562,7 +3403,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S150",
@@ -2578,7 +3424,13 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S151",
@@ -2595,7 +3447,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S152",
@@ -2612,7 +3469,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S153",
@@ -2629,7 +3491,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S154",
@@ -2647,7 +3514,12 @@
         "B",
         "C"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S155",
@@ -2663,7 +3535,13 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S156",
@@ -2679,7 +3557,13 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S157",
@@ -2696,7 +3580,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S158",
@@ -2712,7 +3601,13 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "images"
     },
     {
       "id": "S159",
@@ -2729,7 +3624,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S160",
@@ -2747,7 +3647,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S161",
@@ -2764,7 +3669,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S162",
@@ -2781,7 +3691,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S163",
@@ -2798,7 +3713,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S164",
@@ -2816,7 +3736,12 @@
         "B",
         "C"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S165",
@@ -2833,7 +3758,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S166",
@@ -2851,7 +3781,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S167",
@@ -2869,7 +3804,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S168",
@@ -2886,7 +3826,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S169",
@@ -2903,7 +3848,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S170",
@@ -2920,7 +3870,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S171",
@@ -2937,7 +3892,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S172",
@@ -2954,7 +3914,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S173",
@@ -2973,7 +3938,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S174",
@@ -2990,7 +3960,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S175",
@@ -3008,7 +3983,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S176",
@@ -3025,7 +4005,12 @@
         "A",
         "B"
       ],
-      "theme": "wetlab"
+      "theme": "wetlab",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S177",
@@ -3043,7 +4028,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S178",
@@ -3062,7 +4052,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S179",
@@ -3080,7 +4075,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S180",
@@ -3098,7 +4098,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S181",
@@ -3116,7 +4121,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S182",
@@ -3134,7 +4144,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S183",
@@ -3152,7 +4167,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S184",
@@ -3170,7 +4190,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S185",
@@ -3189,7 +4214,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S186",
@@ -3208,7 +4238,12 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "recipe"
     },
     {
       "id": "S187",
@@ -3224,7 +4259,13 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "lab",
+        "research"
+      ],
+      "kind": "example",
+      "job": "omics"
     },
     {
       "id": "S188",
@@ -3245,7 +4286,114 @@
         "A",
         "B"
       ],
-      "theme": "translational"
+      "theme": "translational",
+      "talk": [
+        "proposal",
+        "lab"
+      ],
+      "kind": "recipe"
+    },
+    {
+      "id": "S189",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Bài giảng 6 slide",
+      "en": "Lecture in six slides",
+      "sequence": [
+        "cover",
+        "cards",
+        "pathway",
+        "flow",
+        "compare",
+        "summary"
+      ],
+      "guidance": "Learning objectives first, then mechanism, the approach in practice, the distinction learners confuse most, and take-home points tied back to the objectives.",
+      "slides": 6,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic",
+      "talk": [
+        "teaching"
+      ],
+      "kind": "recipe"
+    },
+    {
+      "id": "S190",
+      "group": "Hướng dẫn, hội nghị và giáo dục / Guidelines and education",
+      "vi": "Cập nhật guideline 5 slide",
+      "en": "Guideline update in five slides",
+      "sequence": [
+        "cover",
+        "compare",
+        "table",
+        "flow",
+        "summary"
+      ],
+      "guidance": "What changed against the previous version, recommendations with their strength and certainty, the new pathway, and what to do differently on Monday.",
+      "slides": 5,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic",
+      "talk": [
+        "teaching",
+        "research"
+      ],
+      "kind": "recipe"
+    },
+    {
+      "id": "S191",
+      "group": "Lâm sàng và bệnh học / Clinical medicine",
+      "vi": "Báo cáo ca lâm sàng 6 slide",
+      "en": "Case report in six slides",
+      "sequence": [
+        "cover",
+        "case",
+        "timeline",
+        "table",
+        "figure",
+        "summary"
+      ],
+      "guidance": "De-identified presentation, course with relative dates, results by day, key images with consent, differential diagnosis and learning points.",
+      "slides": 6,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic",
+      "talk": [
+        "case",
+        "teaching"
+      ],
+      "kind": "recipe"
+    },
+    {
+      "id": "S192",
+      "group": "Bố cục cơ bản đa dụng / Core layouts",
+      "vi": "Báo cáo hội nghị 7 slide",
+      "en": "Conference talk in seven slides",
+      "sequence": [
+        "cover",
+        "hero",
+        "design",
+        "result",
+        "figure",
+        "table",
+        "summary"
+      ],
+      "guidance": "One message up front, design and population, the main result with its uncertainty, the key figure, secondary results and limitations, then the conclusion.",
+      "slides": 7,
+      "variants": [
+        "A",
+        "B"
+      ],
+      "theme": "academic",
+      "talk": [
+        "research"
+      ],
+      "kind": "recipe"
     }
   ],
   "patterns": {
@@ -3270,7 +4418,9 @@
           "w": 0.72,
           "h": 0.25
         }
-      ]
+      ],
+      "vi": "Trang mở đầu",
+      "job": "open"
     },
     "hero": {
       "label": "Message and proof",
@@ -3302,7 +4452,9 @@
           "w": 0.35,
           "h": 0.52
         }
-      ]
+      ],
+      "vi": "Một thông điệp và bằng chứng",
+      "job": "open"
     },
     "cards": {
       "label": "Three equal concepts",
@@ -3334,7 +4486,9 @@
           "w": 0.316,
           "h": 0.82
         }
-      ]
+      ],
+      "vi": "Ba ý ngang nhau",
+      "job": "open"
     },
     "compare": {
       "label": "Matched side-by-side comparison",
@@ -3357,7 +4511,9 @@
           "w": 0.485,
           "h": 0.86
         }
-      ]
+      ],
+      "vi": "So sánh song song",
+      "job": "charts"
     },
     "metrics": {
       "label": "Key metrics and interpretation",
@@ -3398,7 +4554,9 @@
           "w": 1,
           "h": 0.47
         }
-      ]
+      ],
+      "vi": "Số liệu nổi bật",
+      "job": "open"
     },
     "figure": {
       "label": "Dominant figure with annotations",
@@ -3421,7 +4579,9 @@
           "w": 0.28,
           "h": 0.91
         }
-      ]
+      ],
+      "vi": "Một hình lớn có chú thích",
+      "job": "images"
     },
     "summary": {
       "label": "Conclusion and implications",
@@ -3453,7 +4613,9 @@
           "w": 0.48,
           "h": 0.53
         }
-      ]
+      ],
+      "vi": "Kết luận và ý nghĩa",
+      "job": "open"
     },
     "pico": {
       "label": "PICO / PECO framework",
@@ -3503,7 +4665,9 @@
           "w": 1,
           "h": 0.21
         }
-      ]
+      ],
+      "vi": "Khung PICO / PECO",
+      "job": "design"
     },
     "design": {
       "label": "Study design and baseline",
@@ -3535,7 +4699,9 @@
           "w": 0.41,
           "h": 0.35
         }
-      ]
+      ],
+      "vi": "Thiết kế và đặc điểm ban đầu",
+      "job": "design"
     },
     "trial": {
       "label": "Single-slide trial overview",
@@ -3576,7 +4742,9 @@
           "w": 0.49,
           "h": 0.38
         }
-      ]
+      ],
+      "vi": "Thử nghiệm trong một slide",
+      "job": "design"
     },
     "result": {
       "label": "Result-led evidence",
@@ -3608,7 +4776,9 @@
           "w": 0.3,
           "h": 0.49
         }
-      ]
+      ],
+      "vi": "Kết quả chính",
+      "job": "clinical"
     },
     "safety": {
       "label": "Safety and adverse events",
@@ -3640,7 +4810,9 @@
           "w": 0.3,
           "h": 0.49
         }
-      ]
+      ],
+      "vi": "An toàn và biến cố bất lợi",
+      "job": "clinical"
     },
     "flow": {
       "label": "Flow / decision pathway",
@@ -3663,7 +4835,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Lưu đồ, quyết định",
+      "job": "process"
     },
     "timeline": {
       "label": "Horizontal timeline",
@@ -3686,7 +4860,9 @@
           "w": 1,
           "h": 0.3
         }
-      ]
+      ],
+      "vi": "Dòng thời gian",
+      "job": "process"
     },
     "crossover": {
       "label": "Crossover periods and washout",
@@ -3718,7 +4894,9 @@
           "w": 0.35,
           "h": 0.38
         }
-      ]
+      ],
+      "vi": "Giai đoạn bắt chéo và thải trừ",
+      "job": "design"
     },
     "cluster": {
       "label": "Cluster allocation",
@@ -3750,7 +4928,9 @@
           "w": 0.35,
           "h": 0.39
         }
-      ]
+      ],
+      "vi": "Phân bổ theo cụm",
+      "job": "design"
     },
     "forest": {
       "label": "Forest plot and interpretation",
@@ -3773,7 +4953,9 @@
           "w": 0.23,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Biểu đồ rừng",
+      "job": "clinical"
     },
     "waterfall": {
       "label": "Waterfall and response",
@@ -3805,7 +4987,9 @@
           "w": 0.27,
           "h": 0.49
         }
-      ]
+      ],
+      "vi": "Biểu đồ thác nước và đáp ứng",
+      "job": "clinical"
     },
     "dose": {
       "label": "Dose and response",
@@ -3837,7 +5021,9 @@
           "w": 0.31,
           "h": 0.32
         }
-      ]
+      ],
+      "vi": "Liều và đáp ứng",
+      "job": "clinical"
     },
     "matrix": {
       "label": "Two-dimensional matrix",
@@ -3860,7 +5046,9 @@
           "w": 0.25,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Ma trận hai chiều",
+      "job": "charts"
     },
     "table": {
       "label": "Evidence table",
@@ -3883,7 +5071,9 @@
           "w": 1,
           "h": 0.17
         }
-      ]
+      ],
+      "vi": "Bảng bằng chứng",
+      "job": "clinical"
     },
     "bar": {
       "label": "Categorical outcomes",
@@ -3906,7 +5096,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Kết cục theo nhóm",
+      "job": "charts"
     },
     "survival": {
       "label": "Time-to-event evidence",
@@ -3938,7 +5130,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Sống còn, thời gian đến biến cố",
+      "job": "clinical"
     },
     "trend": {
       "label": "Longitudinal trends",
@@ -3961,7 +5155,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Xu hướng theo thời gian",
+      "job": "charts"
     },
     "review": {
       "label": "Evidence synthesis overview",
@@ -4002,7 +5198,9 @@
           "w": 0.6,
           "h": 0.26
         }
-      ]
+      ],
+      "vi": "Tổng quan bằng chứng",
+      "job": "clinical"
     },
     "prisma": {
       "label": "PRISMA study selection",
@@ -4025,7 +5223,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Lưu đồ PRISMA",
+      "job": "process"
     },
     "scatter": {
       "label": "Scatter or volcano plot",
@@ -4048,7 +5248,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Biểu đồ phân tán, volcano",
+      "job": "charts"
     },
     "heatmap": {
       "label": "Heatmap / domain-level assessment",
@@ -4071,7 +5273,9 @@
           "w": 0.25,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Bản đồ nhiệt, đánh giá theo miền",
+      "job": "omics"
     },
     "network": {
       "label": "Network diagram",
@@ -4094,7 +5298,9 @@
           "w": 0.27,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Sơ đồ mạng lưới",
+      "job": "omics"
     },
     "diagnostic": {
       "label": "Diagnostic test performance",
@@ -4126,7 +5332,9 @@
           "w": 1,
           "h": 0.3
         }
-      ]
+      ],
+      "vi": "Giá trị xét nghiệm chẩn đoán",
+      "job": "model"
     },
     "roc": {
       "label": "Discrimination and threshold",
@@ -4158,7 +5366,9 @@
           "w": 0.31,
           "h": 0.49
         }
-      ]
+      ],
+      "vi": "Đường ROC và ngưỡng",
+      "job": "model"
     },
     "calibration": {
       "label": "Calibration and validation",
@@ -4181,7 +5391,9 @@
           "w": 0.31,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Hiệu chuẩn và kiểm định",
+      "job": "model"
     },
     "case": {
       "label": "Clinical case snapshot",
@@ -4222,7 +5434,9 @@
           "w": 0.59,
           "h": 0.28
         }
-      ]
+      ],
+      "vi": "Tóm tắt ca bệnh",
+      "job": "images"
     },
     "pathway": {
       "label": "Mechanistic pathway",
@@ -4245,7 +5459,9 @@
           "w": 0.25,
           "h": 0.92
         }
-      ]
+      ],
+      "vi": "Con đường cơ chế",
+      "job": "omics"
     },
     "proposal": {
       "label": "Proposal overview",
@@ -4286,7 +5502,9 @@
           "w": 0.34,
           "h": 0.48
         }
-      ]
+      ],
+      "vi": "Đề cương tóm tắt",
+      "job": "design"
     },
     "gantt": {
       "label": "Timeline and workstreams",
@@ -4309,7 +5527,9 @@
           "w": 1,
           "h": 0.14
         }
-      ]
+      ],
+      "vi": "Tiến độ và hạng mục",
+      "job": "process"
     },
     "pipeline": {
       "label": "Computational workflow and reproducibility",
@@ -4350,7 +5570,9 @@
           "w": 0.72,
           "h": 0.3
         }
-      ]
+      ],
+      "vi": "Quy trình phân tích, tái lập",
+      "job": "process"
     },
     "qc_grid": {
       "label": "Quality-control dashboard",
@@ -4391,7 +5613,9 @@
           "w": 0.485,
           "h": 0.44
         }
-      ]
+      ],
+      "vi": "Bảng kiểm soát chất lượng",
+      "job": "omics"
     },
     "embedding": {
       "label": "PCA / UMAP / t-SNE embedding",
@@ -4423,7 +5647,9 @@
           "w": 0.27,
           "h": 0.46
         }
-      ]
+      ],
+      "vi": "PCA / UMAP / t-SNE",
+      "job": "omics"
     },
     "deg": {
       "label": "Differential expression panel",
@@ -4455,7 +5681,9 @@
           "w": 0.42,
           "h": 0.3
         }
-      ]
+      ],
+      "vi": "Biểu hiện gen khác biệt",
+      "job": "omics"
     },
     "enrich": {
       "label": "Pathway enrichment and direction",
@@ -4487,7 +5715,9 @@
           "w": 0.29,
           "h": 0.38
         }
-      ]
+      ],
+      "vi": "Làm giàu con đường",
+      "job": "omics"
     },
     "gsea": {
       "label": "Gene set enrichment running score",
@@ -4519,7 +5749,9 @@
           "w": 0.27,
           "h": 0.91
         }
-      ]
+      ],
+      "vi": "GSEA, điểm làm giàu",
+      "job": "omics"
     },
     "singlecell": {
       "label": "Single-cell cluster and markers",
@@ -4551,7 +5783,9 @@
           "w": 1,
           "h": 0.25
         }
-      ]
+      ],
+      "vi": "Cụm tế bào đơn và marker",
+      "job": "omics"
     },
     "spatial": {
       "label": "Spatial transcriptomics panel",
@@ -4592,7 +5826,9 @@
           "w": 0.34,
           "h": 0.24
         }
-      ]
+      ],
+      "vi": "Phiên mã không gian",
+      "job": "omics"
     },
     "model_eval": {
       "label": "Prediction model evaluation",
@@ -4633,7 +5869,9 @@
           "w": 0.35,
           "h": 0.42
         }
-      ]
+      ],
+      "vi": "Đánh giá mô hình dự báo",
+      "job": "model"
     },
     "attribution": {
       "label": "Explainable model and validation",
@@ -4665,7 +5903,9 @@
           "w": 0.33,
           "h": 0.36
         }
-      ]
+      ],
+      "vi": "Giải thích mô hình",
+      "job": "model"
     },
     "benchmark": {
       "label": "Benchmark and ablation matrix",
@@ -4697,7 +5937,9 @@
           "w": 0.35,
           "h": 0.33
         }
-      ]
+      ],
+      "vi": "Benchmark và ablation",
+      "job": "model"
     },
     "structure": {
       "label": "Molecular structure or docking evidence",
@@ -4729,7 +5971,9 @@
           "w": 0.35,
           "h": 0.33
         }
-      ]
+      ],
+      "vi": "Cấu trúc phân tử, docking",
+      "job": "images"
     },
     "assay_design": {
       "label": "Experimental model and condition matrix",
@@ -4761,7 +6005,9 @@
           "w": 1,
           "h": 0.34
         }
-      ]
+      ],
+      "vi": "Mô hình thí nghiệm và điều kiện",
+      "job": "design"
     },
     "assay_validation": {
       "label": "Assay validation and quality controls",
@@ -4793,7 +6039,9 @@
           "w": 0.36,
           "h": 0.36
         }
-      ]
+      ],
+      "vi": "Thẩm định xét nghiệm và chứng",
+      "job": "images"
     },
     "blot": {
       "label": "Representative blot and densitometry",
@@ -4825,7 +6073,9 @@
           "w": 1,
           "h": 0.23
         }
-      ]
+      ],
+      "vi": "Western blot và định lượng",
+      "job": "images"
     },
     "microgrid": {
       "label": "Matched microscopy images and quantification",
@@ -4866,7 +6116,9 @@
           "w": 1,
           "h": 0.21
         }
-      ]
+      ],
+      "vi": "Ảnh hiển vi và định lượng",
+      "job": "images"
     },
     "cytometry": {
       "label": "Flow cytometry and population quantification",
@@ -4898,7 +6150,9 @@
           "w": 0.42,
           "h": 0.3
         }
-      ]
+      ],
+      "vi": "Flow cytometry",
+      "job": "images"
     },
     "paired_time": {
       "label": "Paired or longitudinal biological outcomes",
@@ -4930,7 +6184,9 @@
           "w": 1,
           "h": 0.1
         }
-      ]
+      ],
+      "vi": "Kết cục ghép cặp, theo thời gian",
+      "job": "charts"
     },
     "animal": {
       "label": "In vivo study design and endpoint panel",
@@ -4971,7 +6227,9 @@
           "w": 0.35,
           "h": 0.4
         }
-      ]
+      ],
+      "vi": "Thí nghiệm trên động vật",
+      "job": "images"
     },
     "rescue": {
       "label": "Perturbation and rescue comparison",
@@ -5003,7 +6261,9 @@
           "w": 0.3,
           "h": 0.51
         }
-      ]
+      ],
+      "vi": "Can thiệp và cứu hồi",
+      "job": "images"
     },
     "multiassay": {
       "label": "Converging experimental readouts",
@@ -5044,7 +6304,9 @@
           "w": 0.485,
           "h": 0.42
         }
-      ]
+      ],
+      "vi": "Nhiều xét nghiệm hội tụ",
+      "job": "images"
     },
     "translation": {
       "label": "Discovery-to-validation evidence bridge",
@@ -5085,7 +6347,9 @@
           "w": 1,
           "h": 0.2
         }
-      ]
+      ],
+      "vi": "Từ khám phá đến kiểm chứng",
+      "job": "omics"
     },
     "multiomics": {
       "label": "Multi-omics integration overview",
@@ -5126,7 +6390,9 @@
           "w": 0.24,
           "h": 0.84
         }
-      ]
+      ],
+      "vi": "Tích hợp đa omics",
+      "job": "omics"
     },
     "mechanism_evidence": {
       "label": "Mechanism with graded evidence",
@@ -5158,7 +6424,9 @@
           "w": 0.28,
           "h": 0.32
         }
-      ]
+      ],
+      "vi": "Cơ chế theo mức bằng chứng",
+      "job": "omics"
     }
   },
   "themes": {
@@ -5239,5 +6507,155 @@
       "mode": "rule",
       "guidance": "Use high-contrast text and source figure containers. Keep white-background scientific figures intact; do not invert or recolor measured images."
     }
-  }
+  },
+  "jobs": [
+    {
+      "id": "open",
+      "vi": "Mở đầu và thông điệp",
+      "en": "Opening and message",
+      "patterns": [
+        "cover",
+        "hero",
+        "metrics",
+        "cards",
+        "summary"
+      ]
+    },
+    {
+      "id": "design",
+      "vi": "Câu hỏi và thiết kế",
+      "en": "Question and design",
+      "patterns": [
+        "pico",
+        "design",
+        "trial",
+        "crossover",
+        "cluster",
+        "proposal",
+        "assay_design"
+      ]
+    },
+    {
+      "id": "process",
+      "vi": "Quy trình và thời gian",
+      "en": "Process and time",
+      "patterns": [
+        "flow",
+        "timeline",
+        "gantt",
+        "pipeline",
+        "prisma"
+      ]
+    },
+    {
+      "id": "clinical",
+      "vi": "Kết quả lâm sàng",
+      "en": "Clinical results",
+      "patterns": [
+        "result",
+        "safety",
+        "forest",
+        "waterfall",
+        "dose",
+        "survival",
+        "table",
+        "review"
+      ]
+    },
+    {
+      "id": "charts",
+      "vi": "Biểu đồ và so sánh",
+      "en": "Charts and comparisons",
+      "patterns": [
+        "compare",
+        "bar",
+        "trend",
+        "scatter",
+        "matrix",
+        "paired_time"
+      ]
+    },
+    {
+      "id": "model",
+      "vi": "Chẩn đoán và mô hình",
+      "en": "Diagnosis and models",
+      "patterns": [
+        "diagnostic",
+        "roc",
+        "calibration",
+        "model_eval",
+        "attribution",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "images",
+      "vi": "Hình ảnh và thí nghiệm",
+      "en": "Images and experiments",
+      "patterns": [
+        "figure",
+        "case",
+        "blot",
+        "microgrid",
+        "cytometry",
+        "animal",
+        "rescue",
+        "multiassay",
+        "assay_validation",
+        "structure"
+      ]
+    },
+    {
+      "id": "omics",
+      "vi": "Omics và cơ chế",
+      "en": "Omics and mechanisms",
+      "patterns": [
+        "qc_grid",
+        "embedding",
+        "deg",
+        "enrich",
+        "gsea",
+        "singlecell",
+        "spatial",
+        "heatmap",
+        "network",
+        "multiomics",
+        "pathway",
+        "mechanism_evidence",
+        "translation"
+      ]
+    }
+  ],
+  "talks": [
+    {
+      "id": "journal-club",
+      "vi": "Journal club",
+      "en": "Journal club"
+    },
+    {
+      "id": "research",
+      "vi": "Báo cáo nghiên cứu, hội nghị",
+      "en": "Research report, conference"
+    },
+    {
+      "id": "teaching",
+      "vi": "Bài giảng, hướng dẫn",
+      "en": "Lecture, guideline"
+    },
+    {
+      "id": "case",
+      "vi": "Ca lâm sàng",
+      "en": "Clinical case"
+    },
+    {
+      "id": "proposal",
+      "vi": "Đề cương, PhD",
+      "en": "Proposal, PhD"
+    },
+    {
+      "id": "lab",
+      "vi": "Họp lab",
+      "en": "Lab meeting"
+    }
+  ]
 }
