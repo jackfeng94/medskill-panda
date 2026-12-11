@@ -645,6 +645,8 @@ màn hình nền rồi mở luôn; nếu thiếu Python hoặc Git for Windows, 
    đúng yêu cầu đó: bấm **Cho phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là
    duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện.
 5. File kết quả hiện trong mục File dự án và trong thư mục `~/Medskill Panda Projects/`.
+6. Mục **Quản lý dự án** ở thanh bên dùng để đổi tên, mở thư mục hoặc xóa dự án. Dự án đã xóa vào
+   thùng rác và khôi phục được; chỉ **Xóa vĩnh viễn** mới xóa thư mục khỏi máy.
 
 Giao diện mở bằng tiếng Việt; bấm **EN** ở góc trên bên phải nếu muốn tiếng Anh.
 
@@ -653,7 +655,7 @@ llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-cod
 **AI Engine** chọn **LLM trên máy (Ollama, LM Studio…)** và bấm **Tải danh sách**. Mô hình trên máy
 chậm hơn và dễ sai hơn ở việc dài: đọc kỹ kế hoạch và báo cáo kiểm tra. Chi tiết trong README.
 
-![Medskill Panda Studio](../assets/studio.vi.f745609c.png)
+![Medskill Panda Studio](../assets/studio.vi.31736784.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
 cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn

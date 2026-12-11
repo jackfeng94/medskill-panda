@@ -20,7 +20,7 @@ ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'studio/web'
 BAMBOO=ROOT/'skills/presentation-bamboo'
 HOME=Path(os.environ.get('PANDA_STUDIO_HOME',str(Path.home()/'Medskill Panda Projects'))).expanduser().resolve()
-STATE=HOME/'_studio'; PROJECTS=HOME/'projects'
+STATE=HOME/'_studio'; PROJECTS=HOME/'projects'; TRASH=STATE/'trash'   # a deleted project waits here until it is restored or purged
 install_tools.PREFIX=STATE/'tools'   # npm packages the skills use (pptxgenjs) live here
 MANIFEST=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding="utf-8"));VERSION=MANIFEST['version']
 # Shown on the welcome page: the author's name and profile link (never the e-mail address).
@@ -34,7 +34,7 @@ FILE_TYPES={'.pdf','.sav','.dcm','.docx','.doc','.pptx','.xlsx','.xls','.csv','.
 UPLOAD_TYPES=FILE_TYPES- {'.py','.r','.ipynb','.html','.svg','.zip','.gz'}
 MAX_UPLOAD=25*1024*1024
 
-for p in (STATE,PROJECTS): p.mkdir(parents=True,exist_ok=True)
+for p in (STATE,PROJECTS,TRASH): p.mkdir(parents=True,exist_ok=True)
 
 def read_json(p,default=None):
     try:return json.loads(p.read_text(encoding='utf-8'))
@@ -62,7 +62,98 @@ def make_project(name):
 
 def update_project(pid,fn):
     with LOCK:
-        p,d=get_project(pid);fn(d);write_json(p,d);return d
+        p,d=get_project(pid);fn(d);d['updated']=time.time();write_json(p,d);return d
+
+def folder_stats(root,limit=20000):
+    """Number of files and their total size; symbolic links are not followed."""
+    n=size=0
+    for folder,dirs,files in os.walk(root,followlinks=False):
+        dirs[:]=[x for x in dirs if not (Path(folder)/x).is_symlink()]
+        for f in files:
+            q=Path(folder)/f
+            if q.is_symlink():continue
+            try:size+=q.stat().st_size;n+=1
+            except OSError:pass
+            if n>=limit:return n,size
+    return n,size
+
+def last_used(d):
+    msgs=d.get('messages') or []
+    return max(float(d.get('updated') or 0),float(d.get('created') or 0),float(msgs[-1].get('time') or 0) if msgs else 0)
+
+def summary(d,folder=None):
+    out={'id':d['id'],'name':d.get('name',''),'created':d.get('created',0),'updated':last_used(d),'messages':len(d.get('messages') or []),'provider':d.get('provider')}
+    if folder is not None:
+        out['files'],out['size']=folder_stats(folder) if folder.is_dir() and not folder.is_symlink() else (0,0)
+    if d.get('deleted'):out['deleted']=d['deleted']
+    return out
+
+def busy(pid):return any(r.pid==pid and r.status=='running' for r in RUNS.values())
+
+def rename_project(pid,name):
+    name=str(name).strip()[:100]
+    if not name:raise ValueError('Project name is empty')
+    return update_project(pid,lambda d:d.update(name=name))
+
+def trash_dir(pid):
+    if not safe_id(pid):raise ValueError('Invalid project ID')
+    t=TRASH/pid
+    if t.is_symlink() or t.parent!=TRASH:raise ValueError('Invalid trash entry')
+    return t
+
+def remove_tree(path):
+    """Delete a folder for good; read-only files (common on Windows) are made writable first."""
+    def retry(fn,p,_):
+        os.chmod(p,0o700);fn(p)
+    if sys.version_info>=(3,12):shutil.rmtree(path,onexc=retry)
+    else:shutil.rmtree(path,onerror=retry)
+
+def delete_project(pid):
+    """Move a project to the trash: its record and its folder, so it can be restored."""
+    with LOCK:
+        p,d=get_project(pid);folder=project_dir(pid)
+        if busy(pid):raise ValueError('Stop the active run first')
+        t=trash_dir(pid)
+        if t.exists():remove_tree(t)
+        t.mkdir();d['deleted']=time.time();write_json(t/'project.json',d)
+        try:shutil.move(str(folder),str(t/'files'))
+        except OSError as e:
+            remove_tree(t);raise ValueError('Could not move the project folder (is a file open in another program?): '+str(e))
+        p.unlink();return summary(d)
+
+def list_trash():
+    out=[]
+    for t in TRASH.iterdir():
+        if not safe_id(t.name) or t.is_symlink() or not t.is_dir():continue
+        d=read_json(t/'project.json')
+        if d and d.get('id')==t.name:out.append(summary(d,t/'files'))
+    return sorted(out,key=lambda d:d.get('deleted',0),reverse=True)
+
+def restore_project(pid):
+    with LOCK:
+        t=trash_dir(pid);d=read_json(t/'project.json')
+        if not d or d.get('id')!=pid or not (t/'files').is_dir():raise ValueError('Trash entry not found')
+        if (STATE/(pid+'.json')).exists() or (PROJECTS/pid).exists():raise ValueError('A project with this ID already exists')
+        shutil.move(str(t/'files'),str(PROJECTS/pid));d.pop('deleted',None);write_json(STATE/(pid+'.json'),d);remove_tree(t)
+        return summary(d)
+
+def purge_trash(pid=None):
+    with LOCK:
+        ids=[pid] if pid else [t.name for t in TRASH.iterdir() if safe_id(t.name)]
+        for i in ids:
+            t=trash_dir(i)
+            if t.is_dir():remove_tree(t)
+        return len(ids)
+
+def reveal(folder):
+    """Open a folder in the computer's file manager. Returns False where none can be started."""
+    try:
+        if sys.platform=='win32':os.startfile(str(folder))  # noqa: S606 (local folder of this user)
+        elif sys.platform=='darwin':subprocess.Popen(['open',str(folder)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        elif shutil.which('xdg-open'):subprocess.Popen(['xdg-open',str(folder)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        else:return False
+        return True
+    except OSError:return False
 
 def find_cli():
     v=os.environ.get('PANDA_CLAUDE_BIN')
@@ -275,6 +366,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self.respond(200,html,'text/html; charset=utf-8')
             if path in ('/app.js','/i18n.js','/style.css'):
                 return self.respond(200,(WEB/path[1:]).read_bytes(),mimetypes.guess_type(path)[0])
+            m=re.fullmatch(r'/fonts/([a-z0-9-]+\.(woff2|css))',path)
+            if m and (WEB/'fonts'/m.group(1)).is_file():
+                return self.respond(200,(WEB/'fonts'/m.group(1)).read_bytes(),'font/woff2' if m.group(2)=='woff2' else 'text/css; charset=utf-8')
             if path=='/logo.svg':return self.respond(200,(ROOT/'assets/logo.svg').read_bytes(),'image/svg+xml')
             # The Bamboo library lives in Studio now; the old address opens that page.
             if path=='/bamboo':return self.respond(302,b'','text/plain; charset=utf-8',{'Location':'/#bamboo'})
@@ -289,12 +383,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/api/local-models':
                 return self.respond(200,local_llm.list_models(params.get('server',['ollama'])[0],params.get('url',[''])[0]))
             if path=='/api/projects':
-                items=[]
+                items=[];full=bool(params.get('full'))
                 with LOCK:
                     for p in STATE.glob('*.json'):
                         d=read_json(p)
-                        if d and safe_id(d.get('id')):items.append({k:d[k] for k in ('id','name','created')})
-                return self.respond(200,sorted(items,key=lambda d:d['created'],reverse=True))
+                        if d and safe_id(d.get('id')) and p.stem==d['id']:items.append(dict(summary(d,PROJECTS/d['id'] if full else None),active=busy(d['id'])))
+                return self.respond(200,sorted(items,key=lambda d:d['updated'],reverse=True))
+            if path=='/api/trash':return self.respond(200,list_trash())
             if path.startswith('/api/project/'):
                 pid=path.split('/')[-1];_,d=get_project(pid)
                 active=next((r for r in RUNS.values() if r.pid==pid and r.status=='running'),None)
@@ -327,6 +422,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not self.auth():return self.fail(403,'Unauthorized local request')
             d=self.body(36*1024*1024 if path=='/api/upload' else 1024*1024)
             if path=='/api/projects':return self.respond(201,make_project(d.get('name','')))
+            if path=='/api/project/rename':return self.respond(200,summary(rename_project(d.get('pid'),d.get('name',''))))
+            if path=='/api/project/delete':return self.respond(200,delete_project(d.get('pid')))
+            if path=='/api/project/reveal':
+                pid=d.get('pid');get_project(pid);folder=project_dir(pid)
+                return self.respond(200,{'opened':reveal(folder),'path':str(folder)})
+            if path=='/api/trash/restore':return self.respond(200,restore_project(d.get('pid')))
+            if path=='/api/trash/purge':
+                if not d.get('pid') and d.get('all') is not True:raise ValueError('Name a project or pass all')
+                return self.respond(200,{'removed':purge_trash(None if d.get('all') is True else d.get('pid'))})
             if path=='/api/upload':
                 pid=d.get('pid');get_project(pid);root=project_dir(pid);name=str(d.get('name','')).replace('\\','/').split('/')[-1]
                 name=re.sub(r'[\x00-\x1f<>:"|?*]','_',name).strip().strip('.')[:160]
@@ -338,6 +442,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 dest=folder/name
                 if dest.exists() or dest.is_symlink():dest=folder/(uuid.uuid4().hex[:8]+'_'+name)
                 with dest.open('xb') as f:f.write(raw)
+                update_project(pid,lambda p:None)
                 return self.respond(201,{'path':'sources/'+dest.name,'size':len(raw)})
             if path=='/api/run':
                 pid=d.get('pid');_,project=get_project(pid)

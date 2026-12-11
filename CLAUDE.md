@@ -30,8 +30,8 @@ The owner writes in Vietnamese. Answer in Vietnamese. Code, comments, commit mes
 | `hooks/hooks.json`, `run-hook.sh`, `run_hook.py`, `*.py` | Each command is valid in both sh and PowerShell (Windows without Git Bash). `route_prompt` (send slide requests to medical-deck), `plan_gate` (block build/ and out/ before the plan is approved), `slop_on_save` (lint and number check when a slide is saved), `talk.py` (shared helpers) |
 | `examples/demo-crs/` | Worked ENT example from simulated data: HTML deck, 12-slide PPTX, IMRaD manuscript, 8 charts |
 | `examples/demo-study/` | One simulated study from protocol to talk: sample size, CRF, Table 1, abstract checked against a call and `values.json`, conference deck in VI and EN |
-| `assets/` | Logo and README artwork; `assets/src/` holds the scripts that draw it (`platforms.py`, `swimlane.py`, `make_art.py`) and `screens/` the Studio and Bamboo screenshots used by `make_art.py` |
-| `studio/` | Medskill Panda Studio: `server.py` (127.0.0.1, token), `permission_mcp.py` (browser permission bridge), `codex_provider.py`, `connect.py` (one-click checks, sign-in, model names), `local_llm.py` (Claude Code against Ollama / LM Studio / llama.cpp on this computer), `progress.py` (live run progress from the stream, the to-do list and `STATUS.md`), `web/` (interface text in `web/i18n.js`, Vietnamese source → English; wrap new strings in `t()`), script tests in `studio/tests/` (run by `tests/test_platforms.py`) |
+| `assets/` | Logo and README artwork; `assets/src/` holds the scripts that draw it (`platforms.py`, `swimlane.py`, `make_art.py`, `studio_screens.py`) and `screens/` the Studio and Bamboo screenshots used by `make_art.py` |
+| `studio/` | Medskill Panda Studio: `server.py` (127.0.0.1, token), `permission_mcp.py` (browser permission bridge), `codex_provider.py`, `connect.py` (one-click checks, sign-in, model names), `local_llm.py` (Claude Code against Ollama / LM Studio / llama.cpp on this computer), `progress.py` (live run progress from the stream, the to-do list and `STATUS.md`), `web/` (interface text in `web/i18n.js`; `web/fonts/` is a copy of the heading font, because the update bundle leaves out `assets/src/`; Vietnamese source → English; wrap new strings in `t()`), script tests in `studio/tests/` (run by `tests/test_platforms.py`) |
 | `openai/` | `tools/build_plugin.py` (needs PyYAML) generates `plugin/` from `skills/`; never edit `plugin/` by hand, rebuild into a fresh folder and replace it. `mcp/server.py` is the Bamboo MCP app (127.0.0.1:8766/mcp) |
 | `tools/release.py`, `.github/workflows/release.yml` | When a new version reaches `main`, the workflow publishes release `v<version>` with the CHANGELOG section as notes and the update bundle (no example, artwork or tests) that Studio's Update button downloads |
 | `.agents/plugins/marketplace.json` | OpenAI marketplace entry pointing to `./openai/plugin` |
@@ -92,6 +92,7 @@ Key scripts: `skills/pptx-deck-building/scripts/pptx_from_spec.py` (deck.json �
 ```bash
 sh examples/demo-crs/build.sh                       # refreshes examples/demo-crs/screens/
 python3 assets/src/practice.py                      # refreshes assets/src/screens/practice/ (DEMO-STUDY and tool examples)
+python3 assets/src/studio_screens.py                # refreshes the Studio screenshots in assets/src/screens/ (simulated CLI)
 python3 assets/src/make_art.py <dir>                # writes art_en.html, art_vi.html
 node assets/src/shoot.js <dir>/art_en.html <dir>/hi-en 2
 node assets/src/shoot.js <dir>/art_vi.html <dir>/hi-vi 2

@@ -12,12 +12,12 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.9.0](https://img.shields.io/badge/version-2.9.0-4a5a6a)](CHANGELOG.md)
+[![version 2.10.0](https://img.shields.io/badge/version-2.10.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.02a74f1a.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page with bamboo artwork, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the Bamboo page" width="100%">
+<img src="assets/studio.5f886aa5.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
 
 </div>
 
@@ -78,6 +78,11 @@ New to all this? The [step-by-step guide](docs/GUIDE.md) covers every click.
    files appear under **Project files** with an audit report of what was and was not checked.
 
 The interface opens in Vietnamese; click **EN** at the top right for English.
+
+**Projects** in the sidebar lists every project with when it was last used, its number of files and
+its size. Search and sort them, rename one, open its folder, or delete it. A deleted project goes to
+the trash on the same page and can be restored; **Delete for good** removes its folder from the
+computer.
 
 **Bamboo** in the sidebar is the layout library, arranged so you rarely need to browse it. Pick the
 kind of talk (journal club, research report, lecture, clinical case, proposal, lab meeting) and what
