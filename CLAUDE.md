@@ -24,7 +24,7 @@ The owner writes in Vietnamese. Answer in Vietnamese. Code, comments, commit mes
 | Path | What |
 |------|------|
 | `.claude-plugin/plugin.json`, `marketplace.json` | Manifest; the version lives in both |
-| `skills/<name>/SKILL.md` (+ `scripts/`, `references/`) | 48 skills (`presentation-bamboo` holds the 188 slide / 24 poster layouts) |
+| `skills/<name>/SKILL.md` (+ `scripts/`, `references/`) | 48 skills (`presentation-bamboo` holds 60 slide types in 8 jobs, 192 slide scenarios and 24 poster layouts) |
 | `agents/panda.md` | Panda, the coordinator agent: routes a request to the right skills (`claude --agent medskill-panda:panda`) |
 | `commands/*.md` | Slash commands (`abstract`, `analyze-data`, `audit-manuscript`, `case-report`, `deidentify`, `journal-club`, `lecture-plan`, `makeover`, `paper-to-deck`, `protocol`, `quiz`, `reviewer-response`, `scientific-writer-init`, `status`, `submission-check`, `thesis-check`) |
 | `hooks/hooks.json`, `run-hook.sh`, `run_hook.py`, `*.py` | Each command is valid in both sh and PowerShell (Windows without Git Bash). `route_prompt` (send slide requests to medical-deck), `plan_gate` (block build/ and out/ before the plan is approved), `slop_on_save` (lint and number check when a slide is saved), `talk.py` (shared helpers) |

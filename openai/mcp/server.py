@@ -5,31 +5,40 @@ Deploy behind a real TLS reverse proxy only after verifying host compatibility.
 """
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-import argparse,json,os,re
+import argparse,json,os,re,sys
 ROOT=Path(__file__).resolve().parents[2]
 B=ROOT/'skills/presentation-bamboo/references'
 SLIDES=json.loads((B/'bamboo.json').read_text(encoding='utf-8'))
 POSTERS=json.loads((B/'posters.json').read_text(encoding='utf-8'))
 SCENARIOS={x['id']:x for x in SLIDES['scenarios']+POSTERS['scenarios']}
+sys.path.insert(0,str(ROOT/'skills/presentation-bamboo/scripts'))
+from bamboo_suggest import reason_text, suggest  # noqa: E402  same rules as Studio and find-layout.py
+TALKS=[t['id'] for t in SLIDES['talks']];JOBS=[j['id'] for j in SLIDES['jobs']]
 URI='ui://medskill-panda/bamboo-v1.html'
 PROTOCOLS=('2025-11-25','2025-06-18','2025-03-26','2024-11-05')
 DOMAIN=os.environ.get('PANDA_WIDGET_DOMAIN','').rstrip('/')
 if DOMAIN and not re.fullmatch(r'https://[a-zA-Z0-9.-]+(?::\d+)?',DOMAIN):raise SystemExit('PANDA_WIDGET_DOMAIN must be the real HTTPS origin')
 ANN={'readOnlyHint':True,'destructiveHint':False,'idempotentHint':True,'openWorldHint':False}
-TOOLS=[{'name':'browse_bamboo','title':'Browse Bamboo','description':'Open the Medskill Panda slide/poster layout catalog and compare designs. Returns reference layouts only, not scientific findings.','inputSchema':{'type':'object','properties':{'query':{'type':'string','maxLength':120},'kind':{'type':'string','enum':['all','slide','poster']}},'additionalProperties':False},'annotations':ANN,'_meta':{'ui':{'resourceUri':URI},'openai/outputTemplate':URI}}, {'name':'get_bamboo_layout','title':'Get Bamboo layout','description':'Read the exact design recipe for a selected scenario. Use the result as design guidance, not author approval or research evidence.','inputSchema':{'type':'object','properties':{'id':{'type':'string','enum':sorted(SCENARIOS)},'style':{'type':'string','enum':sorted(SLIDES['themes'])}},'required':['id'],'additionalProperties':False},'annotations':ANN}]
+TOOLS=[{'name':'browse_bamboo','title':'Browse Bamboo','description':'Open the Medskill Panda slide/poster layout catalog and compare designs. Give the kind of talk and, for one slide, what it has to say, to get three suggested layouts with reasons. Returns reference layouts only, not scientific findings.','inputSchema':{'type':'object','properties':{'query':{'type':'string','maxLength':120},'kind':{'type':'string','enum':['all','slide','poster']},'talk':{'type':'string','enum':TALKS,'description':'What is being presented: journal club, research report, lecture, clinical case, proposal or lab meeting'},'job':{'type':'string','enum':JOBS,'description':'What one slide has to say; each of the 60 slide types belongs to one of these 8 jobs'}},'additionalProperties':False},'annotations':ANN,'_meta':{'ui':{'resourceUri':URI},'openai/outputTemplate':URI}}, {'name':'get_bamboo_layout','title':'Get Bamboo layout','description':'Read the exact design recipe for a selected scenario. Use the result as design guidance, not author approval or research evidence.','inputSchema':{'type':'object','properties':{'id':{'type':'string','enum':sorted(SCENARIOS)},'style':{'type':'string','enum':sorted(SLIDES['themes'])}},'required':['id'],'additionalProperties':False},'annotations':ANN}]
 ALIASES={'rct':('randomized','randomised','ngẫu nhiên'),'rcts':('randomized','randomised','ngẫu nhiên')}
 def matches(query,text):
  # Every query word must start a word in the text ("ALI" finds ALI, not "validation"); "RCT" also finds randomised trials.
  text=text.casefold()
  return all(re.search(r'(?<!\w)'+re.escape(t),text) or any(a in text for a in ALIASES.get(t,())) for t in query.casefold().split())
-def search(query='',kind='all'):
- if not isinstance(query,str) or len(query)>120 or kind not in ('all','slide','poster'):raise ValueError('Invalid search')
- q=query.casefold().strip();items=[]
+def search(query='',kind='all',talk=None,job=None):
+ if not isinstance(query,str) or len(query)>120 or kind not in ('all','slide','poster') or talk not in (None,'',*TALKS) or job not in (None,'',*JOBS):raise ValueError('Invalid search')
+ q=query.casefold().strip();items=[];pats=SLIDES['patterns']
  for s in SCENARIOS.values():
-  if kind!='all' and s['id'][0]!=('S' if kind=='slide' else 'P'):continue
+  slide=s['id'][0]=='S'
+  if kind!='all' and slide!=(kind=='slide'):continue
+  if (talk or job) and not slide:continue
+  if talk and talk not in s['talk']:continue
+  if job and not any(pats[p]['job']==job for p in s['sequence']):continue
   if q and not matches(q,' '.join(str(s.get(k,'')) for k in ('id','vi','en','group','guidance'))):continue
-  items.append({k:s[k] for k in ('id','vi','en','group','theme')})
- return {'query':query,'kind':kind,'matches':len(items),'scenarios':items[:30],'total':len(SCENARIOS),'style_ids':list(SLIDES['themes'])}
+  items.append(dict({k:s[k] for k in ('id','vi','en','group','theme')},**({'kind':s['kind'],'talk':s['talk']} if slide else {})))
+ sugg=[] if kind=='poster' else [{'id':x['id'],'en':x['en'],'vi':x['vi'],'why':reason_text(x['reasons'],SLIDES,'en')} for x in suggest(SLIDES,talk or None,job or None,query)]
+ return {'query':query,'kind':kind,'talk':talk or '','job':job or '','suggestions':sugg,'matches':len(items),'scenarios':items[:30],'total':len(SCENARIOS),'style_ids':list(SLIDES['themes']),
+  'talks':[{k:t[k] for k in ('id','en')} for t in SLIDES['talks']],'jobs':[{k:j[k] for k in ('id','en')} for j in SLIDES['jobs']]}
 def layout(id,style=None):
  if not isinstance(id,str) or id not in SCENARIOS:raise ValueError('Unknown scenario ID')
  s=SCENARIOS[id]; style=style or s['theme'];
@@ -46,7 +55,7 @@ def rpc(msg):
  try:
   if not isinstance(p,dict):raise ValueError('Invalid params')
   if method=='initialize':
-   v=p.get('protocolVersion');result={'protocolVersion':v if v in PROTOCOLS else PROTOCOLS[0],'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'medskill-panda-bamboo','version':'2.0.0'}}
+   v=p.get('protocolVersion');result={'protocolVersion':v if v in PROTOCOLS else PROTOCOLS[0],'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'medskill-panda-bamboo','version':'3.0.0'}}
   elif method=='ping':result={}
   elif method=='tools/list':result={'tools':TOOLS}
   elif method=='resources/list':result={'resources':[{'uri':URI,'name':'Bamboo layout browser','mimeType':'text/html;profile=mcp-app'}]}
@@ -60,8 +69,8 @@ def rpc(msg):
    name=p.get('name');a=p.get('arguments') or {}
    if not isinstance(a,dict):raise ValueError('Invalid arguments')
    if name=='browse_bamboo':
-    if set(a)-{'query','kind'}:raise ValueError('Unexpected argument')
-    d=search(**a);text=f"{d['matches']} matching layouts; {d['total']} total. First {len(d['scenarios'])}: "+'; '.join(x['id']+' '+x['en'] for x in d['scenarios'])+'. Use the widget to browse all matches. No data or research files were created.'
+    if set(a)-{'query','kind','talk','job'}:raise ValueError('Unexpected argument')
+    d=search(**a);text=(('Suggested: '+'; '.join(x['id']+' '+x['en']+' ('+x['why']+')' for x in d['suggestions'])+'. ') if d['suggestions'] else '')+f"{d['matches']} matching layouts; {d['total']} total. First {len(d['scenarios'])}: "+'; '.join(x['id']+' '+x['en'] for x in d['scenarios'])+'. Use the widget to browse all matches. No data or research files were created.'
    elif name=='get_bamboo_layout':
     if set(a)-{'id','style'} or 'id' not in a:raise ValueError('Invalid arguments')
     d=layout(**a);text=json.dumps(d,ensure_ascii=False)

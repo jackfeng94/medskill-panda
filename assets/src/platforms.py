@@ -6,8 +6,13 @@ which hands the job to one of three lanes. Short labels in large type: the READM
 figure at about half size. Flat, like swimlane.py: thin rules, no rounded boxes, shadows or
 gradients. Used by make_art.py.
 """
+from pathlib import Path
+
 from swimlane import (AMBER, BLUE, GREEN, INK, MONO, MUTE, PAPER, PLUM, RED, RULE, SERIF, TEAL,
                       arrow, text)
+
+# skills in the ChatGPT/Codex package, counted so the figure never goes stale
+N_OPENAI = sum(1 for p in (Path(__file__).resolve().parents[2] / "openai" / "plugin" / "skills").glob("*/SKILL.md"))
 
 ICON = {  # 32 x 32 line icons
  "terminal": '<rect x="3" y="6" width="26" height="20"/><path d="M8 13l4 3-4 3M15 20h8"/>',
@@ -29,10 +34,10 @@ S = {
   entries=[
    ("terminal", "Claude Code", "terminal, desktop app, web", "claude --agent medskill-panda:panda", "Hooks block the build", True),
    ("browser", "Studio", "a page on your own computer", "python3 -B studio/server.py", "Hooks, via Claude Code", True),
-   ("chat", "ChatGPT · Codex", "39 skills, no hooks", "openai/plugin", "Approval by instruction", False),
+   ("chat", "ChatGPT · Codex", f"{N_OPENAI} skills, no hooks", "openai/plugin", "Approval by instruction", False),
    ("grid", "Bamboo app", "layout picker in the chat", "openai/mcp/server.py", "Read-only", False)],
   hub="Panda", hub_sub="picks the skills; you approve the brief, the plan and the final text",
-  lanes=[("deck", RED, "Slides", "medical-deck", ["Bamboo layout S001–S188", "HTML · PPTX · Beamer"]),
+  lanes=[("deck", RED, "Slides", "medical-deck", ["Bamboo layout S001–S192", "HTML · PPTX · Beamer"]),
          ("poster", PLUM, "Posters", "presentation-bamboo", ["Bamboo layout P001–P024", "PPTX · LaTeX"]),
          ("paper", BLUE, "Papers", "scientific-writing", ["IMRaD, every claim sourced", "Word · LaTeX · Markdown"])],
   checks="Checked by", check_items="evidence-audit · slop-audit · lint_prose",
@@ -43,10 +48,10 @@ S = {
   entries=[
    ("terminal", "Claude Code", "terminal, ứng dụng, web", "claude --agent medskill-panda:panda", "Hook chặn dựng khi chưa duyệt", True),
    ("browser", "Studio", "trang web chạy trên máy bạn", "python3 -B studio/server.py", "Có hook, qua Claude Code", True),
-   ("chat", "ChatGPT · Codex", "39 skill, không có hook", "openai/plugin", "Duyệt theo hướng dẫn", False),
+   ("chat", "ChatGPT · Codex", f"{N_OPENAI} skill, không có hook", "openai/plugin", "Duyệt theo hướng dẫn", False),
    ("grid", "Ứng dụng Bamboo", "chọn bố cục ngay trong chat", "openai/mcp/server.py", "Chỉ đọc", False)],
   hub="Panda", hub_sub="chọn skill; bạn duyệt brief, kế hoạch và bản cuối",
-  lanes=[("deck", RED, "Slide", "medical-deck", ["Bố cục Bamboo S001–S188", "HTML · PPTX · Beamer"]),
+  lanes=[("deck", RED, "Slide", "medical-deck", ["Bố cục Bamboo S001–S192", "HTML · PPTX · Beamer"]),
          ("poster", PLUM, "Poster", "presentation-bamboo", ["Bố cục Bamboo P001–P024", "PPTX · LaTeX"]),
          ("paper", BLUE, "Bài báo", "scientific-writing", ["IMRaD, mỗi ý đều có nguồn", "Word · LaTeX · Markdown"])],
   checks="Kiểm tra bằng", check_items="evidence-audit · slop-audit · lint_prose",

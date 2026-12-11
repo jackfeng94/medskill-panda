@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.9.0
+
+Bamboo gọn lại: chọn theo việc slide cần nói, không phải lướt 188 thẻ trong 13 nhóm.
+
+- **Ba lớp thay cho 13 nhóm:** loại bài (journal club, báo cáo nghiên cứu và hội nghị, bài giảng và
+  hướng dẫn, ca lâm sàng, đề cương và PhD, họp lab); 60 kiểu slide chia theo 8 việc (mở đầu và thông
+  điệp, câu hỏi và thiết kế, quy trình và thời gian, kết quả lâm sàng, biểu đồ và so sánh, chẩn đoán
+  và mô hình, hình ảnh và thí nghiệm, omics và cơ chế); và bố cục, gồm 108 bộ khung nhiều slide cho cả
+  bài và 84 ví dụ một slide. Mỗi kiểu slide có tên tiếng Việt. Mọi mã S001–S188 và P001–P024 giữ
+  nguyên.
+- **Panda gợi ý ba bố cục kèm lý do:** chọn loại bài và (nếu muốn) điều slide cần nói, thêm từ khoá
+  nếu cần. Gợi ý chạy theo luật, offline, không gọi AI; Studio, `find-layout.py --suggest`, Bamboo
+  MCP app và file Bamboo offline dùng cùng một bộ luật (`bamboo_suggest.py`) nên luôn ra cùng kết quả.
+- **Trang Bamboo trong Studio:** các tab Gợi ý, Kiểu slide (theo 8 việc, mỗi kiểu kèm ví dụ và các bộ
+  khung có dùng nó), Bộ khung bài (lọc theo loại bài và việc), Poster, Style. Cửa sổ chọn bố cục cạnh
+  Agent lọc theo loại bài và việc. Trang tổng quan đếm kiểu slide và bộ khung thay vì 188 bố cục.
+- **Bốn bộ khung mới** cho những loại bài trước đây thiếu: Bài giảng 6 slide (S189), Cập nhật
+  guideline 5 slide (S190), Báo cáo ca lâm sàng 6 slide (S191), Báo cáo hội nghị 7 slide (S192).
+- **Bamboo MCP app:** `browse_bamboo` nhận thêm `talk` và `job`, trả về ba gợi ý kèm lý do; widget lọc
+  theo loại bài và việc, mặc định chỉ hiện bộ khung bài.
+- Ảnh Studio, Bamboo và sơ đồ nền tảng trong README được chụp lại; số skill của gói ChatGPT/Codex
+  trong sơ đồ giờ được đếm tự động (trước ghi 39, thực tế 50).
+
 ## 2.8.0
 
 Ba skill mới cho việc học thuật hằng năm, bài giảng lập từ mục tiêu học tập, và một ví dụ trọn vòng từ

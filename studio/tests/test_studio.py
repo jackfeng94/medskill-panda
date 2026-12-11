@@ -65,7 +65,7 @@ def main():
                 raise AssertionError('Timed out: '+str(d))
             try:call('/api/catalog',auth=False);raise AssertionError('Unauthorized request passed')
             except urllib.error.HTTPError as e:assert e.code==403
-            cat=call('/api/catalog');assert len(cat['skills'])==len(list((ROOT/'skills').glob('*/SKILL.md'))) and len(cat['bamboo']['scenarios'])==188 and len(cat['posters']['scenarios'])==24
+            cat=call('/api/catalog');assert len(cat['skills'])==len(list((ROOT/'skills').glob('*/SKILL.md'))) and len(cat['bamboo']['scenarios'])==192 and len(cat['posters']['scenarios'])==24
             proj=call('/api/projects',{'name':'[TEST] project'});pid=proj['id']
             call('/api/upload',{'pid':pid,'name':'sample.txt','data':base64.b64encode(b'example source').decode()})
             assert call('/api/project/'+pid)['files'][0]['source']
@@ -82,6 +82,6 @@ def main():
             rid=run('TEST deny');p=wait(rid,lambda d:d['pending'])['pending'][0];call('/api/decision',{'run':rid,'id':p['id'],'decision':'deny'});assert wait(rid,lambda d:d['status']!='running')['status']=='completed'
             rid=run('FAIL_TEST');assert wait(rid,lambda d:d['status']!='running')['status']=='error'
             rid=run('TEST cancel');wait(rid,lambda d:d['pending']);call('/api/stop',{'run':rid});assert wait(rid,lambda d:d['status']!='running')['status']=='stopped'
-            print('PASS: all skills, 188+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, session resume, errors, stop (mock CLI only).')
+            print('PASS: all skills, 192+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, session resume, errors, stop (mock CLI only).')
         finally:server.terminate();server.wait(timeout=10)
 if __name__=='__main__':main()

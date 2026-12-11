@@ -33,11 +33,62 @@ class BambooCatalogTest(unittest.TestCase):
         refs = ROOT / "skills" / "presentation-bamboo" / "references"
         slides = json.loads((refs / "bamboo.json").read_text(encoding="utf-8"))
         posters = json.loads((refs / "posters.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(slides["scenarios"]), 188)
+        self.assertEqual(len(slides["scenarios"]), 192)
         self.assertEqual(len(slides["patterns"]), 60)
         self.assertEqual(len(slides["themes"]), 7)
         self.assertEqual(len(posters["scenarios"]), 24)
         self.assertEqual(len(posters["patterns"]), 8)
+
+    def test_catalogue_is_organised_by_talk_job_and_kind(self):
+        slides = json.loads((ROOT / "skills" / "presentation-bamboo" / "references" / "bamboo.json").read_text(encoding="utf-8"))
+        pats, talks = slides["patterns"], {t["id"] for t in slides["talks"]}
+        in_jobs = [p for j in slides["jobs"] for p in j["patterns"]]
+        self.assertEqual(len(slides["jobs"]), 8)
+        self.assertEqual(sorted(in_jobs), sorted(pats))  # every slide type in exactly one job
+        for pid, p in pats.items():
+            self.assertTrue(p.get("vi"), pid)
+            self.assertIn(pid, next(j for j in slides["jobs"] if j["id"] == p["job"])["patterns"])
+        for s in slides["scenarios"]:
+            self.assertTrue(s["talk"] and set(s["talk"]) <= talks, s["id"])
+            self.assertEqual(s["kind"], "example" if s["slides"] == 1 else "recipe", s["id"])
+            self.assertEqual(s["slides"], len(s["sequence"]), s["id"])
+            if s["kind"] == "example":
+                self.assertEqual(s["job"], pats[s["sequence"][0]]["job"], s["id"])
+        for t in talks:  # every kind of talk has at least three whole-talk skeletons of its own
+            self.assertGreaterEqual(sum(1 for s in slides["scenarios"] if s["kind"] == "recipe" and t in s["talk"]), 3, t)
+
+    def test_suggestions_fit_the_talk_and_the_job_and_say_why(self):
+        sys.path.insert(0, str(ROOT / "skills" / "presentation-bamboo" / "scripts"))
+        from bamboo_suggest import load, reason_text, suggest
+        b = load()
+        case = suggest(b, "case")
+        self.assertEqual(case[0]["id"], "S191")
+        self.assertTrue(all(x["kind"] == "recipe" for x in case))
+        jc = suggest(b, "journal-club", "clinical")
+        self.assertEqual(len(jc), 3)
+        self.assertEqual(jc[0]["id"], "S012")  # a forest plot comes before rarer clinical slide types
+        for x in jc:
+            self.assertIn("journal-club", next(s for s in b["scenarios"] if s["id"] == x["id"])["talk"])
+            self.assertTrue(any(b["patterns"][p]["job"] == "clinical" for p in x["sequence"]))
+            self.assertIn("Journal club", reason_text(x["reasons"], b, "en"))
+        self.assertEqual(len({tuple(x["sequence"]) for x in jc}), 3)  # three different layouts
+        self.assertEqual(suggest(b, None, "charts", "funnel")[0]["id"], "S037")
+        self.assertEqual(suggest(b, "teaching", None, "zzzz"), [])
+        cli = subprocess.run([sys.executable, "-B", str(ROOT / "skills/presentation-bamboo/scripts/find-layout.py"), "--suggest", "--talk", "proposal", "--lang", "en"],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        out = json.loads(cli.stdout)
+        self.assertEqual([x["id"] for x in out][:1], ["S084"])
+        self.assertIn("6-slide skeleton", out[0]["why"])
+
+    def test_mcp_browse_takes_talk_and_job(self):
+        d = MCP.search("", "slide", "lab", "omics")
+        self.assertEqual(len(d["suggestions"]), 3)
+        self.assertTrue(all("Lab meeting" in x["why"] for x in d["suggestions"]))
+        self.assertTrue(all("lab" in x["talk"] for x in d["scenarios"]))
+        with self.assertRaises(ValueError):
+            MCP.search("", "slide", "unknown")
+        props = MCP.rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"][0]["inputSchema"]["properties"]
+        self.assertEqual(set(props), {"query", "kind", "talk", "job"})
 
     def test_search_matches_whole_words_and_trial_abbreviations(self):
         ali = [s["id"] for s in MCP.search("ALI")["scenarios"]]

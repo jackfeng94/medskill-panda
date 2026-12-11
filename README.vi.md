@@ -12,12 +12,12 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.8.0](https://img.shields.io/badge/version-2.8.0-4a5a6a)](CHANGELOG.md)
+[![version 2.9.0](https://img.shields.io/badge/version-2.9.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 186](https://img.shields.io/badge/unit%20tests-186-11607a)](tests/)
+[![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.vi.13863ce0.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan có hình tre, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang Bamboo" width="100%">
+<img src="assets/studio.vi.f745609c.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan có hình tre, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang Bamboo" width="100%">
 
 </div>
 
@@ -78,10 +78,13 @@ Lần đầu làm quen? [Hướng dẫn từng bước](docs/HUONG-DAN.md) chỉ
 
 Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên phải để chuyển sang tiếng Anh.
 
-**Bamboo** ở thanh bên là thư viện 188 bố cục slide và 24 bố cục poster, 7 style. Mở một bố cục
-để xem từng slide, đổi style và gửi cho Panda bằng một cú bấm.
+**Bamboo** ở thanh bên là thư viện bố cục, sắp xếp để bạn ít phải lướt tìm. Chọn loại bài (journal
+club, báo cáo nghiên cứu, bài giảng, ca lâm sàng, đề cương, họp lab) và điều slide cần nói, Panda gợi
+ý ba bố cục kèm lý do. Muốn tự xem thì có 60 kiểu slide chia theo 8 việc, 108 bộ khung cho cả bài,
+24 bố cục poster và 7 style. Mở một bố cục để xem từng slide, đổi style và gửi cho Panda bằng một cú
+bấm.
 
-<img src="assets/bamboo.vi.43ba3786.png" alt="Bố cục Bamboo: bố cục S085 journal club năm slide mở trong catalogue offline, kèm khung slide và prompt dùng ngay; bên dưới là cùng slide ở style Academic, Wet Lab và Dark, khung poster P001 và ứng dụng Bamboo trong khung chat" width="100%">
+<img src="assets/bamboo.vi.b360f40b.png" alt="Bố cục Bamboo: catalogue offline đã chọn Journal club và Kết quả lâm sàng, với ba bố cục được gợi ý kèm lý do; bên dưới là một slide ở style Academic, Wet Lab và Dark, khung poster P001 và ứng dụng Bamboo trong khung chat" width="100%">
 
 ## 3. Trang Cài đặt & kết nối
 

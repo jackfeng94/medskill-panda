@@ -47,9 +47,12 @@ The model box follows the engine. Claude Code: your default, the aliases `fable`
 with suggestions read from your own `~/.codex/config.toml` and the CLI's model cache; empty keeps
 your Codex default. The choice is passed as `--model` / `-m`, validated on the server.
 
-Under **Bamboo · design**, **Browse** opens a window with previews of all 188 slide and 24 poster
-layouts, filterable by text and group and recoloured in the chosen style. Clicking one fills the
-layout ID and style.
+The **Bamboo** page opens on **Suggestions**: pick the kind of talk and what the slide has to say,
+and it shows three layouts with the reason for each (the same rules as
+`skills/presentation-bamboo/scripts/bamboo_suggest.py`). The other tabs list the 60 slide types by
+job, the 108 talk skeletons, the posters and the styles. Under **Bamboo · design** in the Agent
+form, **Browse** opens a window with previews of every layout, filterable by text, talk type and job
+and recoloured in the chosen style. Clicking one fills the layout ID and style.
 
 ## Codex
 
