@@ -12,12 +12,12 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.9.0](https://img.shields.io/badge/version-2.9.0-4a5a6a)](CHANGELOG.md)
+[![version 2.10.0](https://img.shields.io/badge/version-2.10.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.vi.f745609c.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan có hình tre, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang Bamboo" width="100%">
+<img src="assets/studio.vi.31736784.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
 
 </div>
 
@@ -77,6 +77,10 @@ Lần đầu làm quen? [Hướng dẫn từng bước](docs/HUONG-DAN.md) chỉ
    trong **File dự án**, kèm báo cáo những gì đã và chưa kiểm chứng.
 
 Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên phải để chuyển sang tiếng Anh.
+
+**Quản lý dự án** ở thanh bên liệt kê mọi dự án, kèm lần dùng cuối, số tệp và dung lượng. Bạn có
+thể tìm, sắp xếp, đổi tên, mở thư mục hoặc xóa. Dự án đã xóa nằm trong thùng rác ngay trên trang đó
+và khôi phục được; **Xóa vĩnh viễn** mới xóa thư mục khỏi máy.
 
 **Bamboo** ở thanh bên là thư viện bố cục, sắp xếp để bạn ít phải lướt tìm. Chọn loại bài (journal
 club, báo cáo nghiên cứu, bài giảng, ca lâm sàng, đề cương, họp lab) và điều slide cần nói, Panda gợi

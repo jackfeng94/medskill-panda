@@ -82,6 +82,24 @@ def main():
             rid=run('TEST deny');p=wait(rid,lambda d:d['pending'])['pending'][0];call('/api/decision',{'run':rid,'id':p['id'],'decision':'deny'});assert wait(rid,lambda d:d['status']!='running')['status']=='completed'
             rid=run('FAIL_TEST');assert wait(rid,lambda d:d['status']!='running')['status']=='error'
             rid=run('TEST cancel');wait(rid,lambda d:d['pending']);call('/api/stop',{'run':rid});assert wait(rid,lambda d:d['status']!='running')['status']=='stopped'
-            print('PASS: all skills, 192+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, session resume, errors, stop (mock CLI only).')
+            def refused(path,body=None):
+                try:call(path,body);raise AssertionError('Accepted: '+path)
+                except urllib.error.HTTPError as e:assert e.code==400,(path,e.code)
+            # Project management: list with sizes, rename, trash, restore, purge.
+            row=next(x for x in call('/api/projects?full=1') if x['id']==pid);assert row['files']>=2 and row['size']>0 and row['messages']>0 and not row['active'],row
+            refused('/api/project/rename',{'pid':pid,'name':'  '});assert call('/api/project/rename',{'pid':pid,'name':'[TEST] renamed'})['name']=='[TEST] renamed'
+            assert call('/api/projects')[0]['name']=='[TEST] renamed'
+            rid=run('TEST busy');wait(rid,lambda d:d['pending']);assert next(x for x in call('/api/projects') if x['id']==pid)['active']
+            refused('/api/project/delete',{'pid':pid});call('/api/stop',{'run':rid});wait(rid,lambda d:d['status']!='running')
+            call('/api/project/delete',{'pid':pid});assert pid not in [x['id'] for x in call('/api/projects')];refused('/api/project/'+pid)
+            work=tmp/'workspace';assert not (work/'projects'/pid).exists() and (work/'_studio'/'trash'/pid/'files'/'sources'/'sample.txt').is_file()
+            t=call('/api/trash');assert t[0]['id']==pid and t[0]['files']>=2 and t[0]['deleted']
+            call('/api/trash/restore',{'pid':pid});assert call('/api/project/'+pid)['files'] and call('/api/trash')==[]
+            call('/api/project/delete',{'pid':pid});refused('/api/trash/purge',{});assert call('/api/trash/purge',{'pid':pid})['removed']==1
+            assert call('/api/trash')==[] and not (work/'_studio'/'trash'/pid).exists();refused('/api/trash/restore',{'pid':pid});refused('/api/project/delete',{'pid':'../x'})
+            for n in ('[TEST] a','[TEST] b'):call('/api/project/delete',{'pid':call('/api/projects',{'name':n})['id']})
+            assert call('/api/trash/purge',{'all':True})['removed']==2 and call('/api/trash')==[]
+            with urllib.request.urlopen(origin+'/fonts/fonts.css') as r:assert b'Source Serif 4' in r.read()
+            print('PASS: all skills, 192+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, session resume, errors, stop, rename/trash/restore/purge (mock CLI only).')
         finally:server.terminate();server.wait(timeout=10)
 if __name__=='__main__':main()

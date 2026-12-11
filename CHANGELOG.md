@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.10.0
+
+Studio quản lý được dự án, và giao diện bớt giống một ứng dụng AI.
+
+- **Trang Quản lý dự án:** liệt kê mọi dự án kèm lần dùng cuối, ngày tạo, số tệp và dung lượng; tìm
+  theo tên, sắp xếp; đổi tên, mở thư mục trên máy, xóa. Thanh bên giữ tám dự án dùng gần đây và có
+  lối vào trang này.
+- **Thùng rác:** xóa một dự án là chuyển cả hồ sơ lẫn thư mục vào `_studio/trash/`, khôi phục được.
+  **Xóa vĩnh viễn** và **Dọn thùng rác** mới xóa khỏi máy, luôn hỏi lại trong một hộp xác nhận. Dự án
+  đang có lượt chạy không xóa được.
+- **Giao diện phẳng hơn:** tiêu đề dùng Source Serif 4 (chép vào `studio/web/fonts/`), bỏ khối màu
+  tối và hình tre ở trang tổng quan, bỏ bóng đổ, góc bo lớn và ô biểu tượng; thanh bên chỉ còn chữ,
+  mục đang chọn đánh dấu bằng một vạch; số liệu và workflow xếp theo đường kẻ mảnh như trang báo.
+- **Ảnh README:** ảnh Studio chụp lại bằng `assets/src/studio_screens.py` (AI giả lập, không gọi mô
+  hình), thay ô Bamboo bằng trang Quản lý dự án.
+
 ## 2.9.0
 
 Bamboo gọn lại: chọn theo việc slide cần nói, không phải lướt 188 thẻ trong 13 nhóm.

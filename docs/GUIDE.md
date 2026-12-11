@@ -650,6 +650,8 @@ missing. Run it again to update.
    shows the exact request: click **Allow once** or **Deny**. Allowing a tool does not approve the
    content; you still approve the brief and the plan in the chat.
 5. The files appear under **Project files** and in `~/Medskill Panda Projects/`.
+6. **Projects** in the sidebar renames, opens the folder of or deletes a project. A deleted project
+   goes to the trash and can be restored; only **Delete for good** removes its folder.
 
 **No paid tokens:** Studio can also use a model on your own computer through Ollama, LM Studio or
 llama.cpp. Install one, download a model (for example `ollama pull qwen3-coder`), start its
@@ -657,7 +659,7 @@ server, then choose **Local model (Ollama, LM Studio…)** under **AI engine** a
 list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.02a74f1a.png)
+![Medskill Panda Studio](../assets/studio.5f886aa5.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
