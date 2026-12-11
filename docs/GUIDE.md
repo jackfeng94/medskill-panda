@@ -319,6 +319,37 @@ it tests; a check refuses a question whose answer is not in the lecture and flag
 faults ("all of the above", a giveaway answer, answers bunched on one letter). You get a Word test
 with an answer key, a Moodle (GIFT) or Aiken file for your learning system, and a one-page handout.
 
+### 7.14. Appraise a paper for journal club
+
+```text
+/medskill-panda:journal-club paper.pdf
+```
+
+In Studio, choose **Journal club from a paper**. Panda decides the design from what the authors
+did (a randomised trial, a cohort, a diagnostic accuracy study, a systematic review…) and uses the
+checklist for that design. Every "yes" quotes the paper and gives the page or section; the check
+refuses a quote that is not in the PDF, and a number on a slide that is not in its quote. What the
+paper does not say is "unclear", with a comment. You get the appraisal worksheet (HTML and
+Markdown) and a PowerPoint in the classic order: why this paper, background, question, design,
+results, summary, the authors' discussion, strengths and limitations, bottom line, your critique,
+references. For a full talk with plan approval and figures from the PDF, use 7.8 instead.
+
+<img src="../assets/practice-tools.a127e8da.png" alt="Six everyday tools on their fictional examples: a journal-club appraisal worksheet with quotes from the paper, a response-to-reviewers table, a thesis formatting report, a blueprint of learning objectives against questions, a screenshot with identifiers covered, and a case-talk timeline" width="100%">
+
+### 7.15. A lecture planned from learning objectives
+
+```text
+/medskill-panda:lecture-plan objectives.docx
+```
+
+In Studio, choose **Lecture from learning objectives**. Each objective must start with a verb that
+can be tested (list, describe, diagnose, manage, distinguish, evaluate, plan); "understand" and
+"know" are refused. Panda gives each objective a part of the lecture in proportion to its weight,
+with slide types that fit its level (a short case and a question for "diagnose", a comparison for
+"distinguish"), and hands the plan to the usual slide workflow. With quiz questions (7.13), the
+blueprint shows which questions and slides cover each objective, and flags an objective with no
+question or tested only below its level.
+
 ## 8. Check an existing deck
 
 Copy the `.pptx` or `.html` file into your working folder and type:
@@ -451,6 +482,43 @@ does not check against rules from memory. It measures the Word file (margins, fo
 spacing, indent, alignment, heading depth, table and figure captions and whether the text cites
 them, page numbers, length, reference order) and writes `thesis-check/report.html`: what to
 change, in the order you would change it in Word, and what to check by eye.
+
+### 9.9. A conference abstract
+
+```text
+/medskill-panda:abstract abstract.docx call.pdf
+```
+
+In Studio, choose **Conference abstract**. Give the call for abstracts: the limits are taken from
+it with a quote, never from memory, and counted the way the call counts (body only or with the
+title, words or characters). The check covers the title, the required headings and their order,
+references (usually none allowed), abbreviations defined at first use, keywords, and placeholders
+left in. With `values.json` from 9.7, every number in the abstract must be one the analysis
+produced; with a Vietnamese and an English version, both must carry the same numbers.
+
+### 9.10. Answer the reviewers
+
+```text
+/medskill-panda:reviewer-response decision.pdf revised.docx
+```
+
+In Studio, choose **Response to reviewers**. Panda cuts the letter into numbered comments in the
+reviewers' own words (E1, R1.1, R1.2…), and for each you decide with Panda: changed, explained or
+not changed. A "changed" answer quotes the new text from the revised manuscript and says where it
+is; the check refuses a quote that is not in the revised file or that was already in the
+submitted one, a declined point without a reason, and a comment left without an answer. The
+letter comes out as a Word table: comment, response, change and where to find it. It works the
+same for a thesis committee's comments.
+
+### 9.11. From protocol to talk: the whole chain
+
+`examples/demo-study/` runs one simulated study through 9.6, 9.7, 9.9 and the slide builder:
+sample size and case report form, the data check, Table 1 and the main comparison, the abstract
+checked against a call and the numbers, and a conference talk in Vietnamese and English. Every
+number on the slides and in the abstract comes from `analysis/values.json`. Run it with
+`sh examples/demo-study/check.sh`.
+
+<img src="../assets/example-study.8e1da581.png" alt="DEMO-STUDY from protocol to talk: the case report form, Table 1 by group, the abstract check against the call and the analysis (0 errors, the same numbers in both languages), and five slides of the conference talk built from values.json" width="100%">
 
 ## 10. Carry on the next day
 

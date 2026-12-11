@@ -1,0 +1,75 @@
+{
+  "language": "vi",
+  "design": "rct",
+  "tool": "RoB 2 / CASP RCT domains",
+  "paper": {
+    "title": "Budesonide nasal irrigation after endoscopic sinus surgery: a randomised, double-blind trial",
+    "authors": "Demo Author A, Demo Author B",
+    "journal": "J Example Otolaryngol",
+    "year": "2026",
+    "doi": ""
+  },
+  "presenter": "BS. Nội trú Tai Mũi Họng",
+  "event": "Journal club khoa Tai Mũi Họng (ví dụ hư cấu)",
+  "date": "Tháng 12/2026",
+  "why": [
+    "Rửa mũi sau phẫu thuật nội soi xoang là việc khoa làm hằng ngày",
+    "Câu hỏi thực tế: có nên thêm budesonide vào nước rửa không?"
+  ],
+  "background": [
+    "Polyp tái phát sau phẫu thuật vẫn thường gặp",
+    "Chưa rõ thêm corticoid vào nước rửa có giảm tái phát không",
+    "Mục tiêu: so sánh rửa budesonide với rửa nước muối trong 12 tháng"
+  ],
+  "question": {
+    "framework": "PICO",
+    "title": "Thêm budesonide vào nước rửa có giảm polyp tái phát sau 12 tháng?",
+    "rows": [
+      {"label": "P", "text": "Người lớn 18–75 tuổi, viêm mũi xoang mạn có polyp, đã phẫu thuật nội soi"},
+      {"label": "I", "text": "Rửa mũi budesonide 2 lần/ngày trong 12 tháng"},
+      {"label": "C", "text": "Rửa mũi nước muối"},
+      {"label": "O", "text": "Polyp tái phát trên nội soi sau 12 tháng"}
+    ]
+  },
+  "design_summary": {
+    "title": "120 người bệnh được phân ngẫu nhiên 1:1, làm mù đôi",
+    "population": "Viêm mũi xoang mạn có polyp sau phẫu thuật nội soi",
+    "allocation": "R 1:1",
+    "arms": ["Rửa budesonide", "Rửa nước muối"],
+    "n": ["n = 60", "n = 60"],
+    "endpoint": "Polyp tái phát trên nội soi sau 12 tháng"
+  },
+  "results_title": "Budesonide giảm tái phát polyp còn khoảng một nửa",
+  "results": [
+    {"label": "Tái phát, nhóm budesonide", "value": "9/60 (15,0%)", "headline": "15,0%",
+     "quote": "Polyp recurrence at 12 months occurred in 9 of 60 patients (15.0%) with budesonide", "where": "Results, đoạn 3"},
+    {"label": "Tái phát, nhóm nước muối", "value": "19/60 (31,7%)", "headline": "31,7%",
+     "quote": "19 of 60 (31.7%) with saline", "where": "Results, đoạn 3"},
+    {"label": "Nguy cơ tương đối (KTC 95%)", "value": "0,47 (0,23–0,96)", "headline": "RR 0,47",
+     "quote": "risk ratio 0.47; 95% CI 0.23 to 0.96", "where": "Results, đoạn 3"},
+    {"label": "Chênh lệch SNOT-22 sau 12 tháng (KTC 95%)", "value": "−6,5 (−11,8 đến −1,2)",
+     "quote": "difference −6.5; 95% CI −11.8 to −1.2", "where": "Results, đoạn 4"}
+  ],
+  "items": [
+    {"id": "R1", "answer": "yes", "quote": "Adults were randomly assigned 1:1 to budesonide or saline irrigation twice daily for 12 months", "where": "Abstract"},
+    {"id": "R2", "answer": "yes", "quote": "A computer-generated sequence in blocks of four was prepared by a statistician not involved in recruitment", "where": "Methods, Randomisation"},
+    {"id": "R3", "answer": "yes", "quote": "Allocation was concealed in sequentially numbered, opaque, sealed envelopes opened after surgery", "where": "Methods, Randomisation"},
+    {"id": "R4", "answer": "yes", "quote": "Baseline characteristics were similar between groups", "where": "Results, đoạn 1"},
+    {"id": "R5", "answer": "yes", "quote": "Budesonide and saline sachets were identical in appearance", "where": "Methods, Blinding"},
+    {"id": "R6", "answer": "yes", "quote": "the endoscopists who graded recurrence were unaware of the allocation", "where": "Methods, Blinding"},
+    {"id": "R7", "answer": "yes", "quote": "Four patients in each group were lost to follow-up", "where": "Results, đoạn 2", "comment": "8/120 (6,7%), cân bằng hai nhóm"},
+    {"id": "R8", "answer": "yes", "quote": "All randomised patients were analysed in the group to which they were assigned", "where": "Methods, Statistical analysis", "comment": "Mất theo dõi được tính là tái phát: cách xử lý thận trọng"},
+    {"id": "R9", "answer": "yes", "quote": "was prespecified in the registration", "where": "Methods, Trial design"},
+    {"id": "R10", "answer": "yes", "quote": "54 patients per group gave 80% power at a two-sided alpha of 0.05", "where": "Methods, Sample size", "comment": "Giả định giảm từ 35% xuống 13% là khá lạc quan; KTC rộng (0,23–0,96)"},
+    {"id": "R11", "answer": "unclear", "quote": "Costs were not assessed", "where": "Discussion", "comment": "Có báo cáo tác dụng phụ nhưng không đánh giá chi phí"},
+    {"id": "R12", "answer": "unclear", "quote": "patients with severe asthma were few, which limits generalisability", "where": "Discussion", "comment": "Một trung tâm tuyến cuối; người bệnh hen nặng của khoa ta nhiều hơn"}
+  ],
+  "certainty": {"rating": "moderate", "reasons": ["Thiếu chính xác: một trung tâm, 120 người bệnh, KTC rộng chạm gần 1"]},
+  "strengths": ["Phân bổ ngẫu nhiên, che giấu đúng cách", "Mù đôi, cả người đánh giá nội soi", "Kết cục đăng ký trước, phân tích ITT"],
+  "limitations": ["Một trung tâm, KTC rộng", "Ít người bệnh hen nặng", "Chưa tính chi phí"],
+  "discussion": ["Tác giả: budesonide giảm tái phát khoảng một nửa", "Tác giả tự nêu: một trung tâm, ít hen nặng, chưa tính chi phí"],
+  "bottom_line": "Thêm budesonide vào nước rửa có lẽ giảm tái phát polyp, nhưng cần thêm nghiên cứu nhiều trung tâm trước khi đổi phác đồ.",
+  "critique": ["Giả định cỡ mẫu lạc quan: hiệu quả thật có thể nhỏ hơn", "Nên theo dõi dài hơn 12 tháng", "Cần đo cortisol định kỳ nếu dùng lâu dài"],
+  "applicability": "Áp dụng được cho người bệnh không hen nặng; với hen nặng cần thận trọng.",
+  "references": ["Fokkens WJ, Lund VJ, Hopkins C, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology. 2020;58(Suppl S29):1-464."]
+}

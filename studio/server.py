@@ -71,9 +71,9 @@ def find_cli():
 
 def catalog():
     groups={
-        'Presentation & Bamboo':'medical-deck deck-makeover case-presentation teaching-materials presentation-bamboo deck-grilling deck-planning template-matching medical-figures pptx-deck-building html-deck-building audit-deck grill-deck evidence-audit slop-audit beamer-deck-building pptx-posters latex-posters',
+        'Presentation & Bamboo':'medical-deck journal-club deck-makeover case-presentation teaching-materials presentation-bamboo deck-grilling deck-planning template-matching medical-figures pptx-deck-building html-deck-building audit-deck grill-deck evidence-audit slop-audit beamer-deck-building pptx-posters latex-posters',
         'Research & evidence':'literature-review evidence-research research-lookup scientific-critical-thinking hypothesis-generation parallel-web',
-        'Writing & publication':'scientific-writing submission-readiness thesis-format citation-management peer-review research-grants venue-templates',
+        'Writing & publication':'scientific-writing conference-abstract submission-readiness reviewer-response thesis-format citation-management peer-review research-grants venue-templates',
         'Clinical research':'research-protocol data-analysis image-deidentify clinical-reports clinical-decision-support treatment-plans',
         'Figures & documents':'medical-figures scientific-schematics infographics generate-image docx pdf pptx xlsx markitdown'}
     mapping={k:g for g,ids in groups.items() for k in ids.split()}

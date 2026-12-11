@@ -1,0 +1,4 @@
+interface:
+  display_name: Reviewer Response
+  short_description: Use when a manuscript comes back from a journal with a decision
+    letter (major or minor rev

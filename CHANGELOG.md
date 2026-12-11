@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.8.0
+
+Ba skill mới cho việc học thuật hằng năm, bài giảng lập từ mục tiêu học tập, và một ví dụ trọn vòng từ
+đề cương đến bài báo cáo.
+
+- **Journal club từ bài báo (`journal-club`, `/medskill-panda:journal-club`):** chọn bảng kiểm theo
+  thiết kế nghiên cứu (thử nghiệm ngẫu nhiên, thuần tập, bệnh chứng, cắt ngang, chẩn đoán, tổng quan hệ
+  thống, định tính), viết bằng lời của chúng tôi. Mỗi câu "có" phải trích nguyên văn từ bài; `appraise.py
+  check` loại câu trích không có trong PDF, con số kết quả không có trong câu trích, mức chắc chắn hạ
+  bậc mà không nêu lý do. Xuất phiếu thẩm định (HTML, Markdown) và bộ slide PowerPoint theo thứ tự
+  journal club quen thuộc, đạt `check_spec.py --recipe jc-classic`.
+- **Abstract hội nghị (`conference-abstract`, `/medskill-panda:abstract`):** đếm chữ và ký tự đúng cách
+  hội nghị đếm; kiểm tra giới hạn (mỗi giới hạn kèm câu trích từ thông báo), đề mục và thứ tự, tài liệu
+  tham khảo, chữ viết tắt trong tiêu đề hoặc chưa giải thích, chỗ trống còn sót, con số không có trong
+  `values.json`; so số liệu giữa bản tiếng Việt và tiếng Anh.
+- **Trả lời phản biện (`reviewer-response`, `/medskill-panda:reviewer-response`):** tách thư quyết định
+  thành từng ý (E1, R1.1…), kiểm tra mỗi ý đã được trả lời, câu "đã sửa" trích đúng đoạn trong bản sửa
+  (và không có sẵn trong bản nộp lần đầu), ý giữ nguyên có lý do; xuất thư trả lời Word dạng bảng.
+- **Bài giảng theo mục tiêu học tập (`teaching-materials`, `/medskill-panda:lecture-plan`):**
+  `objectives.py` từ chối mục tiêu dùng động từ không đo được ("hiểu", "biết"), chia thời lượng theo
+  trọng số, gợi ý loại slide theo mức của mục tiêu, và lập bảng đối chiếu mục tiêu × câu hỏi × slide.
+- **Ví dụ DEMO-STUDY (`examples/demo-study/`):** một nghiên cứu mô phỏng đi từ cỡ mẫu, phiếu thu thập,
+  Bảng 1, so sánh chính, đến abstract hai thứ tiếng và bài báo cáo hội nghị; mọi con số lấy từ
+  `values.json`. CI chạy `sh examples/demo-study/check.sh`.
+- **Hình minh họa mới** trong README và hướng dẫn: chuỗi DEMO-STUDY và sáu công cụ việc thường ngày,
+  vẽ từ kết quả thật của các ví dụ hư cấu (`assets/src/practice.py`).
+- **Sửa lỗi:** `values.json` của `data-analysis` làm tròn giống bảng (21,3 thay vì 21,2); cột "đo được"
+  trong báo cáo `thesis-format` tiếng Anh không còn lẫn tiếng Việt, và khoảng có hai đầu bằng nhau ghi
+  "1.5" thay vì "1.5–1.5".
+
 ## 2.7.0
 
 Bảy skill mới cho việc thường ngày của bác sĩ, mỗi skill có lệnh riêng và thẻ công việc trong Studio.

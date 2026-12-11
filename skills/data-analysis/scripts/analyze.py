@@ -446,7 +446,10 @@ def effect_markdown(r: dict, lang: str = "vi") -> str:
 # ---------------------------------------------------------------- values.json
 
 def _r(x, d=4):
-    return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, d)
+    """Rounded half up like the tables (fmt), so values.json and table1 show the same digits."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return None
+    return float(fmt(x, d, "en"))
 
 
 def flatten_table1(t: dict) -> dict:

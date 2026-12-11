@@ -313,10 +313,10 @@ MSG = {
     "margin": ("section {} {} {} cm (want {})", "phần {}: lề {} {} cm (cần {})"),
     "font": ("Body text in {} (now {}); e.g. '{}'", "Đổi phông chữ phần thân bài sang {} (đang là {}); ví dụ đoạn '{}'"),
     "no_text": ("no text found", "không tìm thấy đoạn văn"),
-    "fsize": ("Body text size {}–{} pt (now mostly {:g} pt)", "Cỡ chữ thân bài {}–{} pt (đang chủ yếu {:g} pt)"),
-    "ls_kind": ("Line spacing as a multiple ({}–{}) instead of {} {} pt", "Giãn dòng kiểu Multiple ({}–{}) thay cho {} {} pt"),
-    "ls": ("Paragraph → Line spacing → Multiple {}–{} (now {})", "Paragraph → Line spacing → Multiple {}–{} (đang là {})"),
-    "indent": ("First-line indent {}–{} cm (now {} cm)", "Thụt đầu dòng {}–{} cm (đang là {} cm)"),
+    "fsize": ("Body text size {} pt (now mostly {:g} pt)", "Cỡ chữ thân bài {} pt (đang chủ yếu {:g} pt)"),
+    "ls_kind": ("Line spacing as a multiple ({}) instead of {} {} pt", "Giãn dòng kiểu Multiple ({}) thay cho {} {} pt"),
+    "ls": ("Paragraph → Line spacing → Multiple {} (now {})", "Paragraph → Line spacing → Multiple {} (đang là {})"),
+    "indent": ("First-line indent {} cm (now {} cm)", "Thụt đầu dòng {} cm (đang là {} cm)"),
     "align": ("Align body text: {} (now {})", "Căn lề thân bài: {} (đang là {})"),
     "pagenum": ("Insert → Page Number", "Insert → Page Number (chèn số trang)"),
     "cap_pos": ("{} is {} the {}", "{} nằm {} {}"),
@@ -331,11 +331,23 @@ MSG = {
     "pages_min": ("At least {} pages", "Tối thiểu {} trang"),
     "refs_min": ("At least {} references", "Tối thiểu {} tài liệu tham khảo"),
     "refs_order": ("Vietnamese references first, then the others", "Xếp tài liệu tiếng Việt trước, tài liệu nước ngoài sau"),
+    "m_pagenum": ("page number field: {}", "trường số trang: {}"),
+    "m_caps_pos": ("{} {} caption(s); {} {}", "{} tên {}; {} nằm {}"),
+    "m_no_caps": ("no {} captions found", "không tìm thấy tên {}"),
+    "m_cited": ("{} captions, {} not cited", "{} tên bảng/hình, {} chưa được nhắc trong bài"),
+    "m_caps": ("{} captions", "{} tên bảng/hình"),
+    "m_depth": ("deepest numbering: {} levels", "đánh số sâu nhất: {} cấp"),
+    "m_pages_unsaved": ("page count not saved in the file", "file chưa lưu số trang"),
+    "m_pages": ("{} pages (as Word last saved; includes all parts)", "{} trang (theo lần lưu cuối của Word, tính cả các phần)"),
+    "m_refs": ("{} references", "{} tài liệu"),
+    "m_refs_order": ("{} references: {} Vietnamese, {} other; order {}", "{} tài liệu: {} tiếng Việt, {} nước ngoài; thứ tự: {}"),
 }
 WORD = {"above": ("above", "phía trên"), "below": ("below", "phía dưới"), "table": ("table", "bảng"),
         "figure": ("figure", "hình"), "justify": ("justify", "căn đều"), "left": ("left", "căn trái"),
         "center": ("center", "căn giữa"), "right": ("right", "căn phải"), "top": ("top", "trên"),
-        "bottom": ("bottom", "dưới")}
+        "bottom": ("bottom", "dưới"), "lines": ("lines", "dòng"), "yes": ("yes", "có"), "no": ("no", "không"),
+        "vi-first": ("Vietnamese first", "tiếng Việt trước"), "mixed": ("mixed", "xen kẽ"),
+        "foreign-only": ("foreign only", "chỉ tài liệu nước ngoài"), "none": ("none", "không có")}
 LANG = "en"
 
 
@@ -349,6 +361,12 @@ def word(w):
 
 def _within(v, lo, hi, tol=0.05):
     return v is not None and (lo is None or v >= lo - tol) and (hi is None or v <= hi + tol)
+
+
+def _span(lo, hi):
+    if lo is None or hi is None or lo == hi:
+        return "{:g}".format(lo if lo is not None else hi)
+    return "{:g}–{:g}".format(lo, hi)
 
 
 def _rng(r):
@@ -376,7 +394,8 @@ def evaluate(rule: dict, m: dict) -> tuple[str, str, str]:
                         probs.append(msg("margin", s["section"], word(side) if side in ("top", "bottom") else
                                          {"left": "trái", "right": "phải"}[side] if LANG == "vi" else side,
                                          s["margins_cm"][side], "{}–{}".format(lo, hi) if lo != hi else lo))
-        got = "; ".join("{}: {}".format(s["section"], ", ".join("{} {}".format(a, b) for a, b in s["margins_cm"].items()))
+        side_word = lambda a: word(a) if a in ("top", "bottom") else ({"left": "trái", "right": "phải"}[a] if LANG == "vi" else a)  # noqa: E731
+        got = "; ".join("{}: {}".format(s["section"], ", ".join("{} {}".format(side_word(a), b) for a, b in s["margins_cm"].items()))
                         for s in m["sections"])
         return ("not_met" if probs else "met", got, "; ".join(probs))
     if k == "font":
@@ -393,32 +412,32 @@ def evaluate(rule: dict, m: dict) -> tuple[str, str, str]:
         v = main("size_pt")
         got = ", ".join("{:g} pt {:.0%}".format(x["value"], x["share"]) for x in body["size_pt"])
         ok = _within(v, lo, hi) and share("size_pt") >= 0.85
-        return ("met" if ok else "not_met", got, "" if ok else msg("fsize", lo, hi, v or 0))
+        return ("met" if ok else "not_met", got, "" if ok else msg("fsize", _span(lo, hi), v or 0))
     if k == "line_spacing":
         lo, hi = _rng(rule)
         v = main("line_spacing")
-        got = ", ".join("{} {} {:.0%}".format(x["value"][1], "lines" if x["value"][0] == "multiple" else "pt " + x["value"][0],
+        got = ", ".join("{} {} {:.0%}".format(x["value"][1], word("lines") if x["value"][0] == "multiple" else "pt " + x["value"][0],
                                               x["share"]) for x in body["line_spacing"])
         if not v:
             return ("check", got, "")
         if v[0] != "multiple":
-            return ("not_met", got, msg("ls_kind", lo, hi, v[0], v[1]))
+            return ("not_met", got, msg("ls_kind", _span(lo, hi), v[0], v[1]))
         ok = _within(v[1], lo, hi, 0.01)
-        return ("met" if ok else "not_met", got, "" if ok else msg("ls", lo, hi, v[1]))
+        return ("met" if ok else "not_met", got, "" if ok else msg("ls", _span(lo, hi), v[1]))
     if k == "first_line_indent_cm":
         lo, hi = _rng(rule)
         v = main("first_line_indent_cm")
         got = ", ".join("{} cm {:.0%}".format(x["value"], x["share"]) for x in body["first_line_indent_cm"])
         ok = _within(v, lo, hi, 0.03)
-        return ("met" if ok else "not_met", got, "" if ok else msg("indent", lo, hi, v))
+        return ("met" if ok else "not_met", got, "" if ok else msg("indent", _span(lo, hi), v))
     if k == "alignment":
         v = main("alignment")
-        got = ", ".join("{} {:.0%}".format(x["value"], x["share"]) for x in body["alignment"])
+        got = ", ".join("{} {:.0%}".format(word(x["value"]), x["share"]) for x in body["alignment"])
         ok = v == rule["value"]
         return ("met" if ok else "not_met", got, "" if ok else msg("align", word(rule["value"]), word(v)))
     if k == "page_numbers":
         ok = m["page_numbers"]
-        return ("met" if ok else "not_met", "page number field: {}".format("yes" if ok else "no"),
+        return ("met" if ok else "not_met", msg("m_pagenum", word("yes" if ok else "no")),
                 "" if ok else msg("pagenum"))
     if k in ("caption_numbering", "captions_cited", "table_caption_position", "figure_caption_position"):
         caps = m["captions"]
@@ -427,15 +446,15 @@ def evaluate(rule: dict, m: dict) -> tuple[str, str, str]:
             caps = [c for c in caps if c["kind"] == kind]
             bad = [c for c in caps if c["position"] not in (rule["value"], "unknown")]
             unk = [c for c in caps if c["position"] == "unknown"]
-            got = "{} {} caption(s); {} {}".format(len(caps), kind, len(caps) - len(bad) - len(unk), rule["value"])
+            got = msg("m_caps_pos", len(caps), word(kind), len(caps) - len(bad) - len(unk), word(rule["value"]))
             if not caps:
-                return ("check", "no {} captions found".format(kind), "")
+                return ("check", msg("m_no_caps", word(kind)), "")
             return ("not_met" if bad else "check" if unk else "met", got,
                     "; ".join(msg("cap_pos", c["label"], word(c["position"]), word(kind)) for c in bad) +
                     ("; " + msg("unclear") + ", ".join(c["label"] for c in unk) if unk else ""))
         if k == "captions_cited":
             bad = [c for c in caps if not c["cited"]]
-            return ("not_met" if bad else "met" if caps else "check", "{} captions, {} not cited".format(len(caps), len(bad)),
+            return ("not_met" if bad else "met" if caps else "check", msg("m_cited", len(caps), len(bad)),
                     msg("cite") + ", ".join(c["label"] for c in bad) if bad else "")
         probs = []
         for kind in ("table", "figure"):
@@ -456,30 +475,29 @@ def evaluate(rule: dict, m: dict) -> tuple[str, str, str]:
                     if c["number"] != exp:
                         probs.append(msg("expected", c["label"], exp))
                     seen[0] = c["number"]
-        return ("not_met" if probs else "met" if caps else "check", "{} captions".format(len(caps)), "; ".join(probs[:8]))
+        return ("not_met" if probs else "met" if caps else "check", msg("m_caps", len(caps)), "; ".join(probs[:8]))
     if k == "heading_depth":
         d = m["heading_depth"]
         ok = d <= rule["max"]
         deep = [h["numbered"] for h in m["headings"] if h.get("numbered") and h["numbered"].count(".") + 1 > rule["max"]]
-        return ("met" if ok else "not_met", "deepest numbering: {} levels".format(d),
+        return ("met" if ok else "not_met", msg("m_depth", d),
                 "" if ok else msg("depth", rule["max"], ", ".join(deep[:5])))
     if k in ("max_pages", "min_pages"):
         p = m["pages_saved_by_word"]
         if p is None:
-            return ("check", "page count not saved in the file", msg("pages_unknown"))
+            return ("check", msg("m_pages_unsaved"), msg("pages_unknown"))
         ok = p <= rule["max"] if k == "max_pages" else p >= rule["min"]
-        return ("met" if ok else "not_met", "{} pages (as Word last saved; includes all parts)".format(p),
+        return ("met" if ok else "not_met", msg("m_pages", p),
                 "" if ok else msg("pages_max", rule["max"]) if k == "max_pages" else msg("pages_min", rule["min"]))
     if k == "references_min":
         n = m["references"]["count"]
-        return ("met" if n >= rule["min"] else "not_met", "{} references".format(n),
+        return ("met" if n >= rule["min"] else "not_met", msg("m_refs", n),
                 "" if n >= rule["min"] else msg("refs_min", rule["min"]))
     if k == "references_order":
         o = m["references"]["order"]
         ok = o == rule["value"] or (rule["value"] == "vi-first" and o == "foreign-only")
         return ("met" if ok else "not_met" if o != "none" else "check",
-                "{} references: {} Vietnamese, {} other; order {}".format(m["references"]["count"], m["references"]["vietnamese"],
-                                                                        m["references"]["other"], o),
+                msg("m_refs_order", m["references"]["count"], m["references"]["vietnamese"], m["references"]["other"], word(o)),
                 "" if ok else msg("refs_order"))
     return ("check", "", rule.get("how", ""))
 

@@ -1,0 +1,233 @@
+{
+  "cite": "DEMO-STUDY · dữ liệu mô phỏng (seed 11)",
+  "page_numbers": true,
+  "slides": [
+    {
+      "type": "title",
+      "title": "Chăm sóc theo dõi có cấu trúc sau phẫu thuật nội soi mũi xoang",
+      "subtitle": "Nghiên cứu so sánh trên dữ liệu mô phỏng · ví dụ DEMO-STUDY",
+      "presenter": "Nhóm nghiên cứu ví dụ",
+      "event": "Hội nghị Tai Mũi Họng ví dụ 2027",
+      "date": "Dữ liệu mô phỏng, không phải người bệnh thật",
+      "role": "title",
+      "notes": "Nghiên cứu so sánh trên dữ liệu mô phỏng · ví dụ DEMO-STUDY. Dữ liệu mô phỏng, không phải người bệnh thật."
+    },
+    {
+      "type": "bullets",
+      "title": "Polyp tái phát thường gặp sau phẫu thuật; theo dõi có cấu trúc có giúp không?",
+      "bullets": [
+        "Polyp hay tái phát sau phẫu thuật nội soi",
+        "Có cấu trúc: nội soi theo lịch, hướng dẫn rửa mũi, kiểm tra dùng corticoid",
+        "Mục tiêu: so sánh tái phát và SNOT-22 sau 12 tháng với chăm sóc thường quy"
+      ],
+      "role": "background",
+      "notes": "Mục tiêu: so sánh tái phát và SNOT-22 sau 12 tháng với chăm sóc thường quy."
+    },
+    {
+      "type": "diagram",
+      "title": "160 người bệnh, mỗi hình thức chăm sóc 80 người",
+      "role": "design",
+      "nodes": [
+        {
+          "id": "pop",
+          "x": 0,
+          "y": 0.15,
+          "w": 0.26,
+          "h": 0.6,
+          "text": [
+            "Người lớn 18–85 tuổi sau phẫu thuật nội soi mũi xoang"
+          ]
+        },
+        {
+          "id": "a",
+          "x": 0.36,
+          "y": 0.0,
+          "w": 0.3,
+          "h": 0.36,
+          "text": [
+            "Chăm sóc có cấu trúc",
+            "n = 80"
+          ],
+          "style": "int"
+        },
+        {
+          "id": "b",
+          "x": 0.36,
+          "y": 0.54,
+          "w": 0.3,
+          "h": 0.36,
+          "text": [
+            "Chăm sóc thường quy",
+            "n = 80"
+          ],
+          "style": "ctl"
+        },
+        {
+          "id": "ep",
+          "x": 0.76,
+          "y": 0.1,
+          "w": 0.24,
+          "h": 0.7,
+          "text": [
+            "Kết cục chính",
+            "Polyp tái phát trên nội soi trong 12 tháng",
+            "Kết cục phụ: SNOT-22 sau 12 tháng"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "pop",
+          "to": "a",
+          "elbow": true
+        },
+        {
+          "from": "pop",
+          "to": "b",
+          "elbow": true
+        },
+        {
+          "from": "a",
+          "to": "ep",
+          "elbow": true
+        },
+        {
+          "from": "b",
+          "to": "ep",
+          "elbow": true
+        }
+      ],
+      "notes": "Cỡ mẫu dự kiến 79 mỗi nhóm (giả định tái phát 35% so với 15%, lực 80%)."
+    },
+    {
+      "type": "table",
+      "title": "Hai nhóm tương đồng lúc ban đầu",
+      "columns": [
+        "Đặc điểm",
+        "Có cấu trúc",
+        "Thường quy",
+        "p"
+      ],
+      "col_widths": [
+        0.46,
+        0.2,
+        0.2,
+        0.14
+      ],
+      "role": "results",
+      "rows": [
+        [
+          "Tuổi, trung bình ± ĐLC",
+          "49,4 ± 12,1",
+          "47,7 ± 12,1",
+          "0,367"
+        ],
+        [
+          "Nữ, n (%)",
+          "29 (36,3)",
+          "34 (42,5)",
+          "0,418"
+        ],
+        [
+          "Hen phế quản, n (%)",
+          "27 (33,8)",
+          "30 (37,5)",
+          "0,620"
+        ],
+        [
+          "Lund–Mackay, trung bình ± ĐLC",
+          "14,6 ± 4,1",
+          "13,9 ± 3,9",
+          "0,311"
+        ],
+        [
+          "SNOT-22 trước mổ, trung vị [KTPV]",
+          "42,5 [33,0–48,3]",
+          "37,0 [30,8–50,0]",
+          "0,265"
+        ]
+      ],
+      "notes": "Table 1, analysis/table1.md. n = 80 and 80."
+    },
+    {
+      "type": "chart",
+      "title": "Tái phát thấp hơn ở nhóm có cấu trúc nhưng chưa có ý nghĩa thống kê",
+      "chart": "column",
+      "categories": [
+        "Có cấu trúc",
+        "Thường quy"
+      ],
+      "role": "results",
+      "series": [
+        {
+          "name": "Tái phát trong 12 tháng (%)",
+          "values": [
+            21.3,
+            32.5
+          ]
+        }
+      ],
+      "number_format": "0.0",
+      "credit": "DEMO-STUDY · dữ liệu mô phỏng (seed 11)",
+      "notes": "Tái phát trong 12 tháng (%): 21,3 vs 32,5. p = 0,108"
+    },
+    {
+      "type": "big-number",
+      "title": "Điểm triệu chứng tốt hơn rõ sau 12 tháng",
+      "role": "results-summary",
+      "numbers": [
+        {
+          "value": "−5,6",
+          "label": "Chênh lệch SNOT-22 (điểm)",
+          "context": "KTC 95% −8,8 đến −2,3; p < 0,001"
+        },
+        {
+          "value": "0,65",
+          "label": "Nguy cơ tương đối tái phát",
+          "context": "KTC 95% 0,39–1,11; p = 0,108"
+        }
+      ],
+      "notes": "analysis/effect.md"
+    },
+    {
+      "type": "two-column",
+      "title": "Điểm mạnh và hạn chế",
+      "role": "appraisal",
+      "left": {
+        "heading": "Điểm mạnh",
+        "bullets": [
+          "Đề cương, phiếu thu thập và phân tích theo cùng một bộ mã biến",
+          "Mọi con số lấy từ kết quả phân tích, không gõ tay"
+        ],
+        "style": "primary"
+      },
+      "right": {
+        "heading": "Hạn chế",
+        "bullets": [
+          "Không phân bổ ngẫu nhiên: còn nhiễu",
+          "Cỡ mẫu nhỏ cho kết cục tái phát",
+          "Dữ liệu mô phỏng: chỉ để minh hoạ quy trình"
+        ],
+        "style": "muted"
+      },
+      "notes": "Không phân bổ ngẫu nhiên: còn nhiễu."
+    },
+    {
+      "type": "key-message",
+      "message": "Theo dõi có cấu trúc liên quan với triệu chứng tốt hơn; tác động lên tái phát cần thử nghiệm lớn hơn",
+      "role": "bottom-line",
+      "support": "SNOT-22 thấp hơn 5,6 điểm; RR tái phát 0,65 (KTC 95% 0,39–1,11)",
+      "notes": "Theo dõi có cấu trúc liên quan với triệu chứng tốt hơn; tác động lên tái phát cần thử nghiệm lớn hơn."
+    },
+    {
+      "type": "references",
+      "title": "Tài liệu tham khảo",
+      "items": [
+        "Fokkens WJ, Lund VJ, Hopkins C, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology. 2020;58(Suppl S29):1-464.",
+        "Hopkins C, Gillett S, Slack R, Lund VJ, Browne JP. Psychometric validity of the 22-item Sinonasal Outcome Test. Clin Otolaryngol. 2009;34(5):447-454."
+      ],
+      "role": "references",
+      "notes": "DEMO-STUDY · dữ liệu mô phỏng (seed 11)"
+    }
+  ]
+}

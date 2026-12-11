@@ -1,0 +1,14 @@
+name: journal-club
+description: Use when someone presents a paper at a journal club (đọc báo, sinh hoạt
+  journal club) or needs to appraise one - from the PDF of a trial, cohort, case-control,
+  cross-sectional, diagnostic-accuracy study, systematic review or qualitative study.
+  Picks the appraisal checklist that fits the design (RoB 2, ROBINS-I, QUADAS-2, AMSTAR
+  2 and CASP domains), ties every answer to words in the paper, rates the certainty,
+  and writes an appraisal worksheet plus an editable PowerPoint in the classic journal-club
+  order with speaker notes.
+license: MIT
+compatibility: Python 3.8+ (standard library); reading a PDF needs pypdf or PyMuPDF;
+  building the PPTX needs python-pptx (pptx-deck-building).
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

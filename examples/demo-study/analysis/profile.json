@@ -1,0 +1,69 @@
+{
+  "rows": 160,
+  "variables": [
+    {
+      "name": "ma_phieu",
+      "type": "text",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "nhom",
+      "type": "category",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "tuoi",
+      "type": "integer",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "gioi",
+      "type": "category",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "hen",
+      "type": "yesno",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "lund_mackay",
+      "type": "integer",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "snot22",
+      "type": "integer",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "tai_phat",
+      "type": "yesno",
+      "n": 160,
+      "missing": 0,
+      "problems": []
+    },
+    {
+      "name": "snot22_12t",
+      "type": "integer",
+      "n": 154,
+      "missing": 6,
+      "problems": []
+    }
+  ],
+  "issues": []
+}
