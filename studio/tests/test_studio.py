@@ -85,6 +85,13 @@ def main():
             def refused(path,body=None):
                 try:call(path,body);raise AssertionError('Accepted: '+path)
                 except urllib.error.HTTPError as e:assert e.code==400,(path,e.code)
+            # Results panel: finished files only; drafts, renders and checks stay in the folder.
+            folder=tmp/'workspace'/'projects'/pid
+            for rel in ('talk/build/deck.pptx','talk/audit/report.html','talk/figures/f1.pdf','talk/out/deck.pptx','notes.docx','outputs/test.txt'):
+                (folder/rel).parent.mkdir(parents=True,exist_ok=True);(folder/rel).write_bytes(b'[TEST]')
+            assert [f['path'] for f in call('/api/project/'+pid)['deliverables']]==['talk/out/deck.pptx']
+            (folder/'talk/out/deck.pptx').unlink()
+            assert [f['path'] for f in call('/api/project/'+pid)['deliverables']]==['notes.docx']
             # Project management: list with sizes, rename, trash, restore, purge.
             row=next(x for x in call('/api/projects?full=1') if x['id']==pid);assert row['files']>=2 and row['size']>0 and row['messages']>0 and not row['active'],row
             refused('/api/project/rename',{'pid':pid,'name':'  '});assert call('/api/project/rename',{'pid':pid,'name':'[TEST] renamed'})['name']=='[TEST] renamed'

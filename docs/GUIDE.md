@@ -649,7 +649,8 @@ missing. Run it again to update.
 4. Panda answers in the chat. When it needs a tool (writing a file, running a script), a box
    shows the exact request: click **Allow once** or **Deny**. Allowing a tool does not approve the
    content; you still approve the brief and the plan in the chat.
-5. The files appear under **Project files** and in `~/Medskill Panda Projects/`.
+5. **Results** shows only the files you asked for; **Open folder** opens the project folder in
+   `~/Medskill Panda Projects/` with the drafts, figures and check reports.
 6. **Projects** in the sidebar renames, opens the folder of or deletes a project. A deleted project
    goes to the trash and can be restored; only **Delete for good** removes its folder.
 
@@ -659,7 +660,7 @@ server, then choose **Local model (Ollama, LM Studio…)** under **AI engine** a
 list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.6419751e.png)
+![Medskill Panda Studio](../assets/studio.1e57343e.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
