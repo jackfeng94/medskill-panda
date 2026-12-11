@@ -11,6 +11,8 @@ import json
 import pathlib
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from bamboo_suggest import load, norm, reason_text, score, suggest  # noqa: E402
 
