@@ -1,3 +1,3 @@
-# Medskill Panda 2.7.0 — portable skills edition
+# Medskill Panda 2.8.0 — portable skills edition
 
 Includes every Medskill Panda workflow, plus Panda Agent and scientific-writer-init. The Bamboo catalog retains all 188 slide and 24 poster scenarios, seven styles. This ZIP intentionally has no Claude hooks, agents, commands, local Studio or remote MCP URL. Skills use available host tools; some original local scripts need installed dependencies. Clinical workflows are research/professional-review only. Install through an eligible ChatGPT/Codex plugin marketplace or upload in the OpenAI plugin submission portal for review. This package is not a published listing and has not been installed in an authenticated host. For public distribution verify licensing, privacy, listing details and all portal scans; add real publisher URLs where required. Original dependency notes remain in each skill. Never bypass a missing audit or author approval.

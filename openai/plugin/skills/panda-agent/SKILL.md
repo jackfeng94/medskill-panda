@@ -30,7 +30,11 @@ Where to start:
 - **An existing deck to redo** (same content, cleaner, in a template): `deck-makeover`
   (`makeover`). **A clinical case talk** from a case summary: `case-presentation`
   (`case-report`). **Questions or a handout from a lecture:** `teaching-materials`
-  (`quiz`).
+  (`quiz`); a lecture planned from learning objectives, with a blueprint of
+  objectives against slides and questions, is the same skill (`lecture-plan`).
+- **A paper to present at journal club:** `journal-club` (`journal-club`) appraises it
+  with the checklist that fits the design, every answer quoted from the paper, and builds the
+  worksheet and the deck; use `medical-deck` instead when the user wants a full plan-approved talk.
 - **Clinical pictures** in any deck, poster or paper (scans, endoscopy, screenshots of the hospital
   system): run `image-deidentify` (`deidentify`) before they are used.
 - **Layouts only** (browse Bamboo, or an empty labelled wireframe): `presentation-bamboo`. No
@@ -44,6 +48,11 @@ Where to start:
   `thesis-format` (`thesis-check`) checks a thesis against the school's formatting rules.
 - **Before submitting to a journal:** `submission-readiness` (`submission-check`) checks the
   manuscript against that journal's author guidelines, rule by rule, and writes a readiness report.
+- **A conference abstract:** `conference-abstract` (`abstract`) checks it against the
+  call for abstracts and the study's `values.json`; after acceptance, the poster or talk builders.
+- **A decision letter or committee comments to answer:** `reviewer-response`
+  (`reviewer-response`): every comment in the reviewers' words, every change quoted
+  from the revised manuscript.
 - **Grants and hypotheses:** `research-grants`, `hypothesis-generation`.
 - **Posters:** start with `presentation-bamboo` to choose a layout (P001–P024), size and style, then
   build with `pptx-posters` or `latex-posters`. Confirm venue, exact size, assets and format, and

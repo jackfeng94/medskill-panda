@@ -1,0 +1,14 @@
+name: reviewer-response
+description: Use when a manuscript comes back from a journal with a decision letter
+  (major or minor revision, reject and resubmit) or a thesis comes back with examiners'
+  comments (ý kiến phản biện, góp ý hội đồng), and the author must answer point by
+  point. Cuts the letter into numbered comments with the reviewers' exact words, helps
+  write a response to each (changed, explained or declined), checks that every comment
+  is answered and that every claimed change is really in the revised manuscript and
+  was not there before, and writes the response letter as a Word table.
+license: MIT
+compatibility: Python 3.8+ (standard library); python-docx for the Word letter; reading
+  a PDF needs pypdf or PyMuPDF.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung

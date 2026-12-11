@@ -1,0 +1,33 @@
+{
+ "checks": [
+  {
+   "file": "abstract_en.md",
+   "words": 164,
+   "title": 14,
+   "headings": [
+    "Background",
+    "Methods",
+    "Results",
+    "Conclusions"
+   ],
+   "numbers": 26,
+   "errors": 0,
+   "warnings": 0
+  },
+  {
+   "file": "abstract_vi.md",
+   "words": 209,
+   "title": 25,
+   "headings": [
+    "Đặt vấn đề",
+    "Phương pháp",
+    "Kết quả",
+    "Kết luận"
+   ],
+   "numbers": 26,
+   "errors": 0,
+   "warnings": 0
+  }
+ ],
+ "compare": "abstract compare: 0 number(s) differ"
+}

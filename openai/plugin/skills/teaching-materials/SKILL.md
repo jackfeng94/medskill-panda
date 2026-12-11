@@ -1,6 +1,6 @@
 ---
 name: teaching-materials
-description: Use when someone teaches from slides - a lecture for medical students, residents, nurses or a CME session - and wants teaching materials from it - multiple-choice questions (single best answer, clinical vignettes) with answers, explanations and the slide each comes from, a question bank for Moodle or another LMS (GIFT, Aiken), a printable test with an answer key, or a one-to-two-page handout. Every question is tied to words on a slide and checked for the usual item-writing faults before it is exported.
+description: Use when someone teaches from slides - a lecture for medical students, residents, nurses or a CME session - and wants teaching materials from it - multiple-choice questions (single best answer, clinical vignettes) with answers, explanations and the slide each comes from, a question bank for Moodle or another LMS (GIFT, Aiken), a printable test with an answer key, a one-to-two-page handout, or a lecture planned from learning objectives (mục tiêu học tập, chuẩn đầu ra) with a test blueprint that maps each objective to its slides and questions. Every question is tied to words on a slide and checked for the usual item-writing faults before it is exported.
 ---
 
 ## Portable runtime guidance
@@ -62,6 +62,37 @@ Questions and handouts that test and repeat what the lecture actually taught.
    python3 scripts/quiz.py handout teaching/handout.md --out teaching/handout.docx
    ```
 
+## Lectures built on learning objectives
+
+When a lecture must meet stated objectives (a curriculum, a CME session, a faculty review of
+"chuẩn đầu ra"), start from them, not from the slides:
+
+1. **Write `teaching/objectives.json`** (see `assets/example/objectives.json`): each objective
+   starts with a verb that can be observed and tested - *nêu, mô tả, chẩn đoán, xử trí, phân
+   biệt, đánh giá, lập kế hoạch* (list, describe, diagnose, manage, distinguish, evaluate,
+   plan) - never *hiểu, biết, nắm được* (understand, know). `weight` is its share of time and
+   questions; `slides` the slides that teach it.
+2. **Check and plan:**
+
+   ```bash
+   python3 scripts/objectives.py check teaching/objectives.json
+   python3 scripts/objectives.py plan teaching/objectives.json --out teaching/plan.md
+   ```
+
+   `plan.md` gives each objective a section with minutes and slides in proportion to its
+   weight and the slide types that fit its level (a case and a question for "apply", a
+   comparison for "analyse"). Hand it to `medical-deck` as the plan to approve and build.
+3. **Blueprint:** give each question an `"objective"` and run
+
+   ```bash
+   python3 scripts/objectives.py blueprint teaching/objectives.json --questions teaching/questions.json --source lecture.pptx --out teaching/blueprint.md
+   ```
+
+   It writes `blueprint.md` and `blueprint.html`: objectives against levels with the questions
+   in each cell, the slides for each, and the share of questions against the weight. Every
+   objective needs at least one slide and one question, and at least one question at its own
+   level.
+
 ## Related skills
 
 `medical-deck` and `deck-makeover` make the lecture; `evidence-audit` checks the lecture's
@@ -69,4 +100,4 @@ numbers before questions are written from them; `docx` for a handout with a cust
 
 ## Original dependency and license notes
 - license: MIT
-- compatibility: Python 3.8+; python-docx for Word output; reading .pptx uses python-pptx (evidence-audit's deck_text.py).
+- compatibility: Python 3.8+ (objectives.py needs only the standard library); python-docx for Word output; reading .pptx uses python-pptx (evidence-audit's deck_text.py).

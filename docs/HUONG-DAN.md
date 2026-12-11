@@ -319,6 +319,37 @@ Trong Studio, chọn **Câu hỏi trắc nghiệm từ bài giảng**. Mỗi câ
 cả đều đúng", đáp án lộ vì dài hơn hẳn, đáp án dồn vào một chữ cái). Bạn nhận đề Word kèm đáp án,
 file Moodle (GIFT) hoặc Aiken để nhập vào hệ thống học tập, và một trang tài liệu phát tay.
 
+### 7.14. Thẩm định bài báo cho journal club
+
+```text
+/medskill-panda:journal-club bai-bao.pdf
+```
+
+Trong Studio, chọn **Journal club từ bài báo**. Panda xác định thiết kế theo việc tác giả thực sự
+làm (thử nghiệm ngẫu nhiên, thuần tập, nghiên cứu độ chính xác chẩn đoán, tổng quan hệ thống…) và
+dùng bảng kiểm của thiết kế đó. Mỗi câu "có" đều trích nguyên văn từ bài và ghi trang hoặc mục; bước
+kiểm tra loại câu trích không có trong PDF, và con số trên slide không có trong câu trích. Điều bài
+không nói thì ghi "không rõ" kèm nhận xét. Bạn nhận phiếu thẩm định (HTML và Markdown) và file
+PowerPoint theo thứ tự quen thuộc: lý do chọn bài, bối cảnh, câu hỏi, thiết kế, kết quả, tóm tắt,
+bàn luận của tác giả, điểm mạnh và hạn chế, kết luận, nhận xét của người trình bày, tài liệu. Muốn
+một bài đầy đủ có duyệt dàn ý và hình lấy từ PDF thì dùng mục 7.8.
+
+<img src="../assets/practice-tools.vi.824b79c9.png" alt="Sáu công cụ việc thường ngày trên ví dụ hư cấu: phiếu thẩm định journal club có trích dẫn từ bài, bảng trả lời phản biện, báo cáo trình bày luận văn, bảng đối chiếu mục tiêu học tập với câu hỏi, ảnh chụp màn hình đã che thông tin định danh, và diễn tiến trong slide ca lâm sàng" width="100%">
+
+### 7.15. Bài giảng lập từ mục tiêu học tập
+
+```text
+/medskill-panda:lecture-plan muc-tieu.docx
+```
+
+Trong Studio, chọn **Bài giảng theo mục tiêu**. Mỗi mục tiêu phải bắt đầu bằng động từ kiểm tra
+được (liệt kê, mô tả, chẩn đoán, xử trí, phân biệt, đánh giá, lập kế hoạch); "hiểu", "biết", "nắm
+được" bị từ chối. Panda chia thời lượng cho từng mục tiêu theo trọng số, gợi ý loại slide hợp với
+mức của mục tiêu (ca ngắn kèm câu hỏi cho "chẩn đoán", bảng so sánh cho "phân biệt"), rồi chuyển
+dàn ý sang quy trình làm slide quen thuộc. Khi có câu hỏi trắc nghiệm (mục 7.13), bảng đối chiếu cho
+thấy câu hỏi và slide nào phủ mỗi mục tiêu, và báo mục tiêu chưa có câu hỏi hoặc chỉ được hỏi ở mức
+thấp hơn.
+
 ## 8. Kiểm tra một bộ slide có sẵn
 
 Chép file `.pptx` hoặc `.html` vào thư mục làm việc, rồi gõ:
@@ -449,6 +480,41 @@ không kiểm tra theo quy định nhớ sẵn. Panda đo file Word (lề, phôn
 dòng, căn lề, số cấp đề mục, tên bảng và hình và việc nhắc đến chúng trong văn bản, số trang, độ
 dài, thứ tự tài liệu tham khảo) rồi ghi `thesis-check/report.html`: cần sửa gì, theo thứ tự bạn
 sẽ sửa trong Word, và những điều cần xem bằng mắt.
+
+### 9.9. Abstract hội nghị
+
+```text
+/medskill-panda:abstract abstract.docx thong-bao.pdf
+```
+
+Trong Studio, chọn **Abstract hội nghị**. Hãy đưa thông báo nhận bài của hội nghị: giới hạn được lấy
+từ đó kèm câu trích, không lấy theo trí nhớ, và đếm đúng cách hội nghị đếm (chỉ phần thân hay tính
+cả tiêu đề, số chữ hay số ký tự). Bước kiểm tra gồm tiêu đề, các đề mục bắt buộc và thứ tự của
+chúng, tài liệu tham khảo (thường không được có), chữ viết tắt phải giải thích ở lần đầu, từ khoá,
+và chỗ trống còn sót. Khi có `values.json` từ mục 9.7, mọi con số trong abstract phải là số do phân
+tích tạo ra; khi có cả bản tiếng Việt và tiếng Anh, hai bản phải cùng con số.
+
+### 9.10. Trả lời phản biện
+
+```text
+/medskill-panda:reviewer-response thu-quyet-dinh.pdf ban-sua.docx
+```
+
+Trong Studio, chọn **Trả lời phản biện**. Panda tách thư thành từng ý, giữ nguyên lời của phản biện
+(E1, R1.1, R1.2…), rồi cùng bạn quyết định từng ý: đã sửa, giải thích hay giữ nguyên. Câu trả lời
+"đã sửa" phải trích đoạn mới trong bản thảo đã sửa và ghi vị trí; bước kiểm tra loại câu trích không
+có trong bản đã sửa hoặc đã có sẵn trong bản nộp lần đầu, ý giữ nguyên mà không nêu lý do, và ý chưa
+được trả lời. Thư trả lời xuất ra Word dạng bảng: ý kiến, trả lời, chỉnh sửa và vị trí. Cách làm y
+như vậy với góp ý của hội đồng luận văn.
+
+### 9.11. Từ đề cương đến bài báo cáo: trọn vòng
+
+`examples/demo-study/` đưa một nghiên cứu mô phỏng đi qua các mục 9.6, 9.7, 9.9 và bước dựng slide:
+cỡ mẫu và phiếu thu thập, kiểm tra số liệu, Bảng 1 và so sánh chính, abstract đối chiếu với thông
+báo hội nghị và con số, rồi bài báo cáo hội nghị bằng tiếng Việt và tiếng Anh. Mọi con số trên slide
+và trong abstract đều lấy từ `analysis/values.json`. Chạy bằng `sh examples/demo-study/check.sh`.
+
+<img src="../assets/example-study.vi.e6ffa78d.png" alt="DEMO-STUDY từ đề cương đến bài báo cáo: phiếu thu thập, Bảng 1 theo nhóm, kiểm tra abstract theo thông báo hội nghị và kết quả phân tích (0 lỗi, số liệu khớp giữa hai ngôn ngữ), và năm slide báo cáo hội nghị dựng từ values.json" width="100%">
 
 ## 10. Làm tiếp vào hôm sau
 

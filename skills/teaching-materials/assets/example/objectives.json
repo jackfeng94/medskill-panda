@@ -1,0 +1,11 @@
+{
+  "title": "Nấm cầu xoang",
+  "language": "vi",
+  "learners": "Bác sĩ nội trú Tai Mũi Họng năm 1",
+  "minutes": 30,
+  "objectives": [
+    {"id": "O1", "text": "Nêu đặc điểm lâm sàng của nấm cầu xoang", "weight": 1, "slides": [2]},
+    {"id": "O2", "text": "Chẩn đoán nấm cầu xoang trên phim CT và nhận ra dấu hiệu gợi ý thể xâm lấn", "weight": 2, "slides": [3]},
+    {"id": "O3", "text": "Xử trí nấm cầu xoang không xâm lấn", "weight": 1, "slides": [4]}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "journal": "Journal of Example Otolaryngology (fictional)",
+  "manuscript": "Structured follow-up care after endoscopic sinus surgery for nasal polyps",
+  "language": "en",
+  "opening": "We thank the editor and the reviewers for their careful reading. Each comment is answered below; the changes are marked in the revised manuscript, and line numbers refer to the marked copy.",
+  "comments": [
+    {
+      "id": "E1",
+      "reviewer": "Editor",
+      "text": "Please follow the STROBE checklist and upload it with the revision. The title should state the design of the study.",
+      "response": "We completed the STROBE checklist for cohort studies and uploaded it with the revision. The title now states the design.",
+      "action": "changed",
+      "change": {
+        "quote": "a retrospective cohort study",
+        "where": "Title, page 1"
+      }
+    },
+    {
+      "id": "R1.1",
+      "reviewer": "Reviewer 1",
+      "text": "The allocation to structured or routine care is not described. How were patients assigned, and could the choice depend on disease severity?",
+      "response": "We added how patients were assigned. The type of care depended on the month of surgery, not on the surgeon's judgement of severity.",
+      "action": "changed",
+      "change": {
+        "quote": "so the type of care depended on the month of surgery and not on disease severity",
+        "where": "Methods, page 5, lines 98-102"
+      }
+    },
+    {
+      "id": "R1.2",
+      "reviewer": "Reviewer 1",
+      "text": "Please report the number of patients lost to follow-up in each group.",
+      "response": "We now report loss to follow-up for each group.",
+      "action": "changed",
+      "change": {
+        "quote": "Five patients with structured care and one with routine care were lost to follow-up",
+        "where": "Results, page 7, line 141"
+      }
+    },
+    {
+      "id": "R1.3",
+      "reviewer": "Reviewer 1",
+      "text": "The conclusion that structured care reduces recurrence is not supported, because the confidence interval for the risk ratio includes 1.",
+      "response": "We agree. The conclusion now describes an association that was not statistically significant.",
+      "action": "changed",
+      "change": {
+        "quote": "the difference was not statistically significant and needs a randomised trial",
+        "where": "Conclusions, page 11, lines 230-232"
+      }
+    },
+    {
+      "id": "R2.1",
+      "reviewer": "Reviewer 2",
+      "text": "Adjusting for baseline Lund-Mackay score and asthma would strengthen the comparison.",
+      "response": "Baseline Lund-Mackay score and asthma were similar between the groups (Table 1). With 43 recurrences, a model with these covariates would be unstable; we kept the unadjusted estimate as the primary analysis and say so in the limitations.",
+      "action": "explained",
+      "change": {
+        "quote": "",
+        "where": ""
+      }
+    },
+    {
+      "id": "R2.2",
+      "reviewer": "Reviewer 2",
+      "text": "The SNOT-22 difference should be interpreted against the minimal clinically important difference.",
+      "response": "We compared the difference with the minimal clinically important difference.",
+      "action": "changed",
+      "change": {
+        "quote": "is below the minimal clinically important difference of 8.9 points",
+        "where": "Results, page 8, lines 160-162"
+      }
+    },
+    {
+      "id": "R2.3",
+      "reviewer": "Reviewer 2",
+      "text": "The cost of structured follow-up is an important practical question and should be estimated.",
+      "response": "Costs were not recorded in this retrospective study, so an estimate would rest on assumptions we cannot check from our data. We name cost as an open question for the planned randomised trial, which will collect it prospectively.",
+      "action": "declined",
+      "change": {
+        "quote": "",
+        "where": ""
+      }
+    }
+  ]
+}

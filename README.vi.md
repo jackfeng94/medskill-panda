@@ -12,10 +12,10 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.7.0](https://img.shields.io/badge/version-2.7.0-4a5a6a)](CHANGELOG.md)
-[![skills-45-](https://img.shields.io/badge/skills-45-11607a)](#các-skill)
+[![version 2.8.0](https://img.shields.io/badge/version-2.8.0-4a5a6a)](CHANGELOG.md)
+[![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
-[![unit tests 172](https://img.shields.io/badge/unit%20tests-172-11607a)](tests/)
+[![unit tests 186](https://img.shields.io/badge/unit%20tests-186-11607a)](tests/)
 
 <img src="assets/studio.vi.13863ce0.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan có hình tre, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang Bamboo" width="100%">
 
@@ -123,6 +123,10 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
   cỡ mẫu có nguồn, phiếu thu thập và file nhập liệu, phân tích số liệu ra bảng 1 và chỉ số hiệu quả,
   kiểm tra trình bày luận văn theo quy định của trường, và soạn câu hỏi trắc nghiệm cùng tài liệu
   phát tay từ bài giảng.
+- **Cả việc của năm học.** Thẩm định bài báo cho journal club theo đúng bảng kiểm của thiết kế, mỗi
+  câu trả lời trích từ bài; kiểm tra abstract hội nghị theo thông báo và số liệu của nghiên cứu, bản
+  Việt và bản Anh; trả lời phản biện từng ý, mỗi chỉnh sửa được đối chiếu với bản thảo mới; lập bài
+  giảng từ mục tiêu học tập đo được và đối chiếu mục tiêu với slide và câu hỏi.
 - **Ba định dạng.** HTML (một file chạy offline, có bút laser), PowerPoint trong template của bạn
   với biểu đồ sửa được, và LaTeX Beamer.
 - **Hợp với Việt Nam.** Định dạng số `0,58`, phác đồ Bộ Y tế và Dược thư Quốc gia, hoặc bất kỳ
@@ -131,6 +135,12 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
 <img src="assets/example-slides.vi.0745477e.png" alt="Sáu slide HTML của ví dụ DEMO-CRS: tiêu đề, dòng bệnh nhân, Kaplan–Meier, forest plot, điểm triệu chứng SNOT-22, hiệu quả tuyệt đối" width="100%">
 
 <sub>Bộ slide do plugin dựng từ dữ liệu mô phỏng (<a href="examples/demo-crs/">examples/demo-crs</a>). Bản PowerPoint, bản thảo bài báo và các biểu đồ có trong hướng dẫn.</sub>
+
+<img src="assets/example-study.vi.e6ffa78d.png" alt="DEMO-STUDY từ đề cương đến bài báo cáo: phiếu thu thập, Bảng 1 theo nhóm, kiểm tra abstract theo thông báo hội nghị và kết quả phân tích (0 lỗi, số liệu khớp giữa hai ngôn ngữ), và năm slide báo cáo hội nghị dựng từ values.json" width="100%">
+
+<sub>Một nghiên cứu mô phỏng từ đề cương đến bài báo cáo (<a href="examples/demo-study/">examples/demo-study</a>): mọi con số trên slide và trong abstract đều lấy từ kết quả phân tích.</sub>
+
+<img src="assets/practice-tools.vi.824b79c9.png" alt="Sáu công cụ việc thường ngày trên ví dụ hư cấu: phiếu thẩm định journal club có trích dẫn từ bài, bảng trả lời phản biện, báo cáo trình bày luận văn, bảng đối chiếu mục tiêu học tập với câu hỏi, ảnh chụp màn hình đã che thông tin định danh, và diễn tiến trong slide ca lâm sàng" width="100%">
 
 ## Nên hỏi gì
 
@@ -155,6 +165,10 @@ và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
 | Phân tích số liệu: kiểm tra số liệu, bảng 1, RR hoặc OR kèm KTC 95% | `/medskill-panda:analyze-data data.xlsx` |
 | Kiểm tra trình bày luận văn theo quy định của trường | `/medskill-panda:thesis-check thesis.docx regulation.pdf` |
 | Câu hỏi trắc nghiệm và tài liệu phát tay từ bài giảng | `/medskill-panda:quiz lecture.pptx 20` |
+| Lập bài giảng từ mục tiêu học tập, kèm bảng đối chiếu mục tiêu với câu hỏi | `/medskill-panda:lecture-plan objectives.docx` |
+| Thẩm định bài báo và dựng slide journal club | `/medskill-panda:journal-club paper.pdf` |
+| Kiểm tra abstract hội nghị theo thông báo và kết quả nghiên cứu | `/medskill-panda:abstract abstract.docx call.pdf` |
+| Trả lời phản biện từng ý | `/medskill-panda:reviewer-response decision.pdf revised.docx` |
 
 Trong Studio, gõ yêu cầu vào khung chat. Các lệnh `/medskill-panda:…` dùng trong Claude Code.
 
@@ -184,14 +198,14 @@ cục. Xem [`openai/mcp/README.md`](openai/mcp/README.md).
 
 ## Các skill
 
-38 skill. Panda (`agents/panda.md`) tự chọn cho bạn; `medical-deck` là điểm bắt đầu cho slide.
+48 skill. Panda (`agents/panda.md`) tự chọn cho bạn; `medical-deck` là điểm bắt đầu cho slide.
 
 | Nhóm | Skill |
 |------|-------|
 | Trình bày | `medical-deck` · `deck-grilling` · `deck-planning` · `presentation-bamboo` · `evidence-research` · `medical-figures` · `template-matching` · `html-deck-building` · `pptx-deck-building` · `beamer-deck-building` · `slop-audit` · `evidence-audit` · `grill-deck` · `audit-deck` |
-| Việc thường ngày | `deck-makeover` · `case-presentation` · `teaching-materials` · `image-deidentify` |
+| Việc thường ngày | `journal-club` · `deck-makeover` · `case-presentation` · `teaching-materials` · `image-deidentify` |
 | Đề tài và luận văn | `research-protocol` · `data-analysis` · `thesis-format` |
-| Viết và nghiên cứu | `scientific-writing` · `submission-readiness` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
+| Viết và nghiên cứu | `scientific-writing` · `conference-abstract` · `submission-readiness` · `reviewer-response` · `literature-review` · `research-lookup` · `citation-management` · `peer-review` · `scientific-critical-thinking` · `hypothesis-generation` · `research-grants` · `venue-templates` |
 | Lâm sàng (chỉ dữ liệu nghiên cứu hoặc đã bỏ định danh) | `clinical-reports` · `clinical-decision-support` · `treatment-plans` |
 | Hình và poster | `scientific-schematics` · `infographics` · `generate-image` · `latex-posters` · `pptx-posters` |
 | File và web | `docx` · `pdf` · `pptx` · `xlsx` · `markitdown` · `parallel-web` |

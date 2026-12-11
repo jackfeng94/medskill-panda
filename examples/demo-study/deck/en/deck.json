@@ -1,0 +1,233 @@
+{
+  "cite": "DEMO-STUDY · simulated data (seed 11)",
+  "page_numbers": true,
+  "slides": [
+    {
+      "type": "title",
+      "title": "Structured follow-up care after endoscopic sinus surgery",
+      "subtitle": "A comparative study on simulated data · DEMO-STUDY example",
+      "presenter": "Example study group",
+      "event": "Example ENT Congress 2027",
+      "date": "Simulated data, no real patients",
+      "role": "title",
+      "notes": "A comparative study on simulated data · DEMO-STUDY example. Simulated data, no real patients."
+    },
+    {
+      "type": "bullets",
+      "title": "Polyps often recur after surgery; does structured follow-up help?",
+      "bullets": [
+        "Chronic rhinosinusitis with nasal polyps often recurs after endoscopic surgery",
+        "Structured care: scheduled endoscopy, irrigation coaching, steroid adherence review",
+        "Aim: compare recurrence and SNOT-22 at 12 months with routine care"
+      ],
+      "role": "background",
+      "notes": "Aim: compare recurrence and SNOT-22 at 12 months with routine care."
+    },
+    {
+      "type": "diagram",
+      "title": "160 patients, 80 in each type of care",
+      "role": "design",
+      "nodes": [
+        {
+          "id": "pop",
+          "x": 0,
+          "y": 0.15,
+          "w": 0.26,
+          "h": 0.6,
+          "text": [
+            "Adults 18–85 years after endoscopic sinus surgery"
+          ]
+        },
+        {
+          "id": "a",
+          "x": 0.36,
+          "y": 0.0,
+          "w": 0.3,
+          "h": 0.36,
+          "text": [
+            "Structured care",
+            "n = 80"
+          ],
+          "style": "int"
+        },
+        {
+          "id": "b",
+          "x": 0.36,
+          "y": 0.54,
+          "w": 0.3,
+          "h": 0.36,
+          "text": [
+            "Routine care",
+            "n = 80"
+          ],
+          "style": "ctl"
+        },
+        {
+          "id": "ep",
+          "x": 0.76,
+          "y": 0.1,
+          "w": 0.24,
+          "h": 0.7,
+          "text": [
+            "Primary outcome",
+            "Polyp recurrence on endoscopy within 12 months",
+            "Secondary: SNOT-22 at 12 months"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "pop",
+          "to": "a",
+          "elbow": true
+        },
+        {
+          "from": "pop",
+          "to": "b",
+          "elbow": true
+        },
+        {
+          "from": "a",
+          "to": "ep",
+          "elbow": true
+        },
+        {
+          "from": "b",
+          "to": "ep",
+          "elbow": true
+        }
+      ],
+      "notes": "Planned sample size 79 per group (assumed recurrence 35% vs 15%, 80% power)."
+    },
+    {
+      "type": "table",
+      "title": "The groups were similar at baseline",
+      "columns": [
+        "Characteristic",
+        "Structured",
+        "Routine",
+        "p"
+      ],
+      "col_widths": [
+        0.46,
+        0.2,
+        0.2,
+        0.14
+      ],
+      "role": "results",
+      "rows": [
+        [
+          "Age, mean ± SD",
+          "49.4 ± 12.1",
+          "47.7 ± 12.1",
+          "0.367"
+        ],
+        [
+          "Women, n (%)",
+          "29 (36.3)",
+          "34 (42.5)",
+          "0.418"
+        ],
+        [
+          "Asthma, n (%)",
+          "27 (33.8)",
+          "30 (37.5)",
+          "0.620"
+        ],
+        [
+          "Lund–Mackay, mean ± SD",
+          "14.6 ± 4.1",
+          "13.9 ± 3.9",
+          "0.311"
+        ],
+        [
+          "SNOT-22 before surgery, median [IQR]",
+          "42.5 [33.0–48.3]",
+          "37.0 [30.8–50.0]",
+          "0.265"
+        ]
+      ],
+      "notes": "Table 1, analysis/table1.md. n = 80 and 80."
+    },
+    {
+      "type": "chart",
+      "title": "Recurrence was lower with structured care but not statistically significant",
+      "chart": "column",
+      "categories": [
+        "Structured",
+        "Routine"
+      ],
+      "role": "results",
+      "series": [
+        {
+          "name": "Recurrence within 12 months (%)",
+          "values": [
+            21.3,
+            32.5
+          ]
+        }
+      ],
+      "number_format": "0.0",
+      "credit": "DEMO-STUDY · simulated data (seed 11)",
+      "notes": "Recurrence within 12 months (%): 21.3 vs 32.5. p = 0.108"
+    },
+    {
+      "type": "big-number",
+      "title": "Symptom scores were clearly better at 12 months",
+      "role": "results-summary",
+      "numbers": [
+        {
+          "value": "−5.6",
+          "label": "SNOT-22 difference (points)",
+          "context": "95% CI −8.8 to −2.3; p < 0.001"
+        },
+        {
+          "value": "0.65",
+          "label": "Risk ratio for recurrence",
+          "context": "95% CI 0.39–1.11; p = 0.108"
+        }
+      ],
+      "notes": "analysis/effect.md"
+    },
+    {
+      "type": "two-column",
+      "title": "Strengths and limitations",
+      "role": "appraisal",
+      "left": {
+        "heading": "Strengths",
+        "bullets": [
+          "Protocol, case report form and analysis share one codebook",
+          "Every number comes from the analysis, none typed by hand"
+        ],
+        "style": "primary"
+      },
+      "right": {
+        "heading": "Limitations",
+        "bullets": [
+          "Not randomised: confounding remains",
+          "Small sample for the recurrence outcome",
+          "Simulated data: shows the workflow only"
+        ],
+        "style": "muted"
+      },
+      "notes": "Not randomised: confounding remains."
+    },
+    {
+      "type": "key-message",
+      "message": "Structured follow-up was linked to better symptoms; its effect on recurrence needs a larger trial",
+      "role": "bottom-line",
+      "support": "SNOT-22 lower by 5.6 points; recurrence RR 0.65 (95% CI 0.39–1.11)",
+      "notes": "Structured follow-up was linked to better symptoms; its effect on recurrence needs a larger trial."
+    },
+    {
+      "type": "references",
+      "title": "References",
+      "items": [
+        "Fokkens WJ, Lund VJ, Hopkins C, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology. 2020;58(Suppl S29):1-464.",
+        "Hopkins C, Gillett S, Slack R, Lund VJ, Browne JP. Psychometric validity of the 22-item Sinonasal Outcome Test. Clin Otolaryngol. 2009;34(5):447-454."
+      ],
+      "role": "references",
+      "notes": "DEMO-STUDY · simulated data (seed 11)"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ assets/example-manuscript(.vi).png. The example images embed real output from
 examples/demo-crs/ (run its scripts first; see examples/demo-crs/README.md).
 """
 import base64
+import json
 import re
 import sys as _sys
 import html
@@ -156,6 +157,13 @@ CSS = """
 .term .row{padding:10px 14px;font:13.5px 'JetBrains Mono',Menlo,monospace;color:#16212B}.term .row b{background:#B4362C;color:#fff;padding:1px 6px;margin-right:8px}
 .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .panel{position:relative;background:#fff;border:1px solid #CFC9BE;padding:30px 6px 6px}.panel img{display:block;width:100%}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.step{background:#fff;border:1px solid #CFC9BE}.step .lb,.tool .lb{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-bottom:1px solid #E2DED6;font-size:14px;font-weight:600;color:#16212B}
+.step .lb b,.tool .lb b{font:700 15px/1 'Source Serif 4',Georgia,serif;color:var(--c)}.tool .lb code{margin-left:auto;font:12px 'JetBrains Mono',Menlo,monospace;color:#6B6458;font-weight:400}
+.step img,.tool img{display:block;width:100%;height:300px;object-fit:cover;object-position:top left}
+.step .term{margin:0;border:0;height:300px}.term .ok{color:#2E7D4F;font-weight:700}.term .row{padding:7px 14px;font-size:12.5px;border-bottom:1px solid #EFEBE3}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tool{background:#fff;border:1px solid #CFC9BE}
+.tool img{height:330px}
 .panel .lt{position:absolute;left:0;top:0;width:28px;height:28px;background:#16212B;color:#fff;font:700 16px/28px 'Source Serif 4',Georgia,serif;text-align:center}
 """
 
@@ -192,6 +200,14 @@ PL = {
       [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "P001 poster, Wet Lab"), ("bamboo-widget", "Bamboo app in a chat")]),
   c=("04", "Charts from data", "Eight chart types common in medical talks and papers, drawn from the same simulated data as SVG, with labels in the deck's language.",
      ["SVG, English and Vietnamese", "<code>make_charts.py</code>", "values in <code>values.json</code>", "simulated DEMO-CRS trial"]),
+  sd=("07", "From protocol to talk", "One simulated study run through the plugin: sample size and case report form, a data check before any test, Table 1 and the main comparison, an abstract checked against the call and the numbers, and a conference talk built from the same values.json.",
+      ["<code>examples/demo-study/</code>", "<code>research-protocol</code> → <code>data-analysis</code> → <code>conference-abstract</code> → <code>pptx-deck-building</code>", "<span class=ok>check.sh: every check passes</span>", "160 simulated patients (seed 11)"],
+      ["Case report form", "Table 1", "Abstract check", "Talk"], ["Design", "Baseline", "Main result", "Effect sizes", "Bottom line"]),
+  tl=("08", "Tools for everyday work", "Each tool ties its output to a source: a quote in the paper, a line in the revised manuscript, a rule in the regulation, a slide in the lecture. Shown on the skills' own fictional examples.",
+      ["HTML, Word, PowerPoint", "one skill per job", "the tool refuses what it cannot find", "fictional examples, no patients"],
+      [("tool-journal-club", "Journal-club appraisal", "journal-club"), ("tool-response", "Response to reviewers", "reviewer-response"),
+       ("tool-thesis", "Thesis formatting check", "thesis-format"), ("tool-blueprint", "Objectives and questions", "teaching-materials"),
+       ("tool-deidentify", "Identifiers covered on an image", "image-deidentify"), ("tool-case", "Case talk timeline", "case-presentation")]),
  ),
  "vi": dict(
   sim="Mọi con số là dữ liệu mô phỏng để minh hoạ (seed 7).",
@@ -216,9 +232,18 @@ PL = {
       [("wireframe-academic", "S085 slide 4, Academic"), ("wireframe-wetlab", "Wet Lab"), ("wireframe-dark", "Dark"), ("wireframe-poster", "Poster P001, Wet Lab"), ("bamboo-widget", "Ứng dụng Bamboo trong chat")]),
   c=("04", "Biểu đồ từ dữ liệu", "Tám loại biểu đồ hay gặp trong slide và bài báo y khoa, vẽ từ cùng bộ dữ liệu mô phỏng, xuất SVG, nhãn theo ngôn ngữ của bài.",
      ["SVG, tiếng Anh và tiếng Việt", "<code>make_charts.py</code>", "giá trị trong <code>values.json</code>", "thử nghiệm mô phỏng DEMO-CRS"]),
+  sd=("07", "Từ đề cương đến bài báo cáo", "Một nghiên cứu mô phỏng đi qua plugin: cỡ mẫu và phiếu thu thập, kiểm tra số liệu trước khi kiểm định, Bảng 1 và so sánh chính, abstract đối chiếu với thông báo hội nghị và con số, rồi bài báo cáo hội nghị dựng từ cùng một values.json.",
+      ["<code>examples/demo-study/</code>", "<code>research-protocol</code> → <code>data-analysis</code> → <code>conference-abstract</code> → <code>pptx-deck-building</code>", "<span class=ok>check.sh: đạt mọi bước kiểm tra</span>", "160 người bệnh mô phỏng (seed 11)"],
+      ["Phiếu thu thập", "Bảng 1", "Kiểm tra abstract", "Bài báo cáo"], ["Thiết kế", "Đặc điểm ban đầu", "Kết quả chính", "Độ lớn hiệu quả", "Kết luận"]),
+  tl=("08", "Công cụ cho việc thường ngày", "Mỗi công cụ gắn kết quả với nguồn: câu trích trong bài báo, dòng trong bản thảo đã sửa, điều khoản trong quy định, slide trong bài giảng. Minh hoạ bằng ví dụ hư cấu đi kèm từng skill.",
+      ["HTML, Word, PowerPoint", "mỗi việc một skill", "không tìm thấy nguồn thì báo lỗi", "ví dụ hư cấu, không có người bệnh"],
+      [("tool-journal-club", "Phiếu thẩm định journal club", "journal-club"), ("tool-response", "Thư trả lời phản biện", "reviewer-response"),
+       ("tool-thesis", "Kiểm tra trình bày luận văn", "thesis-format"), ("tool-blueprint", "Mục tiêu và câu hỏi", "teaching-materials"),
+       ("tool-deidentify", "Che thông tin định danh trên ảnh", "image-deidentify"), ("tool-case", "Diễn tiến trong ca lâm sàng", "case-presentation")]),
  ),
 }
-COLORS = {"s": "#B4362C", "p": "#0F5E7A", "m": "#7A3E7A", "c": "#2C5F9E", "st": "#2E7D4F", "bb": "#A86A00"}
+COLORS = {"s": "#B4362C", "p": "#0F5E7A", "m": "#7A3E7A", "c": "#2C5F9E", "st": "#2E7D4F", "bb": "#A86A00", "sd": "#0F5E7A", "tl": "#7A3E7A"}
+PRACTICE = ROOT / "assets" / "src" / "screens" / "practice"  # from assets/src/practice.py
 SCREENS = ROOT / "assets" / "src" / "screens"  # Studio and Bamboo screenshots from a real run (2000 px wide)
 
 
@@ -271,7 +296,41 @@ def examples(L):
                      f'<img src="data:image/svg+xml;base64,{base64.b64encode(f.read_bytes()).decode()}"></div>'
                      for k, f in enumerate(sorted((DEMO / "out" / "charts" / L).glob("*.svg"))))
     gallery = f'<div class="plate" id="charts" style="--c:{COLORS["c"]}">{caption(L, "c")}<div class="cgrid">{charts}</div></div>'
-    return slides + pptx + ms + gallery + screen_plate(L, "st", "studio-answer", "studio") + screen_plate(L, "bb", "bamboo-detail", "bamboo")
+    return slides + pptx + ms + gallery + screen_plate(L, "st", "studio-answer", "studio") + screen_plate(L, "bb", "bamboo-detail", "bamboo") + study_plate(L) + tools_plate(L)
+
+
+def study_plate(L):
+    q = PL[L]["sd"]
+    heads = {"en": ("Folder", "Skills", "Checks", "Data"), "vi": ("Thư mục", "Skill", "Kiểm tra", "Dữ liệu")}[L]
+    ab = json.loads((PRACTICE / "abstract-check.json").read_text(encoding="utf-8"))
+    rows = "".join('<div class="row">{f}: {w} {wl} · {t} {tl} · {h} · <span class="ok">{e} {el}</span></div>'.format(
+        f=e(c["file"]), w=c["words"], wl={"en": "words", "vi": "chữ"}[L], t=c["title"], tl={"en": "in title", "vi": "chữ tiêu đề"}[L],
+        h=e(", ".join(c["headings"])), e=c["errors"], el={"en": "errors", "vi": "lỗi"}[L]) for c in ab["checks"])
+    term = ('<div class="term"><div class="hd">$ abstract.py check … --values analysis/values.json</div>{}'
+            '<div class="row">$ abstract.py compare abstract_vi.md abstract_en.md</div><div class="row"><span class="ok">{}</span></div></div>').format(
+        rows, e(ab["compare"]))
+    steps = q[4]
+    panel = lambda k, body: '<div class="step"><div class="lb"><b>{}</b>{}</div>{}</div>'.format(k, e(steps[k - 1]), body)
+    top = (panel(1, '<img src="{}">'.format(img(PRACTICE / "study-crf.png"))) +
+           panel(2, '<img src="{}">'.format(img(PRACTICE / "study-table1.png"))) + panel(3, term))
+    thumbs = "".join('<figure><div class="frame"><img src="{}"></div><figcaption><b>{}</b>{}</figcaption></figure>'.format(
+        img(PRACTICE / "study-{}-{}.png".format(L, i)), i, e(n)) for i, n in zip((3, 4, 5, 6, 8), q[5]))
+    return ('<div class="plate" id="study" style="--c:{}">{}<div><div class="steps">{}</div>'
+            '<div class="lb" style="font-weight:600;margin:0 0 8px"><b style="font:700 15px Source Serif 4,Georgia,serif;color:{}">4</b> {}</div>'
+            '<div class="thumbs">{}</div></div></div>').format(
+        COLORS["sd"], caption(L, "sd", spec_heads=heads, sim=False), top, COLORS["sd"], e(steps[3]), thumbs)
+
+
+def tools_plate(L):
+    q = PL[L]["tl"]
+    heads = {"en": ("Output", "Skills", "Rule", "Data"), "vi": ("Đầu ra", "Skill", "Quy tắc", "Dữ liệu")}[L]
+    # Pages are shown from the top; wide images (a before/after pair, a slide) are shown whole.
+    fit = {"tool-deidentify": "contain;background:#16212B", "tool-case": "contain;background:#fff", "tool-blueprint": "contain;background:#fff"}
+    cells = "".join('<div class="tool"><div class="lb"><b>{}</b>{}<code>{}</code></div><img src="{}" style="object-fit:{}"></div>'.format(
+        "ABCDEF"[k], e(t), e(skill), img(PRACTICE / (name + ".png")), fit.get(name, "cover"))
+        for k, (name, t, skill) in enumerate(q[4]))
+    return '<div class="plate" id="tools" style="--c:{}">{}<div class="tgrid">{}</div></div>'.format(
+        COLORS["tl"], caption(L, "tl", spec_heads=heads, sim=False), cells)
 
 
 FONT_DIR = ROOT / "assets" / "src" / "fonts"

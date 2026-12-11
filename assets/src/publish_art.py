@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "assets"
 SECTIONS = {"platforms": "platforms", "pipeline": "pipeline", "slides": "example-slides", "pptx": "example-pptx",
             "manuscript": "example-manuscript", "charts": "chart-gallery",
-            "studio": "studio", "bamboo": "bamboo"}
+            "studio": "studio", "bamboo": "bamboo", "study": "example-study", "tools": "practice-tools"}
 DOCS = [ROOT / "README.md", ROOT / "README.vi.md", *sorted((ROOT / "docs").glob("*.md"))]
 
 

@@ -1,0 +1,10 @@
+{
+  "conference": "Example ENT Congress 2027 (fictional), Vietnamese version for the programme book",
+  "language": "vi",
+  "limits": {},
+  "headings": ["Đặt vấn đề", "Phương pháp", "Kết quả", "Kết luận"],
+  "no_references": true,
+  "no_abbreviations_in_title": true,
+  "allowed_numbers": ["12", "18", "85"],
+  "quotes": {"language": "A Vietnamese version of the abstract is required for the national programme book"}
+}

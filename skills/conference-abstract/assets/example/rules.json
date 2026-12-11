@@ -1,0 +1,16 @@
+{
+  "conference": "Example ENT Congress 2027 (fictional)",
+  "language": "en",
+  "limits": {"words": 250, "count": "body", "title_words": 20, "keywords_max": 5},
+  "headings": ["Background", "Methods", "Results", "Conclusions"],
+  "no_references": true,
+  "no_abbreviations_in_title": true,
+  "allowed_numbers": ["12", "18", "85"],
+  "quotes": {
+    "words": "must not exceed 250 words, excluding the title, authors and affiliations",
+    "title_words": "The title must not exceed 20 words and must not contain abbreviations",
+    "headings": "Structure the abstract under the headings Background, Methods, Results and Conclusions",
+    "no_references": "Do not include references, tables or figures in the abstract",
+    "keywords_max": "Up to 5 keywords may be listed"
+  }
+}

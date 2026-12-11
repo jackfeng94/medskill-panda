@@ -1,0 +1,21 @@
+FICTIONAL DECISION LETTER WRITTEN FOR THE MEDSKILL PANDA EXAMPLE. The journal, editor and reviewers do not exist.
+
+Dear Dr Demo,
+
+Thank you for submitting your manuscript to the Journal of Example Otolaryngology. The reviewers found merit in the work but raised points that need a major revision.
+
+Editor
+Please follow the STROBE checklist and upload it with the revision. The title should state the design of the study.
+
+Reviewer 1
+1. The allocation to structured or routine care is not described. How were patients assigned, and could the choice depend on disease severity?
+2. Please report the number of patients lost to follow-up in each group.
+3. The conclusion that structured care reduces recurrence is not supported, because the confidence interval for the risk ratio includes 1.
+
+Reviewer 2
+1. Adjusting for baseline Lund-Mackay score and asthma would strengthen the comparison.
+2. The SNOT-22 difference should be interpreted against the minimal clinically important difference.
+3. The cost of structured follow-up is an important practical question and should be estimated.
+
+Sincerely,
+Demo Editor

@@ -1,0 +1,20 @@
+{
+  "design": "two-proportions",
+  "inputs": {
+    "p1": 0.35,
+    "p2": 0.15,
+    "dropout": 0.08,
+    "alpha": 0.05,
+    "power": 0.8,
+    "source": "Giả định minh hoạ cho ví dụ, không trích từ nghiên cứu thật"
+  },
+  "formula": "n₁ = [Z(1−α/2)·√(p̄q̄(1+1/k)) + Z(1−β)·√(p₁q₁ + p₂q₂/k)]² / (p₁−p₂)², n₂ = k·n₁, p̄ = (p₁+k·p₂)/(1+k)",
+  "formula_source": "Fleiss JL, Levin B, Paik MC. Statistical Methods for Rates and Proportions. 3rd ed. Wiley; 2003.",
+  "n": 73,
+  "n2": 73,
+  "n_adjusted": 79,
+  "n2_adjusted": 79,
+  "total": 158,
+  "extra": {},
+  "assumptions_source": "Giả định minh hoạ cho ví dụ, không trích từ nghiên cứu thật"
+}

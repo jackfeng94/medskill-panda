@@ -1,0 +1,15 @@
+name: conference-abstract
+description: Use when someone writes or submits an abstract to a scientific meeting
+  or congress (hội nghị, hội thảo, báo cáo tóm tắt), in English, Vietnamese or both,
+  or turns an accepted abstract into a poster or a short talk. Checks the abstract
+  against the call for abstracts - word or character limit counted the way the call
+  counts, title length, required headings in order, no references, abbreviations defined,
+  keywords - checks every number against the study's values.json, checks that the
+  Vietnamese and English versions carry the same numbers, then hands off to the poster
+  or slide builders.
+license: MIT
+compatibility: Python 3.8+ (standard library). Reading a .pdf call needs pypdf or
+  PyMuPDF.
+metadata:
+  version: '1.0'
+  skill-author: Nguyen-Minh-Tan Phung
