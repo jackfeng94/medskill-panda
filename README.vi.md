@@ -12,12 +12,12 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.10.1](https://img.shields.io/badge/version-2.10.1-4a5a6a)](CHANGELOG.md)
+[![version 2.11.0](https://img.shields.io/badge/version-2.11.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.vi.0ea62c8d.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
+<img src="assets/studio.vi.4ea5679b.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, phần thiết lập công việc và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
 
 </div>
 
@@ -73,8 +73,9 @@ Lần đầu làm quen? [Hướng dẫn từng bước](docs/HUONG-DAN.md) chỉ
 4. **Trả lời và duyệt.** Panda hỏi trong cửa sổ bật lên: một cú bấm để duyệt cấu trúc và từng phần
    của dàn ý. Khi cần chạy công cụ, một hộp hiện đúng lệnh sẽ chạy: **Cho phép một lần** hoặc
    **Từ chối**. Cho phép chạy công cụ không có nghĩa là duyệt nội dung.
-5. **Nhận kết quả.** Studio hiện bước đang làm, phần trăm đã xong và thời gian còn lại. File nằm
-   trong **File dự án**, kèm báo cáo những gì đã và chưa kiểm chứng.
+5. **Nhận kết quả.** Studio hiện bước đang làm, phần trăm đã xong và thời gian còn lại. Khung
+   **Kết quả** chỉ hiện file bạn yêu cầu (PowerPoint, Word, PDF…); **Mở thư mục** mở thư mục dự án,
+   nơi có bản nháp, hình và báo cáo những gì đã và chưa kiểm chứng.
 
 Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên phải để chuyển sang tiếng Anh.
 

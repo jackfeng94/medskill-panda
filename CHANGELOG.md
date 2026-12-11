@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.11.0
+
+- **Khung Kết quả chỉ hiện file theo yêu cầu:** PowerPoint, Word, PDF, Excel, HTML trong thư mục
+  `out/` hoặc `outputs/`; nếu chưa có thư mục đó thì lấy các file này ngoài thư mục làm việc
+  (`build/`, `audit/`, `evidence/`, `figures/`, `sources/`…). Bản nháp, hình, ảnh render và báo cáo
+  kiểm tra không hiện nữa. Mỗi file hiện tên và thư mục chứa nó.
+- **Nút Mở thư mục** ở khung Kết quả mở thư mục dự án trên máy để xem mọi file còn lại. **Xem tất cả**
+  vẫn liệt kê toàn bộ.
+
 ## 2.10.1
 
 - **Khung soạn tin gọn hơn:** bỏ dòng "Chỉ dùng tài liệu đã khử định danh bệnh nhân.", nút **Sao chép

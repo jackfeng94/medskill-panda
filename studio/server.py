@@ -332,6 +332,27 @@ def list_files(pid):
             if len(out)>=300:return out
     return out
 
+# What the person asked for, as opposed to the drafts, figures, renders and checks made on the way.
+DELIVERABLE_TYPES={'.pptx','.docx','.pdf','.xlsx','.html'}
+OUTPUT_DIRS={'out','outputs','deliverables'}
+WORK_DIRS={'sources','build','audit','evidence','figures','references','node_modules','__pycache__','renders','tmp','scratch','_work'}
+
+def deliverables(pid):
+    """Finished files: those in an out/ or outputs/ folder when there are any, otherwise every
+    PowerPoint, Word, PDF, Excel or HTML file outside the working folders. Newest first."""
+    root=project_dir(pid);marked=[];loose=[]
+    for folder,dirs,files in os.walk(root,followlinks=False):
+        rel=Path(folder).relative_to(root).parts
+        dirs[:]=[x for x in dirs if not x.startswith('.') and not (Path(folder)/x).is_symlink() and x.lower() not in WORK_DIRS]
+        for n in files:
+            q=Path(folder)/n
+            if n.startswith('.') or n.startswith('~$') or q.is_symlink() or q.suffix.lower() not in DELIVERABLE_TYPES:continue
+            try:st=q.stat()
+            except OSError:continue
+            item={'path':q.relative_to(root).as_posix(),'size':st.st_size,'modified':st.st_mtime,'source':False}
+            (marked if any(x.lower() in OUTPUT_DIRS for x in rel) else loose).append(item)
+    return sorted(marked or loose,key=lambda f:-f['modified'])[:50]
+
 def allowed_file(pid,rel):
     root=project_dir(pid);parts=Path(rel).parts
     if not parts or Path(rel).is_absolute() or any(x in ('..','.') or x.startswith('.') for x in parts):raise ValueError('Invalid path')
@@ -393,7 +414,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path.startswith('/api/project/'):
                 pid=path.split('/')[-1];_,d=get_project(pid)
                 active=next((r for r in RUNS.values() if r.pid==pid and r.status=='running'),None)
-                return self.respond(200,{**d,'files':list_files(pid),'active':active.id if active else None})
+                return self.respond(200,{**d,'files':list_files(pid),'deliverables':deliverables(pid),'active':active.id if active else None})
             if path.startswith('/api/run/'):
                 r=RUNS.get(path.split('/')[-1]);
                 if not r:return self.fail(404,'Run not found')
