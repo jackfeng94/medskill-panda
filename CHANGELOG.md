@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.1
+
+- **PyMuPDF chuyển xuống mục Công cụ bổ trợ cho skill** trong trang Cài đặt & kết nối, cùng chỗ với
+  LibreOffice, Pandoc, LaTeX…, có nút Cài và Sao chép lệnh như các công cụ khác. Khung "Studio trên
+  máy này" chỉ còn phiên bản, Python và thư mục dự án.
+
 ## 2.14.0
 
 - **Hỏi chế độ quyền ngay lần đầu:** trang chào mừng có mục "Panda có cần hỏi trước khi chạy lệnh?"

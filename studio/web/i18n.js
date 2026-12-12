@@ -4,6 +4,7 @@
 // The choice is kept in localStorage. Nothing here changes the language of slides or papers.
 'use strict';
 const EN={
+'cắt hình và bảng từ PDF nguồn để đưa lên slide':'crops figures and tables from source PDFs onto slides',
 // First-run permission choice
 'Panda có cần hỏi trước khi chạy lệnh?':'Should Panda ask before running commands?','Áp dụng cho Claude Code. Codex luôn làm việc trong sandbox của dự án và không hỏi.':'Applies to Claude Code. Codex always works in the project sandbox and never asks.','Đã lưu trong Studio. Đổi lại bất cứ lúc nào ở Cài đặt & kết nối.':'Saved in Studio. Change it any time in Setup & connection.','Chưa chọn: Panda hỏi mỗi lần cho tới khi bạn chọn.':'Not chosen yet: Panda asks every time until you choose.',
 // Tool permission modes
