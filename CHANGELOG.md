@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.13.0
+
+- **Chế độ quyền cho công cụ** (trang Cài đặt & kết nối, mục AI cho Panda Agent): *Hỏi mỗi lần*
+  (mặc định), *Tự cho phép tạo và sửa file trong dự án* hoặc *Cho phép tất cả, không hỏi*. Lựa chọn
+  được nhớ trong trình duyệt, áp dụng cho mọi lượt chạy và cho lệnh Tiếp tục trong Terminal. Bước
+  duyệt dàn ý và các kiểm tra slide vẫn chạy ở mọi chế độ. Đầu khung chat ghi rõ khi đang không hỏi
+  quyền.
+- **Vẽ lại panda** ở trang Tổng quan và khung chat trống: panda ngồi ôm cây tre, mảng màu phẳng.
+
 ## 2.12.0
 
 - **Nền tre và panda cho Studio:** thân tre vẽ nét mảnh ở mép phải trang, panda ôm cây tre ở trang

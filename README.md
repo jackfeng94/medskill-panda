@@ -12,12 +12,12 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.12.0](https://img.shields.io/badge/version-2.12.0-4a5a6a)](CHANGELOG.md)
+[![version 2.13.0](https://img.shields.io/badge/version-2.13.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.8f8093f0.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the next-step buttons and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
+<img src="assets/studio.45c2f54f.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the next-step buttons and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
 
 </div>
 
@@ -74,7 +74,8 @@ New to all this? The [step-by-step guide](docs/GUIDE.md) covers every click.
    in one small window, before the run starts.
 4. **Answer and approve.** Panda asks its questions in a pop-up: one click approves the structure
    and each section of the plan. When a tool needs to run, a box shows the exact request: **Allow
-   once** or **Deny**. Allowing a tool does not approve the content.
+   once** or **Deny**, or turn these boxes off under **Tool permissions** on the Setup page. Allowing a
+   tool does not approve the content.
 5. **Get the result.** A bar above the chat shows the current stage, the percentage done, the time
    left and what Panda is doing now. When the turn ends, **Next step** buttons suggest the next job
    (check numbers and citations, shorten slides, change the language, format or style…); a click
@@ -108,6 +109,10 @@ yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24
 - **AI for Panda Agent.** Claude Code, Codex or a model on this computer, and which model. It is
   used when a project starts a new session; the Agent page shows the current choice at the top of
   the chat.
+- **Tool permissions** (Claude Code). *Ask every time* (the default) shows a box for each tool
+  request; *Allow creating and editing files in the project* stops asking for file edits; *Allow
+  everything, never ask* runs without any box. The plan gate and the slide checks still run in every
+  mode. Codex always works in its project sandbox and never asks.
 - **Helper tools for the skills.** Some steps need more programs: Node.js and pptxgenjs (Bamboo
   frames, PowerPoint drafts), LibreOffice (PDF and images of the slides for the checks), Pandoc
   (Markdown and Word), LaTeX (Beamer, LaTeX posters), Tesseract (reads text on clinical images to

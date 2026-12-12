@@ -641,7 +641,8 @@ màn hình nền rồi mở luôn; nếu thiếu Python hoặc Git for Windows, 
    ở cột phải, gõ yêu cầu rồi bấm **Gửi Panda**. Với slide và poster, Studio hỏi một lần ngôn ngữ
    trên slide, định dạng, phong cách và màu chủ đạo.
 4. Panda trả lời trong khung chat. Khi cần dùng công cụ (ghi file, chạy script), một hộp hiện
-   đúng yêu cầu đó: bấm **Cho phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là
+   đúng yêu cầu đó: bấm **Cho phép một lần** hoặc **Từ chối**
+   (muốn thôi hỏi, chọn chế độ khác ở mục **Quyền cho công cụ** trong **Cài đặt & kết nối**). Cho phép công cụ không phải là
    duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện. Thanh phía trên khung chat
    hiện bước đang làm, phần trăm và thời gian còn lại. Khi xong lượt, bấm một nút **Việc tiếp theo**
    để đưa yêu cầu kế tiếp vào khung chat, sửa nếu cần rồi gửi.
@@ -658,7 +659,7 @@ llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-cod
 **Tải danh sách**. Mô hình trên máy
 chậm hơn và dễ sai hơn ở việc dài: đọc kỹ kế hoạch và báo cáo kiểm tra. Chi tiết trong README.
 
-![Medskill Panda Studio](../assets/studio.vi.a1e1a7a4.png)
+![Medskill Panda Studio](../assets/studio.vi.9e738d15.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
 cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn

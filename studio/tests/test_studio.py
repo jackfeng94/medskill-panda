@@ -16,6 +16,9 @@ def emit(x):print(json.dumps(x),flush=True)
 emit({'type':'system','subtype':'init','session_id':sid})
 if 'FAIL_TEST' in prompt:
  emit({'type':'result','is_error':True,'subtype':'error','result':'[TEST] intentional failure','session_id':sid});sys.exit(1)
+if 'MODE_TEST' in prompt:
+ emit({'type':'assistant','message':{'content':[{'type':'text','text':'[TEST] mode: '+str(opt('--permission-mode'))}]}})
+ emit({'type':'result','subtype':'success','result':'[TEST] mode: '+str(opt('--permission-mode')),'session_id':sid});sys.exit(0)
 if 'RESUME_TEST' in prompt:
  emit({'type':'assistant','message':{'content':[{'type':'text','text':'[TEST] resumed: '+sid}]}})
  emit({'type':'result','subtype':'success','result':'[TEST] resumed: '+sid,'session_id':sid});sys.exit(0)
@@ -80,6 +83,13 @@ def main():
             except urllib.error.HTTPError as e:assert e.code==400
             rid=run('RESUME_TEST');r=wait(rid,lambda d:d['status']!='running');assert r['status']=='completed' and r['session']==session
             rid=run('TEST deny');p=wait(rid,lambda d:d['pending'])['pending'][0];call('/api/decision',{'run':rid,'id':p['id'],'decision':'deny'});assert wait(rid,lambda d:d['status']!='running')['status']=='completed'
+            # Permission modes: the choice reaches Claude Code as --permission-mode; unknown values are refused.
+            base={'pid':pid,'skill':'medical-deck','language':'English','format':'PPTX'}
+            for mode,flag in (('all','bypassPermissions'),('edits','acceptEdits'),('ask','default')):
+                rid=call('/api/run',dict(base,prompt='MODE_TEST',permissions=mode))['id'];wait(rid,lambda d:d['status']!='running')
+                msgs=call('/api/project/'+pid)['messages'];assert any(m['text']=='[TEST] mode: '+flag for m in msgs[-1:]),(mode,msgs[-3:])
+            try:call('/api/run',dict(base,prompt='MODE_TEST',permissions='root'));raise AssertionError('Unknown mode accepted')
+            except urllib.error.HTTPError as e:assert e.code==400
             rid=run('FAIL_TEST');assert wait(rid,lambda d:d['status']!='running')['status']=='error'
             rid=run('TEST cancel');wait(rid,lambda d:d['pending']);call('/api/stop',{'run':rid});assert wait(rid,lambda d:d['status']!='running')['status']=='stopped'
             def refused(path,body=None):
@@ -107,6 +117,6 @@ def main():
             for n in ('[TEST] a','[TEST] b'):call('/api/project/delete',{'pid':call('/api/projects',{'name':n})['id']})
             assert call('/api/trash/purge',{'all':True})['removed']==2 and call('/api/trash')==[]
             with urllib.request.urlopen(origin+'/fonts/fonts.css') as r:assert b'Source Serif 4' in r.read()
-            print('PASS: all skills, 192+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, session resume, errors, stop, rename/trash/restore/purge (mock CLI only).')
+            print('PASS: all skills, 192+24 layouts, local token, source upload/download, traversal rejection, MCP one-time allow/deny, permission modes, session resume, errors, stop, rename/trash/restore/purge (mock CLI only).')
         finally:server.terminate();server.wait(timeout=10)
 if __name__=='__main__':main()

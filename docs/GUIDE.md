@@ -647,7 +647,8 @@ missing. Run it again to update.
    type your request and click **Send to Panda**. For slides and posters, Studio first asks the
    slide language, format, style and main colour, once.
 4. Panda answers in the chat. When it needs a tool (writing a file, running a script), a box
-   shows the exact request: click **Allow once** or **Deny**. Allowing a tool does not approve the
+   shows the exact request: click **Allow once** or **Deny**
+   (to stop these boxes, choose another mode under **Tool permissions** on **Setup & connection**). Allowing a tool does not approve the
    content; you still approve the brief and the plan in the chat. The bar above the chat shows
    the stage, the percentage and the time left. When the turn ends, click one of the **Next step**
    buttons to put the next request in the chat box, then edit it and send.
@@ -662,7 +663,7 @@ server, then on **Setup & connection**, under **AI for Panda Agent**, choose **L
 Studio…)** and click **Load list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.8f8093f0.png)
+![Medskill Panda Studio](../assets/studio.45c2f54f.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
