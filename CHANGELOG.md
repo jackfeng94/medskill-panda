@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.14.3
+
+- **README cập nhật theo Studio hiện tại:** thêm PyMuPDF vào danh sách công cụ bổ trợ cho skill, nhắc rằng trang
+  chào mừng hỏi chế độ quyền một lần khi mở lần đầu, gói lại các đoạn đã sửa (cả bản tiếng Anh và tiếng Việt).
+
 ## 2.14.2
 
 - **Bỏ khung Giới hạn** ở trang Cài đặt & kết nối.

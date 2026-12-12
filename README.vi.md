@@ -12,7 +12,7 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.14.2](https://img.shields.io/badge/version-2.14.2-4a5a6a)](CHANGELOG.md)
+[![version 2.14.3](https://img.shields.io/badge/version-2.14.3-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
@@ -64,7 +64,8 @@ Lần đầu làm quen? [Hướng dẫn từng bước](docs/HUONG-DAN.md) chỉ
 
 1. **Kết nối AI.** Trang chào mừng kiểm tra Claude Code và Codex. Bấm **Cài** nếu máy chưa có, rồi
    **Đăng nhập**: trang đăng nhập của Claude hoặc ChatGPT mở trong trình duyệt. Chỉ cần một AI.
-   Studio không lưu mật khẩu hay khoá API.
+   Studio không lưu mật khẩu hay khoá API. Trang này cũng hỏi một lần: Panda có cần hỏi trước khi
+   chạy lệnh không.
 2. **Tạo dự án.** Bấm **Dự án mới** và thêm tài liệu nguồn: PDF, DOCX, PPTX, CSV hoặc ảnh, đã bỏ
    thông tin định danh.
 3. **Nói điều bạn cần.** Gõ yêu cầu, hoặc bắt đầu từ một công việc ở trang tổng quan (journal club,
@@ -72,14 +73,15 @@ Lần đầu làm quen? [Hướng dẫn từng bước](docs/HUONG-DAN.md) chỉ
    Studio hỏi ngôn ngữ slide, định dạng, style và màu chủ đạo một lần trong một cửa sổ nhỏ trước khi
    chạy.
 4. **Trả lời và duyệt.** Panda hỏi trong cửa sổ bật lên: một cú bấm để duyệt cấu trúc và từng phần
-   của dàn ý. Khi cần chạy công cụ, một hộp hiện đúng lệnh sẽ chạy: **Cho phép một lần** hoặc
-   **Từ chối**, hoặc tắt các hộp này ở mục **Quyền cho công cụ** trong trang Cài đặt. Cho phép chạy
-   công cụ không có nghĩa là duyệt nội dung.
+   của dàn ý. Khi cần chạy công cụ, một hộp hiện đúng lệnh sẽ chạy: **Cho phép một lần** hoặc **Từ
+   chối**, hoặc tắt các hộp này ở mục **Quyền cho công cụ** trong trang Cài đặt. Cho phép chạy công
+   cụ không có nghĩa là duyệt nội dung.
 5. **Nhận kết quả.** Thanh phía trên khung chat hiện bước đang làm, phần trăm đã xong, thời gian còn
-   lại và việc Panda đang làm. Khi xong lượt, các nút **Việc tiếp theo** gợi ý việc kế tiếp (kiểm tra
-   số liệu và trích dẫn, rút gọn slide, đổi ngôn ngữ, định dạng hoặc phong cách…); bấm một nút để đưa
-   yêu cầu vào khung chat, đọc, sửa rồi gửi. Khung **Kết quả** chỉ hiện file bạn yêu cầu (PowerPoint, Word, PDF…); **Mở thư mục** mở thư mục dự án,
-   nơi có bản nháp, hình và báo cáo những gì đã và chưa kiểm chứng.
+   lại và việc Panda đang làm. Khi xong lượt, các nút **Việc tiếp theo** gợi ý việc kế tiếp (kiểm
+   tra số liệu và trích dẫn, rút gọn slide, đổi ngôn ngữ, định dạng hoặc phong cách…); bấm một nút
+   để đưa yêu cầu vào khung chat, đọc, sửa rồi gửi. Khung **Kết quả** chỉ hiện file bạn yêu cầu
+   (PowerPoint, Word, PDF…); **Mở thư mục** mở thư mục dự án, nơi có bản nháp, hình và báo cáo những
+   gì đã và chưa kiểm chứng.
 
 Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên phải để chuyển sang tiếng Anh.
 
@@ -87,11 +89,11 @@ Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên p
 thể tìm, sắp xếp, đổi tên, mở thư mục hoặc xóa. Dự án đã xóa nằm trong thùng rác ngay trên trang đó
 và khôi phục được; **Xóa vĩnh viễn** mới xóa thư mục khỏi máy.
 
-**Bamboo styles** ở thanh bên là thư viện bố cục, sắp xếp để bạn ít phải lướt tìm. Chọn loại bài (journal
-club, báo cáo nghiên cứu, bài giảng, ca lâm sàng, đề cương, họp lab) và điều slide cần nói, Panda gợi
-ý ba bố cục kèm lý do. Muốn tự xem thì có 60 kiểu slide chia theo 8 việc, 108 bộ khung cho cả bài,
-24 bố cục poster và 7 style. Mở một bố cục để xem từng slide, đổi style và gửi cho Panda bằng một cú
-bấm.
+**Bamboo styles** ở thanh bên là thư viện bố cục, sắp xếp để bạn ít phải lướt tìm. Chọn loại bài
+(journal club, báo cáo nghiên cứu, bài giảng, ca lâm sàng, đề cương, họp lab) và điều slide cần nói,
+Panda gợi ý ba bố cục kèm lý do. Muốn tự xem thì có 60 kiểu slide chia theo 8 việc, 108 bộ khung cho
+cả bài, 24 bố cục poster và 7 style. Mở một bố cục để xem từng slide, đổi style và gửi cho Panda
+bằng một cú bấm.
 
 <img src="assets/bamboo.vi.b360f40b.png" alt="Bố cục Bamboo: catalogue offline đã chọn Journal club và Kết quả lâm sàng, với ba bố cục được gợi ý kèm lý do; bên dưới là một slide ở style Academic, Wet Lab và Dark, khung poster P001 và ứng dụng Bamboo trong khung chat" width="100%">
 
@@ -108,20 +110,21 @@ bấm.
 - **Quyền cho công cụ** (Claude Code). *Hỏi mỗi lần* (mặc định) hiện hộp hỏi cho từng lần dùng công
   cụ; *Tự cho phép tạo và sửa file trong dự án* thôi hỏi khi ghi file; *Cho phép tất cả, không hỏi*
   chạy không hiện hộp nào. Trang chào mừng hỏi một lần khi mở Studio lần đầu, và lựa chọn được lưu
-  trong Studio nên đổi trình duyệt vẫn giữ. Bước duyệt dàn ý và các kiểm tra slide vẫn chạy ở mọi chế độ. Codex luôn
-  làm việc trong sandbox của dự án và không hỏi.
+  trong Studio nên đổi trình duyệt vẫn giữ. Bước duyệt dàn ý và các kiểm tra slide vẫn chạy ở mọi
+  chế độ. Codex luôn làm việc trong sandbox của dự án và không hỏi.
 - **Công cụ bổ trợ cho skill.** Một số bước cần thêm chương trình: Node.js và pptxgenjs (khung
-  Bamboo, bản nháp PowerPoint), LibreOffice (xuất PDF và ảnh slide để kiểm tra), Pandoc (Markdown và
-  Word), LaTeX (Beamer, poster LaTeX), Tesseract (đọc chữ trên ảnh lâm sàng để che thông tin người
-  bệnh), Git (Claude Code trên Windows) và các thư viện Python mà skill
-  dùng. Studio cho biết máy đã có gì và cài phần còn thiếu bằng trình cài chính thức: winget trên
-  Windows, Homebrew trên macOS, pip và npm cho riêng tài khoản của bạn. Khi việc cài cần mật khẩu
-  quản trị (Linux, LaTeX trên macOS), Studio đưa lệnh để sao chép và trang tải.
-- **Mô hình chạy trên máy.** Studio có thể chạy Claude Code với [Ollama](https://ollama.com),
-  [LM Studio](https://lmstudio.ai) hoặc `llama-server` của llama.cpp thay vì máy chủ của Anthropic:
-  không tốn token trả phí và không gì rời khỏi máy. Tải một model giỏi dùng công cụ (ví dụ
-  `ollama pull qwen3-coder`), chọn **LLM trên máy** ở mục **AI cho Panda Agent** trong trang Cài đặt rồi bấm **Tải danh sách**. Model
-  trên máy yếu hơn nhiều với việc dài; hãy đọc kỹ dàn ý và báo cáo kiểm tra.
+  Bamboo, bản nháp PowerPoint), PyMuPDF (cắt hình và bảng từ PDF nguồn), LibreOffice (xuất PDF và
+  ảnh slide để kiểm tra), Pandoc (Markdown và Word), LaTeX (Beamer, poster LaTeX), Tesseract (đọc
+  chữ trên ảnh lâm sàng để che thông tin người bệnh), Git (Claude Code trên Windows) và các thư viện
+  Python mà skill dùng. Studio cho biết máy đã có gì và cài phần còn thiếu bằng trình cài chính
+  thức: winget trên Windows, Homebrew trên macOS, pip và npm cho riêng tài khoản của bạn. Khi việc
+  cài cần mật khẩu quản trị (Linux, LaTeX trên macOS), Studio đưa lệnh để sao chép và trang tải.
+- **Mô hình chạy trên máy.** Studio có thể chạy Claude Code với [Ollama](https://ollama.com), [LM
+  Studio](https://lmstudio.ai) hoặc `llama-server` của llama.cpp thay vì máy chủ của Anthropic:
+  không tốn token trả phí và không gì rời khỏi máy. Tải một model giỏi dùng công cụ (ví dụ `ollama
+  pull qwen3-coder`), chọn **LLM trên máy** ở mục **AI cho Panda Agent** trong trang Cài đặt rồi bấm
+  **Tải danh sách**. Model trên máy yếu hơn nhiều với việc dài; hãy đọc kỹ dàn ý và báo cáo kiểm
+  tra.
 
 Studio chỉ nghe trên `127.0.0.1` với mã riêng cho mỗi lần mở và không công bố gì ra ngoài. Chi tiết
 và cách xử lý sự cố: [`studio/README.md`](studio/README.md).
