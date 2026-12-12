@@ -24,6 +24,8 @@ PIP = ('python-pptx', 'python-docx', 'pypdf', 'openpyxl', 'requests', 'markitdow
 # formula (brew) or cask, apt packages for the copied Linux command, and the vendor's download page.
 TOOLS = {
     'python': {'pip': PIP},
+    # Crops the figures and tables of source PDFs onto slides (also offered on the welcome page).
+    'pymupdf': {'pip': ('PyMuPDF',)},
     'node': {'bins': ('node',), 'nt': [r'%ProgramFiles%\nodejs\node.exe'],
              'winget': 'OpenJS.NodeJS.LTS', 'brew': 'node', 'apt': 'nodejs npm', 'url': 'https://nodejs.org/en/download'},
     'pptxgenjs': {'npm': 'pptxgenjs', 'needs': 'node', 'url': 'https://www.npmjs.com/package/pptxgenjs'},
@@ -82,7 +84,9 @@ def find(tool, which=shutil.which, plat=None):
     spec, plat = TOOLS[tool], plat or system()
     if 'pip' in spec:
         missing = [p for p in spec['pip'] if not _dist(p)]
-        return None if missing else 'Python ' + sys.version.split()[0]
+        if missing:
+            return None
+        return spec['pip'][0] + ' ' + _dist(spec['pip'][0]) if len(spec['pip']) == 1 else 'Python ' + sys.version.split()[0]
     if 'npm' in spec:
         pkg = _prefix() / 'node_modules' / spec['npm'] / 'package.json'
         dirs = [pkg.parent] + [Path(d) / spec['npm'] for d in os.environ.get('NODE_PATH', '').split(os.pathsep) if d]

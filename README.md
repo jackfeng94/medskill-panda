@@ -12,7 +12,7 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.14.0](https://img.shields.io/badge/version-2.14.0-4a5a6a)](CHANGELOG.md)
+[![version 2.14.1](https://img.shields.io/badge/version-2.14.1-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)

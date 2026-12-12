@@ -117,9 +117,9 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
   written. After 45 s without news the bar says the model is still working. The bar sits above the
   chat; there is no separate activity log. `studio/progress.py` does the bookkeeping; it shows file names and command
   descriptions, never file contents.
-- **PDF tools.** Setup & connection shows whether PyMuPDF is installed in the Python running Studio
-  (it crops the figures and tables of source PDFs onto slides); **Install now** runs
-  `studio/install_pdf.py`, and **Copy command** gives the same pip line.
+- **PDF tools.** PyMuPDF (it crops the figures and tables of source PDFs onto slides) is one of the
+  helper tools below, installed by pip into the Python running Studio; the welcome page also offers
+  it (`studio/install_pdf.py`).
 - **Helper tools.** The same page lists the programs some skills need (`studio/install_tools.py`):
   Python packages (python-pptx, python-docx, pypdf, openpyxl, requests, markitdown, matplotlib,
   pillow), Node.js, pptxgenjs, LibreOffice, Pandoc, LaTeX, Tesseract OCR and Git. Each install command is fixed in
