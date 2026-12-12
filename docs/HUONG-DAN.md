@@ -637,13 +637,14 @@ màn hình nền rồi mở luôn; nếu thiếu Python hoặc Git for Windows, 
    Thư mục lấy bằng `git clone` không bị gắn cờ này.
 
    Trình duyệt mở một trang ở địa chỉ `127.0.0.1`. Giữ cửa sổ terminal mở trong lúc làm việc.
-3. Bấm **Dự án mới**, thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh),
-   chọn workflow, ngôn ngữ và định dạng ở cột phải, gõ yêu cầu
-   rồi bấm **Gửi Panda**. Với slide và poster, Studio hỏi trước ngôn ngữ trên slide, định dạng,
-   phong cách và màu chủ đạo.
+3. Bấm **Dự án mới**, thêm tài liệu nguồn (PDF, DOCX, PPTX, CSV, hình ảnh; đã khử định danh)
+   ở cột phải, gõ yêu cầu rồi bấm **Gửi Panda**. Với slide và poster, Studio hỏi một lần ngôn ngữ
+   trên slide, định dạng, phong cách và màu chủ đạo.
 4. Panda trả lời trong khung chat. Khi cần dùng công cụ (ghi file, chạy script), một hộp hiện
    đúng yêu cầu đó: bấm **Cho phép một lần** hoặc **Từ chối**. Cho phép công cụ không phải là
-   duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện.
+   duyệt nội dung; brief và kế hoạch vẫn duyệt trong cuộc trò chuyện. Thanh phía trên khung chat
+   hiện bước đang làm, phần trăm và thời gian còn lại. Khi xong lượt, bấm một nút **Việc tiếp theo**
+   để đưa yêu cầu kế tiếp vào khung chat, sửa nếu cần rồi gửi.
 5. Khung **Kết quả** chỉ hiện file bạn yêu cầu; **Mở thư mục** mở thư mục dự án trong
    `~/Medskill Panda Projects/`, nơi có bản nháp, hình và báo cáo kiểm tra.
 6. Mục **Quản lý dự án** ở thanh bên dùng để đổi tên, mở thư mục hoặc xóa dự án. Dự án đã xóa vào
@@ -652,11 +653,12 @@ màn hình nền rồi mở luôn; nếu thiếu Python hoặc Git for Windows, 
 Giao diện mở bằng tiếng Việt; bấm **EN** ở góc trên bên phải nếu muốn tiếng Anh.
 
 **Không tốn token:** Studio cũng dùng được mô hình chạy trên máy bạn qua Ollama, LM Studio hoặc
-llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-coder`), bật server, rồi ở ô
-**AI Engine** chọn **LLM trên máy (Ollama, LM Studio…)** và bấm **Tải danh sách**. Mô hình trên máy
+llama.cpp. Cài một phần mềm, tải model (ví dụ `ollama pull qwen3-coder`), bật server, rồi vào
+**Cài đặt & kết nối**, ở mục **AI cho Panda Agent** chọn **LLM trên máy (Ollama, LM Studio…)** và bấm
+**Tải danh sách**. Mô hình trên máy
 chậm hơn và dễ sai hơn ở việc dài: đọc kỹ kế hoạch và báo cáo kiểm tra. Chi tiết trong README.
 
-![Medskill Panda Studio](../assets/studio.vi.4ea5679b.png)
+![Medskill Panda Studio](../assets/studio.vi.a1e1a7a4.png)
 
 **ChatGPT và Codex.** Thư mục `openai/plugin/` chứa cùng bộ skill cho ứng dụng của OpenAI. Khi đã
 cài Codex, chạy `codex plugin marketplace add .` trong thư mục plugin (nếu phiên bản Codex của bạn

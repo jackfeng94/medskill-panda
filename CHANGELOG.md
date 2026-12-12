@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.12.0
+
+- **Nền tre và panda cho Studio:** thân tre vẽ nét mảnh ở mép phải trang, panda ôm cây tre ở trang
+  Tổng quan và trong khung chat trống. Màu phẳng, không đổ bóng, không chuyển màu.
+- **Bỏ Thư viện skill** khỏi thanh bên và trang Tổng quan; Panda tự chọn skill theo yêu cầu.
+- **Panda Agent gọn hơn:** bỏ khung Hoạt động và khung Cấu hình công việc. Thanh tiến độ (bước đang
+  làm, %, thời gian còn lại, việc đang chạy) nằm ngay trên khung chat. Với slide và poster, Studio
+  hỏi ngôn ngữ, định dạng, phong cách và màu một lần trước khi chạy; bố cục hoặc style chọn từ Bamboo
+  hiện thành một dòng nhỏ trên ô nhập, có nút Bỏ chọn.
+- **Nút Việc tiếp theo** dưới câu trả lời khi xong lượt: kiểm tra số liệu và trích dẫn, rút gọn chữ,
+  làm poster, kiểm tra trước khi nộp, viết abstract… Bấm để đưa yêu cầu vào ô chat rồi sửa và gửi.
+  **Đổi ngôn ngữ, định dạng hoặc phong cách** mở lại cửa sổ chọn và ghi lựa chọn mới vào yêu cầu.
+- **Chọn AI và model** chuyển sang trang Cài đặt & kết nối (mục AI cho Panda Agent); đầu khung chat
+  hiện AI đang dùng. Khi không chọn ngôn ngữ, sản phẩm theo ngôn ngữ của yêu cầu.
+
 ## 2.11.0
 
 - **Khung Kết quả chỉ hiện file theo yêu cầu:** PowerPoint, Word, PDF, Excel, HTML trong thư mục
