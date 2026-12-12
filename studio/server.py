@@ -201,8 +201,19 @@ class Run:
 # 'edits' lets Claude Code accept file edits in the project folder and asks for the rest; 'all' runs
 # without asking. Hooks (plan gate, slide checks) still run in every mode.
 PERMISSIONS={'ask':('default','Manual permissions'),'edits':('acceptEdits','File edits in the project allowed; other tools ask'),'all':('bypassPermissions','All tools allowed without asking')}
+# Studio-wide choices that must survive a browser change (kept next to the projects, not in the browser).
+SETTINGS=STATE/'settings.json'
+def settings():
+    d=read_json(SETTINGS,{});return d if isinstance(d,dict) else {}
+def save_settings(body):
+    d=settings()
+    if 'permissions' in body:
+        if body['permissions'] not in PERMISSIONS:raise ValueError('Unknown permission mode')
+        d['permissions']=body['permissions']
+    with LOCK:write_json(SETTINGS,d)
+    return d
 def permission_mode(body):
-    mode=body.get('permissions') or 'ask'
+    mode=body.get('permissions') or settings().get('permissions') or 'ask'
     if mode not in PERMISSIONS:raise ValueError('Unknown permission mode')
     return PERMISSIONS[mode]
 
@@ -408,7 +419,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=='/api/install-cli':return self.respond(200,install_cli.status(str(params.get('target',[''])[0])))
             if path=='/api/tools':return self.respond(200,install_tools.status())
             if path=='/api/status':
-                return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools(),'author':AUTHOR})
+                return self.respond(200,{'version':VERSION,'cli':bool(find_cli()),'codex':bool(codex_provider.find_cli()),'workspace':str(HOME),'python':sys.version.split()[0],'pdf':connect.pdf_tools(),'author':AUTHOR,'settings':settings()})
             if path=='/api/codex-models':return self.respond(200,connect.codex_models())
             if path=='/api/local-models':
                 return self.respond(200,local_llm.list_models(params.get('server',['ollama'])[0],params.get('url',[''])[0]))
@@ -452,6 +463,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not self.auth():return self.fail(403,'Unauthorized local request')
             d=self.body(36*1024*1024 if path=='/api/upload' else 1024*1024)
             if path=='/api/projects':return self.respond(201,make_project(d.get('name','')))
+            if path=='/api/settings':return self.respond(200,save_settings(d))
             if path=='/api/project/rename':return self.respond(200,summary(rename_project(d.get('pid'),d.get('name',''))))
             if path=='/api/project/delete':return self.respond(200,delete_project(d.get('pid')))
             if path=='/api/project/reveal':

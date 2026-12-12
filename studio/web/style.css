@@ -139,3 +139,12 @@ button.job-chip:hover{border-color:var(--green)}
 .next-btn:hover{border-color:var(--green);background:#f3f7f4}
 .engine-panel label{margin-top:10px}
 .muted.warn{color:#8a4b12}
+.perm-panel{grid-column:1/-1}
+.perm-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 8px}
+.panel label.perm-opt{display:flex;font-weight:400;gap:10px;align-items:flex-start;border:1px solid var(--line);background:#fff;padding:12px;cursor:pointer;margin:0}
+.panel .perm-opt input{accent-color:var(--green);margin:3px 0 0;width:auto;flex:0 0 auto;padding:0}
+.perm-opt strong{display:block;font-size:13.5px;color:var(--ink)}
+.perm-opt small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px;font-weight:400}
+.perm-opt:has(input:checked){border-color:var(--green);background:#f3f7f4}
+.perm-opt.risky:has(input:checked){border-color:#b5651d;background:#fbf5ee}
+@media(max-width:900px){.perm-opts{grid-template-columns:1fr}}
