@@ -24,12 +24,12 @@ const [origin, out] = process.argv.slice(2);
   await p.click('#briefOk');
   await p.waitForSelector('.approval');
   await p.waitForTimeout(1500);
-  await p.evaluate(() => { const c = document.getElementById('chat'); c.scrollTop = c.scrollHeight; document.querySelector('.approval').scrollIntoView({block: 'center'}); });
+  await p.evaluate(() => { const c = document.getElementById('chat'); c.scrollTop = c.scrollHeight; document.querySelector('.chat-shell').scrollIntoView({block: 'start'}); });
   await shot('studio-permission');
   await p.locator('.approval button', {hasText: 'Cho phép một lần'}).click();
   await p.waitForFunction(() => !document.querySelector('.approval') && !document.getElementById('send').disabled, null, {timeout: 20000});
   await p.waitForTimeout(800);
-  await p.evaluate(() => { window.scrollTo(0, 0); document.getElementById('chat').scrollTop = 0; });
+  await p.evaluate(() => { window.scrollTo(0, 0); const c = document.getElementById('chat'); c.scrollTop = c.scrollHeight; });
   await shot('studio-answer');
   await b.close();
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

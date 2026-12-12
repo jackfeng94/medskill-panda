@@ -12,12 +12,12 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.11.0](https://img.shields.io/badge/version-2.11.0-4a5a6a)](CHANGELOG.md)
+[![version 2.12.0](https://img.shields.io/badge/version-2.12.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.1e57343e.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the job settings and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
+<img src="assets/studio.8f8093f0.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the next-step buttons and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
 
 </div>
 
@@ -68,14 +68,17 @@ New to all this? The [step-by-step guide](docs/GUIDE.md) covers every click.
    enough. Studio stores no password or API key.
 2. **Create a project.** Click **New project** and add your sources: PDF, DOCX, PPTX, CSV or images,
    de-identified.
-3. **Say what you need.** Choose the workflow (journal club, lecture, manuscript, poster…), the
-   language and the format, type your request and click **Send to Panda**. For slides and posters
-   Studio first asks the slide language, format, style and main colour in one small window.
+3. **Say what you need.** Type your request, or start from a workflow on the overview page
+   (journal club, lecture, manuscript, poster…), and click **Send to Panda**. There is no settings
+   panel: for slides and posters Studio asks the slide language, format, style and main colour once,
+   in one small window, before the run starts.
 4. **Answer and approve.** Panda asks its questions in a pop-up: one click approves the structure
    and each section of the plan. When a tool needs to run, a box shows the exact request: **Allow
    once** or **Deny**. Allowing a tool does not approve the content.
-5. **Get the result.** Studio shows the current stage, the percentage done and the time left. The
-   **Results** panel shows only the files you asked for (PowerPoint, Word, PDF…); **Open folder**
+5. **Get the result.** A bar above the chat shows the current stage, the percentage done, the time
+   left and what Panda is doing now. When the turn ends, **Next step** buttons suggest the next job
+   (check numbers and citations, shorten slides, change the language, format or style…); a click
+   puts the request in the chat box to read, edit and send. The **Results** panel shows only the files you asked for (PowerPoint, Word, PDF…); **Open folder**
    opens the project folder with the drafts, figures and the audit report of what was and was not
    checked.
 
@@ -102,6 +105,9 @@ yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24
   click; Studio restarts and your projects are kept.
 - **AI connection.** Check, install and sign in to Claude Code and Codex. On Windows, **Add to
   PATH** fixes "claude is not recognized".
+- **AI for Panda Agent.** Claude Code, Codex or a model on this computer, and which model. It is
+  used when a project starts a new session; the Agent page shows the current choice at the top of
+  the chat.
 - **Helper tools for the skills.** Some steps need more programs: Node.js and pptxgenjs (Bamboo
   frames, PowerPoint drafts), LibreOffice (PDF and images of the slides for the checks), Pandoc
   (Markdown and Word), LaTeX (Beamer, LaTeX posters), Tesseract (reads text on clinical images to
@@ -113,8 +119,8 @@ yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24
 - **A model on your own computer.** Studio can run Claude Code against
   [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai) or llama.cpp's `llama-server`
   instead of Anthropic's servers: no paid tokens and nothing leaves the computer. Pull a model good
-  at tool use (for example `ollama pull qwen3-coder`), choose **Local model** under **AI engine**
-  and click **Load list**. Local models are much weaker at long work; read the plan and the audit
+  at tool use (for example `ollama pull qwen3-coder`), choose **Local model** under **AI for Panda
+  Agent** on the Setup page and click **Load list**. Local models are much weaker at long work; read the plan and the audit
   report closely.
 
 Studio listens only on `127.0.0.1` with a per-launch token and publishes nothing. Details and

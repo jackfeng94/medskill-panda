@@ -5,11 +5,11 @@
 The page opens in Vietnamese; **VI | EN** at the top right switches to English and is remembered in
 the browser. All interface text lives in `web/i18n.js` (Vietnamese source → English); text built by
 `app.js` goes through `t()`. `tests/test_platforms.py` fails if a Vietnamese string has no English
-entry. This does not change the language of slides or papers (that is *Output language*).
+entry. This does not change the language of slides or papers (that is chosen in the before-start window for slides, or follows the request).
 
 ## Models on your own computer
 
-Choose **LLM trên máy / Local model** as the AI engine. Studio still runs Claude Code with the
+Choose **LLM trên máy / Local model** under **AI for Panda Agent** on Setup & connection. Studio still runs Claude Code with the
 plugin, hooks and the browser permission bridge, but sets `ANTHROPIC_BASE_URL` to a server on this
 computer and points every model slot (main, background, subagents) at the model you pick
 (`local_llm.py`). Supported servers, all with an Anthropic-compatible `POST /v1/messages`:
@@ -42,7 +42,7 @@ starts `claude auth login` or `codex login`, which open the provider's sign-in p
 Studio shows that link too and never sees a password or token. The login process stops after ten
 minutes if it is not finished.
 
-The model box follows the engine. Claude Code: your default, the aliases `fable`, `opus`, `sonnet`,
+The model box (Setup & connection, **AI for Panda Agent**) follows the engine. Claude Code: your default, the aliases `fable`, `opus`, `sonnet`,
 `haiku` (the latest model of each line), or a full name such as `claude-opus-5-5`. Codex: free text
 with suggestions read from your own `~/.codex/config.toml` and the CLI's model cache; empty keeps
 your Codex default. The choice is passed as `--model` / `-m`, validated on the server.
@@ -50,13 +50,21 @@ your Codex default. The choice is passed as `--model` / `-m`, validated on the s
 The **Bamboo** page opens on **Suggestions**: pick the kind of talk and what the slide has to say,
 and it shows three layouts with the reason for each (the same rules as
 `skills/presentation-bamboo/scripts/bamboo_suggest.py`). The other tabs list the 60 slide types by
-job, the 108 talk skeletons, the posters and the styles. Under **Bamboo · design** in the Agent
-form, **Browse** opens a window with previews of every layout, filterable by text, talk type and job
-and recoloured in the chosen style. Clicking one fills the layout ID and style.
+job, the 108 talk skeletons, the posters and the styles. **Use in the Agent** carries the layout and
+style to the Agent, where they show as a line above the prompt box until the session starts; the layout
+chip opens a window with previews of every layout, filterable by text, talk type and job and
+recoloured in the chosen style.
+
+**Next step.** When a turn ends without open questions, buttons under Panda's answer suggest the next
+job: for a talk, check numbers and citations, shorten slides, make a poster, or change the language,
+format or style; for a manuscript, a submission check, an abstract or slides; otherwise the next step
+of the plan. A button only fills the prompt box. *Change language, format or style* reopens the
+before-start window and writes the new choices into the request, because Studio's settings reach the
+agent on the first turn of a session only.
 
 ## Codex
 
-In addition to the original Claude bridge described below, choose **OpenAI Codex (ChatGPT)** in the Agent screen after installing the official Codex CLI and signing in (`codex login`, `codex --version`). The full universal archive is required: the Codex adapter reads packaged portable workflows under `openai/plugin/skills`. It does not install a marketplace automatically, store API keys, or call an independent API. The model follows your Codex configuration unless you pick one in Studio. The first run binds the project session to the selected provider. To change engine, use a new project or explicitly reset the displayed conversation/session; project files remain. Reconfirm consent for the selected AI provider each run.
+In addition to the original Claude bridge described below, choose **OpenAI Codex (ChatGPT)** under **AI for Panda Agent** on Setup & connection after installing the official Codex CLI and signing in (`codex login`, `codex --version`). The full universal archive is required: the Codex adapter reads packaged portable workflows under `openai/plugin/skills`. It does not install a marketplace automatically, store API keys, or call an independent API. The model follows your Codex configuration unless you pick one in Studio. The first run binds the project session to the selected provider. To change engine, use a new project or explicitly reset the displayed conversation/session; project files remain. Reconfirm consent for the selected AI provider each run.
 
 Codex runs `codex --ask-for-approval never exec --json --sandbox workspace-write --skip-git-repo-check -c sandbox_workspace_write.network_access=false` with the prompt on stdin, resuming a validated UUID only for the same provider. This denies escalation, not a bypass of the sandbox. It is not an exact equivalent of the Claude browser permission bridge; shell network is disabled and required dependencies or research tools may be blocked. Use a native interactive Terminal session for permission-dependent work. Author approval gates are instructions on Codex/OpenAI, not Claude hooks. Review the actual plan, evidence, audit and generated files. Local data may be processed by the selected remote model; never upload unauthorized or identifying patient data.
 
@@ -99,8 +107,8 @@ Browse all installed skill descriptions and Bamboo scenarios/styles, prepare pro
   the step's own pace once it has a count, otherwise from its typical length, with later steps
   scaled by how fast this run has been. No estimate is shown while Panda waits for you. Claude
   Code runs with `--include-partial-messages`, so a long file shows up while it is still being
-  written. After 45 s without news the bar says the model is still working. Each log line carries
-  its time. `studio/progress.py` does the bookkeeping; it shows file names and command
+  written. After 45 s without news the bar says the model is still working. The bar sits above the
+  chat; there is no separate activity log. `studio/progress.py` does the bookkeeping; it shows file names and command
   descriptions, never file contents.
 - **PDF tools.** Setup & connection shows whether PyMuPDF is installed in the Python running Studio
   (it crops the figures and tables of source PDFs onto slides); **Install now** runs

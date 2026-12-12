@@ -643,12 +643,14 @@ missing. Run it again to update.
 
    Your browser opens a page at `127.0.0.1`. Keep the terminal window open while you work.
 3. The screens open in Vietnamese; click **EN** at the top right for English. Click **New
-   project**, add your source files (PDF, DOCX, PPTX, CSV, images; de-identified), choose the
-   workflow, language and format on the right, type your request and click **Send to Panda**.
-   For slides and posters, Studio first asks the slide language, format, style and main colour.
+   project**, add your source files (PDF, DOCX, PPTX, CSV, images; de-identified) on the right,
+   type your request and click **Send to Panda**. For slides and posters, Studio first asks the
+   slide language, format, style and main colour, once.
 4. Panda answers in the chat. When it needs a tool (writing a file, running a script), a box
    shows the exact request: click **Allow once** or **Deny**. Allowing a tool does not approve the
-   content; you still approve the brief and the plan in the chat.
+   content; you still approve the brief and the plan in the chat. The bar above the chat shows
+   the stage, the percentage and the time left. When the turn ends, click one of the **Next step**
+   buttons to put the next request in the chat box, then edit it and send.
 5. **Results** shows only the files you asked for; **Open folder** opens the project folder in
    `~/Medskill Panda Projects/` with the drafts, figures and check reports.
 6. **Projects** in the sidebar renames, opens the folder of or deletes a project. A deleted project
@@ -656,11 +658,11 @@ missing. Run it again to update.
 
 **No paid tokens:** Studio can also use a model on your own computer through Ollama, LM Studio or
 llama.cpp. Install one, download a model (for example `ollama pull qwen3-coder`), start its
-server, then choose **Local model (Ollama, LM Studio…)** under **AI engine** and click **Load
-list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
+server, then on **Setup & connection**, under **AI for Panda Agent**, choose **Local model (Ollama, LM
+Studio…)** and click **Load list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.1e57343e.png)
+![Medskill Panda Studio](../assets/studio.8f8093f0.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version

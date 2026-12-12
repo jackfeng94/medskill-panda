@@ -202,12 +202,12 @@ def build_prompt(d,body,has_session):
     if not text or len(text)>40000:raise ValueError('Enter a request (maximum 40,000 characters).')
     # Follow-up is sent literally, so answering a brief/plan is not mistaken for a new task.
     if has_session:return text
-    skill=body.get('skill','auto');lang=body.get('language','English');format_=body.get('format','Auto');scenario=body.get('scenario','');theme=body.get('theme','');extra=str(body.get('spec',''))[:2000]
+    skill=body.get('skill','auto');lang=body.get('language','Auto');format_=body.get('format','Auto');scenario=body.get('scenario','');theme=body.get('theme','');extra=str(body.get('spec',''))[:2000]
     if skill!='auto' and skill not in SKILLS:raise ValueError('Unknown skill')
     if scenario and scenario not in SCENARIOS:raise ValueError('Unknown Bamboo scenario')
     if theme and theme not in THEMES:raise ValueError('Unknown Bamboo style')
     files=[p.name for p in (project_dir(d['id'])/'sources').iterdir() if p.is_file() and not p.is_symlink()]
-    parts=['Medskill Panda Studio project: '+d['name'], 'User request: '+text, 'Artifact language: '+str(lang)[:80], 'Preferred output: '+str(format_)[:80]]
+    parts=['Medskill Panda Studio project: '+d['name'], 'User request: '+text, 'Artifact language: '+('same as the user request' if lang=='Auto' else str(lang)[:80]), 'Preferred output: '+str(format_)[:80]]
     if skill!='auto':parts+=['Selected skill: medskill-panda:'+skill+'. Load it and follow its required workflow.']
     if scenario:parts+=['Bamboo layout preference: '+scenario+' — '+SCENARIOS[scenario]['en']+'. Use only if appropriate; preserve all approval gates.']
     if theme:parts+=['Bamboo style preference: '+theme]
