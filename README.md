@@ -12,12 +12,12 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.14.1](https://img.shields.io/badge/version-2.14.1-4a5a6a)](CHANGELOG.md)
+[![version 2.14.2](https://img.shields.io/badge/version-2.14.2-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.46f5342b.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the next-step buttons and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
+<img src="assets/studio.52d3cbee.png" alt="Medskill Panda Studio: a project called Journal club SINUS-52 with Panda's answer, a table of three Bamboo layout options, the next-step buttons and the source-file panel; below, the overview page, a tool-permission request with live progress, the before-start window (language, format, style, colour) and the projects page with its trash" width="100%">
 
 </div>
 
@@ -90,7 +90,7 @@ its size. Search and sort them, rename one, open its folder, or delete it. A del
 the trash on the same page and can be restored; **Delete for good** removes its folder from the
 computer.
 
-**Bamboo** in the sidebar is the layout library, arranged so you rarely need to browse it. Pick the
+**Bamboo styles** in the sidebar is the layout library, arranged so you rarely need to browse it. Pick the
 kind of talk (journal club, research report, lecture, clinical case, proposal, lab meeting) and what
 the slide has to say, and Panda suggests three layouts with the reason for each. To look around
 yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24 poster layouts and
