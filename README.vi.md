@@ -12,12 +12,12 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.14.1](https://img.shields.io/badge/version-2.14.1-4a5a6a)](CHANGELOG.md)
+[![version 2.14.2](https://img.shields.io/badge/version-2.14.2-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.vi.86e91e27.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, các nút việc tiếp theo và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
+<img src="assets/studio.vi.8bbd46f1.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, các nút việc tiếp theo và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
 
 </div>
 
@@ -87,7 +87,7 @@ Giao diện mặc định là tiếng Việt; bấm **EN** ở góc trên bên p
 thể tìm, sắp xếp, đổi tên, mở thư mục hoặc xóa. Dự án đã xóa nằm trong thùng rác ngay trên trang đó
 và khôi phục được; **Xóa vĩnh viễn** mới xóa thư mục khỏi máy.
 
-**Bamboo** ở thanh bên là thư viện bố cục, sắp xếp để bạn ít phải lướt tìm. Chọn loại bài (journal
+**Bamboo styles** ở thanh bên là thư viện bố cục, sắp xếp để bạn ít phải lướt tìm. Chọn loại bài (journal
 club, báo cáo nghiên cứu, bài giảng, ca lâm sàng, đề cương, họp lab) và điều slide cần nói, Panda gợi
 ý ba bố cục kèm lý do. Muốn tự xem thì có 60 kiểu slide chia theo 8 việc, 108 bộ khung cho cả bài,
 24 bố cục poster và 7 style. Mở một bố cục để xem từng slide, đổi style và gửi cho Panda bằng một cú

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.14.2
+
+- **Bỏ khung Giới hạn** ở trang Cài đặt & kết nối.
+- **Đổi tên Bamboo thành Bamboo styles** ở thanh bên, tiêu đề trang và nút trên trang Tổng quan.
+
 ## 2.14.1
 
 - **PyMuPDF chuyển xuống mục Công cụ bổ trợ cho skill** trong trang Cài đặt & kết nối, cùng chỗ với

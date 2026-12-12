@@ -663,7 +663,7 @@ server, then on **Setup & connection**, under **AI for Panda Agent**, choose **L
 Studio…)** and click **Load list**. Local models are slower and make more mistakes on long jobs: read the plan and the audit
 report carefully. See the README for details.
 
-![Medskill Panda Studio](../assets/studio.46f5342b.png)
+![Medskill Panda Studio](../assets/studio.52d3cbee.png)
 
 **ChatGPT and Codex.** The folder `openai/plugin/` holds the same skills for OpenAI's apps. With
 Codex installed, run `codex plugin marketplace add .` in the plugin folder (if your Codex version
