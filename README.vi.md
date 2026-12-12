@@ -12,7 +12,7 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.14.3](https://img.shields.io/badge/version-2.14.3-4a5a6a)](CHANGELOG.md)
+[![version 2.15.0](https://img.shields.io/badge/version-2.15.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
@@ -99,7 +99,9 @@ bằng một cú bấm.
 
 ## 3. Trang Cài đặt & kết nối
 
-**Cài đặt & kết nối** (cuối thanh bên) gom mọi thứ về máy này:
+**Cài đặt & kết nối** (cuối thanh bên) gom mọi thứ về máy này. Dải trên cùng hiện phiên bản Studio,
+Python và thư mục dự án; bên dưới là bốn bước đánh số: kết nối AI, chọn AI cho Panda Agent, quyền
+và bảo mật, công cụ bổ trợ cho skill.
 
 - **Cập nhật.** Khi có bản mới, nút này cho xem có gì mới và cài bằng một cú bấm; Studio khởi động
   lại, dự án của bạn được giữ nguyên.

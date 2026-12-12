@@ -99,7 +99,7 @@ const EN={
 
 'Gửi Panda ↑':'Send to Panda ↑','Cấu hình công việc':'Job settings','Tự động chọn skill':'Choose skill automatically',
 'Ngôn ngữ đầu ra':'Output language','Định dạng':'Format','AI Engine':'AI engine','LLM trên máy (Ollama, LM Studio…)':'Local model (Ollama, LM Studio…)',
-'Claude: quyền công cụ theo cấu hình Claude.':'Claude: tool permissions follow your Claude settings.',
+'Claude Code dùng tài khoản đã đăng nhập ở bước 1. Quyền cho công cụ chọn ở bước 3.':'Claude Code uses the account signed in at step 1. Tool permissions are set in step 3.',
 'Codex: workspace-write, không nâng quyền. Model theo cấu hình Codex.':'Codex: workspace-write, no escalation. Model follows your Codex settings.',
 'Claude Code chạy với mô hình trên máy bạn: không tốn token, nhưng yếu hơn ở việc dài nhiều bước. Luôn đọc kỹ kế hoạch và báo cáo kiểm tra.':
  'Claude Code runs with a model on your computer: no paid tokens, but weaker at long multi-step work. Always read the plan and the audit report.',
