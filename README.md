@@ -12,7 +12,7 @@ in English, Vietnamese or both. The easiest way to use it is **Medskill Panda St
 your browser that runs on your own computer.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.14.2](https://img.shields.io/badge/version-2.14.2-4a5a6a)](CHANGELOG.md)
+[![version 2.14.3](https://img.shields.io/badge/version-2.14.3-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#skills)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
@@ -65,7 +65,8 @@ New to all this? The [step-by-step guide](docs/GUIDE.md) covers every click.
 
 1. **Connect an AI.** The welcome page checks Claude Code and Codex. Click **Install** if one is
    missing, then **Sign in**: the Claude or ChatGPT sign-in page opens in your browser. One AI is
-   enough. Studio stores no password or API key.
+   enough. Studio stores no password or API key. The same page asks once whether Panda should ask
+   before running commands.
 2. **Create a project.** Click **New project** and add your sources: PDF, DOCX, PPTX, CSV or images,
    de-identified.
 3. **Say what you need.** Type your request, or start from a workflow on the overview page
@@ -74,14 +75,14 @@ New to all this? The [step-by-step guide](docs/GUIDE.md) covers every click.
    in one small window, before the run starts.
 4. **Answer and approve.** Panda asks its questions in a pop-up: one click approves the structure
    and each section of the plan. When a tool needs to run, a box shows the exact request: **Allow
-   once** or **Deny**, or turn these boxes off under **Tool permissions** on the Setup page. Allowing a
-   tool does not approve the content.
+   once** or **Deny**, or turn these boxes off under **Tool permissions** on the Setup page.
+   Allowing a tool does not approve the content.
 5. **Get the result.** A bar above the chat shows the current stage, the percentage done, the time
    left and what Panda is doing now. When the turn ends, **Next step** buttons suggest the next job
    (check numbers and citations, shorten slides, change the language, format or style…); a click
-   puts the request in the chat box to read, edit and send. The **Results** panel shows only the files you asked for (PowerPoint, Word, PDF…); **Open folder**
-   opens the project folder with the drafts, figures and the audit report of what was and was not
-   checked.
+   puts the request in the chat box to read, edit and send. The **Results** panel shows only the
+   files you asked for (PowerPoint, Word, PDF…); **Open folder** opens the project folder with the
+   drafts, figures and the audit report of what was and was not checked.
 
 The interface opens in Vietnamese; click **EN** at the top right for English.
 
@@ -90,11 +91,12 @@ its size. Search and sort them, rename one, open its folder, or delete it. A del
 the trash on the same page and can be restored; **Delete for good** removes its folder from the
 computer.
 
-**Bamboo styles** in the sidebar is the layout library, arranged so you rarely need to browse it. Pick the
-kind of talk (journal club, research report, lecture, clinical case, proposal, lab meeting) and what
-the slide has to say, and Panda suggests three layouts with the reason for each. To look around
-yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24 poster layouts and
-7 styles. Open one to see each slide, change the style and send it to Panda with one click.
+**Bamboo styles** in the sidebar is the layout library, arranged so you rarely need to browse it.
+Pick the kind of talk (journal club, research report, lecture, clinical case, proposal, lab meeting)
+and what the slide has to say, and Panda suggests three layouts with the reason for each. To look
+around yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24 poster
+layouts and 7 styles. Open one to see each slide, change the style and send it to Panda with one
+click.
 
 <img src="assets/bamboo.c612d6e6.png" alt="Bamboo layouts: the offline catalogue with Journal club and Clinical results chosen, and the three suggested layouts with their reasons; below, a slide in the Academic, Wet Lab and Dark styles, the P001 poster frame, and the Bamboo app inside a chat" width="100%">
 
@@ -112,22 +114,22 @@ yourself: 60 slide types grouped into 8 jobs, 108 skeletons for a whole talk, 24
 - **Tool permissions** (Claude Code). *Ask every time* (the default) shows a box for each tool
   request; *Allow creating and editing files in the project* stops asking for file edits; *Allow
   everything, never ask* runs without any box. The welcome page asks once at first start, and the
-  choice is saved in Studio, so another browser keeps it. The plan gate and the slide checks still run in every
-  mode. Codex always works in its project sandbox and never asks.
+  choice is saved in Studio, so another browser keeps it. The plan gate and the slide checks still
+  run in every mode. Codex always works in its project sandbox and never asks.
 - **Helper tools for the skills.** Some steps need more programs: Node.js and pptxgenjs (Bamboo
-  frames, PowerPoint drafts), LibreOffice (PDF and images of the slides for the checks), Pandoc
-  (Markdown and Word), LaTeX (Beamer, LaTeX posters), Tesseract (reads text on clinical images to
-  cover patient identifiers), Git (Claude Code on Windows) and the Python
-  packages the skills use. Studio shows which are there and installs a missing one with the
-  official installer: winget on Windows, Homebrew on macOS, pip and npm for your own user. Where
-  that needs an administrator password (Linux, LaTeX on macOS), it gives the command to copy and
-  the download page.
-- **A model on your own computer.** Studio can run Claude Code against
-  [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai) or llama.cpp's `llama-server`
-  instead of Anthropic's servers: no paid tokens and nothing leaves the computer. Pull a model good
-  at tool use (for example `ollama pull qwen3-coder`), choose **Local model** under **AI for Panda
-  Agent** on the Setup page and click **Load list**. Local models are much weaker at long work; read the plan and the audit
-  report closely.
+  frames, PowerPoint drafts), PyMuPDF (crops figures and tables out of source PDFs), LibreOffice
+  (PDF and images of the slides for the checks), Pandoc (Markdown and Word), LaTeX (Beamer, LaTeX
+  posters), Tesseract (reads text on clinical images to cover patient identifiers), Git (Claude Code
+  on Windows) and the Python packages the skills use. Studio shows which are there and installs a
+  missing one with the official installer: winget on Windows, Homebrew on macOS, pip and npm for
+  your own user. Where that needs an administrator password (Linux, LaTeX on macOS), it gives the
+  command to copy and the download page.
+- **A model on your own computer.** Studio can run Claude Code against [Ollama](https://ollama.com),
+  [LM Studio](https://lmstudio.ai) or llama.cpp's `llama-server` instead of Anthropic's servers: no
+  paid tokens and nothing leaves the computer. Pull a model good at tool use (for example `ollama
+  pull qwen3-coder`), choose **Local model** under **AI for Panda Agent** on the Setup page and
+  click **Load list**. Local models are much weaker at long work; read the plan and the audit report
+  closely.
 
 Studio listens only on `127.0.0.1` with a per-launch token and publishes nothing. Details and
 troubleshooting: [`studio/README.md`](studio/README.md).
