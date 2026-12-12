@@ -197,6 +197,15 @@ class Run:
             try:p.terminate()
             except OSError:pass
 
+# Claude Code permission modes offered in Studio. 'ask' sends every tool request to the browser;
+# 'edits' lets Claude Code accept file edits in the project folder and asks for the rest; 'all' runs
+# without asking. Hooks (plan gate, slide checks) still run in every mode.
+PERMISSIONS={'ask':('default','Manual permissions'),'edits':('acceptEdits','File edits in the project allowed; other tools ask'),'all':('bypassPermissions','All tools allowed without asking')}
+def permission_mode(body):
+    mode=body.get('permissions') or 'ask'
+    if mode not in PERMISSIONS:raise ValueError('Unknown permission mode')
+    return PERMISSIONS[mode]
+
 def build_prompt(d,body,has_session):
     text=str(body.get('prompt','')).strip()
     if not text or len(text)>40000:raise ValueError('Enter a request (maximum 40,000 characters).')
@@ -245,18 +254,18 @@ def run_worker(run,body):
             run.tmpfiles=[private_file(json.dumps(config),'.json'),private_file(agent,'.md')]
             opts=['--mcp-config',run.tmpfiles[0],'--append-system-prompt-file',run.tmpfiles[1]]
         else:opts=['--mcp-config',json.dumps(config),'--append-system-prompt',agent]
-        args=[cli,'--print','--output-format','stream-json','--verbose','--include-partial-messages','--plugin-dir',str(ROOT),'--permission-mode','default','--permission-prompt-tool','mcp__panda_permission__approve',*opts,'--max-turns','50','--disallowedTools','AskUserQuestion']
+        args=[cli,'--print','--output-format','stream-json','--verbose','--include-partial-messages','--plugin-dir',str(ROOT),'--permission-mode',permission_mode(body)[0],'--permission-prompt-tool','mcp__panda_permission__approve',*opts,'--max-turns','50','--disallowedTools','AskUserQuestion']
         args+=['--resume',session] if session else ['--session-id',sid]
         env=install_tools.child_env(os.environ.copy());env.pop('CLAUDECODE',None)
         if d.get('provider')=='local':
             # Same Claude Code run, but every model request goes to the local server.
             cfg=d.get('local') or {};lp=local_llm.resolve(cfg.get('server',''),cfg.get('url',''));lm=local_llm.check_model(cfg.get('model',''))
             env=local_llm.child_env(env,lp,lm);args+=['--model',lm]
-            run.event('status','Starting Claude Code with Medskill Panda plugin on '+lp['label']+' ('+lm+', '+lp['url']+'); Manual permissions.')
+            run.event('status','Starting Claude Code with Medskill Panda plugin on '+lp['label']+' ('+lm+', '+lp['url']+'); '+permission_mode(body)[1]+'.')
         else:
             model=connect.claude_model(body.get('model'))
             if model:args+=['--model',model]
-            run.event('status','Starting Claude Code with Medskill Panda plugin'+(' ('+model+')' if model else '')+'; Manual permissions.')
+            run.event('status','Starting Claude Code with Medskill Panda plugin'+(' ('+model+')' if model else '')+'; '+permission_mode(body)[1]+'.')
         # Avoid exposing the server's UI token in the child environment; bridge uses its own per-run secret.
         proc=subprocess.Popen(args,cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace',bufsize=1,env=env)
         with LOCK:run.proc=proc
@@ -469,6 +478,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 pid=d.get('pid');_,project=get_project(pid)
                 provider=d.get('provider','claude')
                 if provider not in ('claude','codex','local'):raise ValueError('Unknown provider')
+                permission_mode(d)
                 local=None
                 if provider=='local':
                     lp=local_llm.resolve(str(d.get('local_server','')),str(d.get('local_url','')))
@@ -551,7 +561,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     cm=codex_provider.check_model(d.get('codex_model'))
                     if cm:args[1:1]=['-m',cm]
                 else:
-                    args=[cli,'--plugin-dir',str(ROOT),'--permission-mode','default']
+                    args=[cli,'--plugin-dir',str(ROOT),'--permission-mode',permission_mode(d)[0]]
                     if provider=='local':
                         cfg=p.get('local') or {};lp=local_llm.resolve(cfg.get('server',''),cfg.get('url',''));lm=local_llm.check_model(cfg.get('model',''))
                         args=local_llm.shell_prefix(lp,lm)+args+['--model',lm]

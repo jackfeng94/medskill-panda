@@ -12,12 +12,12 @@ tiếng Việt, tiếng Anh hoặc song ngữ. Cách dùng dễ nhất là **Med
 mở trong trình duyệt, chạy ngay trên máy của bạn.
 
 [![licence MIT](https://img.shields.io/badge/licence-MIT-11607a)](LICENSE)
-[![version 2.12.0](https://img.shields.io/badge/version-2.12.0-4a5a6a)](CHANGELOG.md)
+[![version 2.13.0](https://img.shields.io/badge/version-2.13.0-4a5a6a)](CHANGELOG.md)
 [![skills-48-](https://img.shields.io/badge/skills-48-11607a)](#các-skill)
 [![tests](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml/badge.svg)](https://github.com/jackfeng94/medskill-panda/actions/workflows/tests.yml)
 [![unit tests 189](https://img.shields.io/badge/unit%20tests-189-11607a)](tests/)
 
-<img src="assets/studio.vi.a1e1a7a4.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, các nút việc tiếp theo và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
+<img src="assets/studio.vi.9e738d15.png" alt="Medskill Panda Studio: dự án Journal club SINUS-52 với câu trả lời của Panda, bảng ba phương án bố cục Bamboo, các nút việc tiếp theo và khung tài liệu nguồn; bên dưới là trang tổng quan, hộp xin quyền chạy công cụ kèm tiến độ, cửa sổ chọn trước khi bắt đầu (ngôn ngữ, định dạng, style, màu) và trang quản lý dự án có thùng rác" width="100%">
 
 </div>
 
@@ -73,7 +73,8 @@ Lần đầu làm quen? [Hướng dẫn từng bước](docs/HUONG-DAN.md) chỉ
    chạy.
 4. **Trả lời và duyệt.** Panda hỏi trong cửa sổ bật lên: một cú bấm để duyệt cấu trúc và từng phần
    của dàn ý. Khi cần chạy công cụ, một hộp hiện đúng lệnh sẽ chạy: **Cho phép một lần** hoặc
-   **Từ chối**. Cho phép chạy công cụ không có nghĩa là duyệt nội dung.
+   **Từ chối**, hoặc tắt các hộp này ở mục **Quyền cho công cụ** trong trang Cài đặt. Cho phép chạy
+   công cụ không có nghĩa là duyệt nội dung.
 5. **Nhận kết quả.** Thanh phía trên khung chat hiện bước đang làm, phần trăm đã xong, thời gian còn
    lại và việc Panda đang làm. Khi xong lượt, các nút **Việc tiếp theo** gợi ý việc kế tiếp (kiểm tra
    số liệu và trích dẫn, rút gọn slide, đổi ngôn ngữ, định dạng hoặc phong cách…); bấm một nút để đưa
@@ -104,6 +105,10 @@ bấm.
   sửa lỗi "claude is not recognized".
 - **AI cho Panda Agent.** Claude Code, Codex hoặc mô hình trên máy, và model nào. Lựa chọn dùng khi
   dự án mở phiên mới; trang Agent hiện lựa chọn hiện tại ở đầu khung chat.
+- **Quyền cho công cụ** (Claude Code). *Hỏi mỗi lần* (mặc định) hiện hộp hỏi cho từng lần dùng công
+  cụ; *Tự cho phép tạo và sửa file trong dự án* thôi hỏi khi ghi file; *Cho phép tất cả, không hỏi*
+  chạy không hiện hộp nào. Bước duyệt dàn ý và các kiểm tra slide vẫn chạy ở mọi chế độ. Codex luôn
+  làm việc trong sandbox của dự án và không hỏi.
 - **Công cụ bổ trợ cho skill.** Một số bước cần thêm chương trình: Node.js và pptxgenjs (khung
   Bamboo, bản nháp PowerPoint), LibreOffice (xuất PDF và ảnh slide để kiểm tra), Pandoc (Markdown và
   Word), LaTeX (Beamer, poster LaTeX), Tesseract (đọc chữ trên ảnh lâm sàng để che thông tin người
