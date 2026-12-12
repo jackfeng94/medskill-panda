@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.15.0
+
+- **Sắp xếp lại trang Cài đặt & kết nối theo thứ tự dùng:** dải trên cùng hiện phiên bản Studio, Python và
+  thư mục dự án; bên dưới là bốn bước đánh số: 1 Kết nối AI, 2 AI cho Panda Agent, 3 Quyền và bảo mật,
+  4 Công cụ bổ trợ cho skill.
+- Hướng dẫn mô hình chạy trên máy chuyển vào bước Kết nối AI (mục thu gọn), không còn là khung riêng.
+- Chọn quyền cho công cụ nằm chung khung với ghi chú bảo mật, luôn hiện kể cả khi chọn Codex.
+- Dòng Python không còn bị ngắt giữa chữ.
+
 ## 2.14.3
 
 - **README cập nhật theo Studio hiện tại:** thêm PyMuPDF vào danh sách công cụ bổ trợ cho skill, nhắc rằng trang
