@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.14.0
+
+- **Hỏi chế độ quyền ngay lần đầu:** trang chào mừng có mục "Panda có cần hỏi trước khi chạy lệnh?"
+  với ba lựa chọn: Hỏi mỗi lần, Tự cho phép tạo và sửa file trong dự án, Cho phép tất cả. Chọn một lần
+  là xong; đổi lại ở Cài đặt & kết nối.
+- **Lựa chọn lưu trong Studio** (`_studio/settings.json` cạnh thư mục dự án) thay vì trong trình duyệt:
+  đổi trình duyệt hay xoá dữ liệu duyệt web vẫn giữ. Lựa chọn đã lưu ở bản 2.13 được chuyển sang tự
+  động.
+
 ## 2.13.0
 
 - **Chế độ quyền cho công cụ** (trang Cài đặt & kết nối, mục AI cho Panda Agent): *Hỏi mỗi lần*

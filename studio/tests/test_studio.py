@@ -90,6 +90,15 @@ def main():
                 msgs=call('/api/project/'+pid)['messages'];assert any(m['text']=='[TEST] mode: '+flag for m in msgs[-1:]),(mode,msgs[-3:])
             try:call('/api/run',dict(base,prompt='MODE_TEST',permissions='root'));raise AssertionError('Unknown mode accepted')
             except urllib.error.HTTPError as e:assert e.code==400
+            # A saved choice (Setup or the welcome page) applies when a request carries none, and survives in settings.json.
+            assert call('/api/status')['settings']=={} and call('/api/settings',{'permissions':'all'})=={'permissions':'all'}
+            rid=call('/api/run',dict(base,prompt='MODE_TEST'))['id'];wait(rid,lambda d:d['status']!='running')
+            assert call('/api/project/'+pid)['messages'][-1]['text']=='[TEST] mode: bypassPermissions'
+            assert call('/api/status')['settings']['permissions']=='all' and (tmp/'workspace'/'_studio'/'settings.json').is_file()
+            refused_settings=False
+            try:call('/api/settings',{'permissions':'root'})
+            except urllib.error.HTTPError as e:refused_settings=e.code==400
+            assert refused_settings and call('/api/settings',{'permissions':'ask'})['permissions']=='ask'
             rid=run('FAIL_TEST');assert wait(rid,lambda d:d['status']!='running')['status']=='error'
             rid=run('TEST cancel');wait(rid,lambda d:d['pending']);call('/api/stop',{'run':rid});assert wait(rid,lambda d:d['status']!='running')['status']=='stopped'
             def refused(path,body=None):
